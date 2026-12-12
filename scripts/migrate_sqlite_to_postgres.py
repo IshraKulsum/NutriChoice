@@ -132,6 +132,7 @@ def migrate_sqlite_to_postgres(
     dry_run: bool = False,
     allow_existing: bool = False,
     skip_backup: bool = False,
+    hostaddr: str = "",
 ) -> dict:
     """Safely migrate all tables from SQLite to PostgreSQL and verify counts & foreign keys."""
     if not dry_run and not postgres_url:
@@ -170,9 +171,21 @@ def migrate_sqlite_to_postgres(
     if not normalized_url:
         raise MigrationError("Provided PostgreSQL connection URL is invalid (must start with postgres:// or postgresql://).")
 
-    with psycopg.connect(normalized_url, connect_timeout=15, prepare_threshold=None) as raw_pg:
+    connect_kwargs: dict = {
+        "connect_timeout": 15,
+        "prepare_threshold": None,
+        "keepalives": 1,
+        "keepalives_idle": 10,
+        "keepalives_interval": 5,
+        "keepalives_count": 3,
+    }
+    if hostaddr.strip():
+        connect_kwargs["hostaddr"] = hostaddr.strip()
+
+    with psycopg.connect(normalized_url, **connect_kwargs) as raw_pg:
         pg_wrapper = PostgresConnectionWrapper(raw_pg)
         _ensure_postgres_schema(pg_wrapper)
+        raw_pg.commit()
 
         table_stats: dict[str, dict] = {}
         for table_name, unique_cols in TABLE_MIGRATION_ORDER:
@@ -213,11 +226,14 @@ def migrate_sqlite_to_postgres(
 
             if rows_to_insert:
                 col_list = ", ".join(cols)
-                placeholders = ", ".join(["?"] * len(cols))
-                pg_wrapper.executemany(
-                    f"INSERT INTO {table_name} ({col_list}) VALUES ({placeholders})",
-                    rows_to_insert,
-                )
+                row_ph = "(" + ", ".join(["%s"] * len(cols)) + ")"
+                batch_size = 50
+                cur = raw_pg.cursor()
+                for idx in range(0, len(rows_to_insert), batch_size):
+                    chunk = rows_to_insert[idx : idx + batch_size]
+                    values_sql = ", ".join([row_ph] * len(chunk))
+                    flat_params = [val for row in chunk for val in row]
+                    cur.execute(f"INSERT INTO {table_name} ({col_list}) VALUES {values_sql}", flat_params)
 
             # Synchronize identity sequence after explicit ID insertion
             pg_wrapper.execute(
@@ -302,6 +318,11 @@ def main() -> int:
         action="store_true",
         help="Skip creating a SQLite backup before running migration (not recommended in production).",
     )
+    parser.add_argument(
+        "--hostaddr",
+        default="",
+        help="Optional pre-resolved IPv4/IPv6 host address for libpq TLS connection (preserving SNI).",
+    )
     args = parser.parse_args()
 
     pg_url = args.postgres_url.strip() or config.get_database_url(direct=True)
@@ -311,6 +332,7 @@ def main() -> int:
         dry_run=args.dry_run,
         allow_existing=args.allow_existing,
         skip_backup=args.skip_backup,
+        hostaddr=args.hostaddr,
     )
 
     print("Mode:", "DRY-RUN" if result["dry_run"] else "LIVE MIGRATION")

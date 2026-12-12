@@ -133,7 +133,11 @@ SESSION_COOKIE_SECURE = os.environ.get(
     "SESSION_COOKIE_SECURE", "1" if IS_VERCEL else "0"
 ).strip() == "1"
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_API_KEY = (
+    os.environ.get("GEMINI_API_KEY")
+    or os.environ.get("Gemini_API_Key_NutriChoice")
+    or ""
+).strip()
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 try:
     GEMINI_TIMEOUT_MS = max(2000, min(60000, int(os.environ.get("GEMINI_TIMEOUT_MS", "15000") or 15000)))
