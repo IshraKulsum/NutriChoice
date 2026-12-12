@@ -138,7 +138,7 @@ GEMINI_API_KEY = (
     or os.environ.get("Gemini_API_Key_NutriChoice")
     or ""
 ).strip()
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 try:
     GEMINI_TIMEOUT_MS = max(2000, min(60000, int(os.environ.get("GEMINI_TIMEOUT_MS", "15000") or 15000)))
 except ValueError:

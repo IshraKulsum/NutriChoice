@@ -1,6 +1,7 @@
 """NutriPal AI service: input validation, safety classification, reviewed DB retrieval, and Gemini API."""
 
 from collections import deque
+import logging
 import re
 import threading
 import time
@@ -8,6 +9,8 @@ from typing import Any
 
 import config
 from db import escape_like, get_connection
+
+logger = logging.getLogger(__name__)
 
 try:
     from google import genai
@@ -555,15 +558,37 @@ def ask_nutripal(question: Any, client_key: str = "local") -> tuple[dict[str, An
             )
         except TypeError:
             client = genai.Client(api_key=GEMINI_API_KEY)
-        response = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=user_content,
-            config=types.GenerateContentConfig(
-                system_instruction=config.NUTRIPAL_SYSTEM_INSTRUCTION,
-                temperature=0.4,
-                max_output_tokens=360,
-            ),
-        )
+
+        candidate_models = [GEMINI_MODEL]
+        for fallback_model in ("gemini-3.5-flash-lite", "gemini-3.5-flash"):
+            if fallback_model not in candidate_models:
+                candidate_models.append(fallback_model)
+
+        response = None
+        last_exc: Exception | None = None
+        for idx, model_name in enumerate(candidate_models):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=user_content,
+                    config=types.GenerateContentConfig(
+                        system_instruction=config.NUTRIPAL_SYSTEM_INSTRUCTION,
+                        temperature=0.4,
+                        max_output_tokens=360,
+                    ),
+                )
+                break
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc).lower()
+                is_model_missing = "not_found" in msg or "404" in msg or "no longer available" in msg
+                logger.warning("NutriPal Gemini call failed on model %s (%s)", model_name, type(exc).__name__)
+                if is_model_missing and idx + 1 < len(candidate_models):
+                    continue
+                raise
+
+        if response is None and last_exc is not None:
+            raise last_exc
         answer_text = (getattr(response, "text", None) or "").strip()
         if not answer_text:
             raise ValueError("Empty model response")

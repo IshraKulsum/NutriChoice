@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import nutripal
 import app as nutricare_app
 import config
 import db
@@ -251,6 +252,52 @@ class VercelAndPostgresTestCase(unittest.TestCase):
 
         with self.assertRaises(MigrationError):
             migrate_sqlite_to_postgres(sqlite_path=self.test_db, postgres_url="", dry_run=False, skip_backup=True)
+
+    def test_nutripal_model_not_found_fallback_to_flash_lite(self):
+        attempts = []
+
+        class _FallbackModels:
+            def generate_content(self, model, contents, config):
+                attempts.append(model)
+                if model == "gemini-2.5-flash":
+                    raise RuntimeError("404 NOT_FOUND: model is no longer available to new users")
+                return type("Resp", (), {"text": "Ragi belongs to Cereals & Millets."})()
+
+        class _FallbackClient:
+            def __init__(self, api_key, http_options=None):
+                self.models = _FallbackModels()
+
+        class _FallbackGenAI:
+            Client = _FallbackClient
+
+        nutripal.reset_rate_limiter()
+        orig_key = nutripal.GEMINI_API_KEY
+        orig_model = nutripal.GEMINI_MODEL
+        orig_genai = nutripal.genai
+        try:
+            resp = self.client.get("/nutripal")
+            self.assertEqual(resp.status_code, 200)
+            with self.client.session_transaction() as sess:
+                token = sess["_csrf_token"]
+
+            nutripal.GEMINI_API_KEY = "test-only-dummy-key"
+            nutripal.GEMINI_MODEL = "gemini-2.5-flash"
+            nutripal.genai = _FallbackGenAI
+            r = self.client.post(
+                "/ask-nutripal",
+                json={"question": "What food group does ragi belong to?"},
+                headers={"X-CSRFToken": token},
+            )
+            self.assertEqual(r.status_code, 200)
+            data = r.get_json()
+            self.assertEqual(data["mode"], "gemini_ai")
+            self.assertTrue(data["ai_generated"])
+            self.assertEqual(attempts, ["gemini-2.5-flash", "gemini-3.5-flash-lite"])
+        finally:
+            nutripal.GEMINI_API_KEY = orig_key
+            nutripal.GEMINI_MODEL = orig_model
+            nutripal.genai = orig_genai
+            nutripal.reset_rate_limiter()
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ NutriCare is a beginner-friendly Flask + SQLite educational web application desi
     - **Deterministic Age-Banded Safe Food Filter & Handout:** Covers `0–5 months` (exclusive breastfeeding — hides all complementary foods/recipes/snacks), `6–8m`, `9–11m`, `12–23m`, `24–59m`, and `60+m` general family foods across 16 Indian reviewed/draft food entries, strict exclusion of `honey < 12m`, choking hazards, sugary drinks/tonics, caregiver-reported allergens, and vegetarian/eggetarian restrictions; distinguishes `Unknown` allergy status from `No known allergies`; routes swallowing/medical red flags directly to health-worker review; provides a clean print-friendly Caregiver Handout (`/growth-support/child/<id>/handout`).
     - **Developmental Play, Health Worker Review, Referrals & Follow-Up:** Age-appropriate play ideas, review sign-off audit log (`growth_reviews`), Indian MoHFW/ICDS referral rules (`referrals`), and follow-up tracking dashboard counts.
 13. **NutriPal AI Food Assistant (`/nutripal`, `/ask-nutripal`)**
-    - Floating drawer on food/learning pages (automatically suppressed below `1220px` so top nav and mobile bar never overlap content) + dedicated full-page chat powered by the official `google-genai` SDK (`gemini-2.5-flash` with `15000 ms` default timeout). Includes live `0 / 500` character counter, loading disable states, server-side IP rate limiting, strict medical/allergy/choking/growth-normality/dosage/prompt-injection guardrails, non-PII local retrieval across `food_items`, `recipes`, `seasonal_foods`, `daily_facts`, `meal_plan_days`, `food_catalog`, and `food_safety_rules`, and direct links to the Growth Support & Referral workflow for child growth concerns.
+    - Floating drawer on food/learning pages (automatically suppressed below `1220px` so top nav and mobile bar never overlap content) + dedicated full-page chat powered by the official `google-genai` SDK (`gemini-3.5-flash-lite` with automatic model fallback and `15000 ms` default timeout). Includes live `0 / 500` character counter, loading disable states, server-side IP rate limiting, strict medical/allergy/choking/growth-normality/dosage/prompt-injection guardrails, non-PII local retrieval across `food_items`, `recipes`, `seasonal_foods`, `daily_facts`, `meal_plan_days`, `food_catalog`, and `food_safety_rules`, and direct links to the Growth Support & Referral workflow for child growth concerns.
 
 ---
 
@@ -114,7 +114,7 @@ NutriCare_Project/
    FLASK_DEBUG=0
    SESSION_COOKIE_SECURE=0
    GEMINI_API_KEY=your-gemini-api-key-here
-   GEMINI_MODEL=gemini-2.5-flash
+   GEMINI_MODEL=gemini-3.5-flash-lite
    GEMINI_TIMEOUT_MS=15000
    ADMIN_PASSCODE=your-chosen-maintainer-passcode
    ```
