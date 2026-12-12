@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Safe Food Recommendation Library | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('growth_support.overview') }}">Growth Support Overview</a>
+  <a href="{{ url_for('growth_support.safe_foods_library') }}" class="active">Safe Food Library</a>
+  <a href="{{ url_for('growth_support.age_guidance_page') }}">Age Feeding &amp; Play Guidance</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">CURATED INDIAN COMPLEMENTARY &amp; FAMILY FOOD LIBRARY</p>
+    <h1>Safe Food Recommendation Library</h1>
+    <p>Filter reviewed household Indian foods by age band, category, vegetarian preference, and allergen exclusions.</p>
+  </div>
+  <button type="button" class="button-secondary no-print" data-print-page>Print Filtered Guide</button>
+</div>
+
+<form class="form-card no-print" method="GET" action="{{ url_for('growth_support.safe_foods_library') }}" style="margin-bottom:22px;">
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="sf_age_band">Child Age Band</label>
+      <select id="sf_age_band" name="age_band">
+        {% for bkey, blabel in age_bands %}
+        <option value="{{ bkey }}" {% if selected_band == bkey %}selected{% endif %}>{{ blabel }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="sf_group">Food Category</label>
+      <select id="sf_group" name="group">
+        <option value="">All Food Categories</option>
+        {% for grp in food_groups %}
+        <option value="{{ grp.name }}" {% if selected_group == grp.name %}selected{% endif %}>{{ grp.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="sf_diet">Dietary Classification</label>
+      <select id="sf_diet" name="diet">
+        <option value="non_vegetarian" {% if diet == 'non_vegetarian' %}selected{% endif %}>Include All (Veg, Egg, Non-Veg)</option>
+        <option value="eggetarian" {% if diet == 'eggetarian' %}selected{% endif %}>Eggetarian (No meat/fish)</option>
+        <option value="vegetarian" {% if diet == 'vegetarian' %}selected{% endif %}>Vegetarian Only</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="sf_q">Search Food or Ingredient</label>
+      <input id="sf_q" name="q" value="{{ search }}" placeholder="e.g. ragi, moong dal, paneer, papaya...">
+    </div>
+    <div class="form-field form-grid-full">
+      <span style="font-weight:700;font-size:0.9rem;">Exclude Allergens:</span>
+      <div class="checkbox-group">
+        {% for acode, alabel in allergen_choices %}
+        <label class="checkbox-pill">
+          <input type="checkbox" name="exclude_allergen" value="{{ acode }}" {% if acode in exclude_allergens %}checked{% endif %}>
+          {{ alabel }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions-row">
+      <button type="submit" class="button">Apply Filters</button>
+      <a class="button-secondary" href="{{ url_for('growth_support.safe_foods_library') }}">Reset Filters</a>
+    </div>
+  </div>
+</form>
+
+<div class="note-box" style="margin-bottom:16px;">
+  <strong>General food ideas — not a treatment plan</strong>
+  <p>{{ food_result.age_guide.title }} — {{ food_result.disclaimer }}</p>
+</div>
+
+{% for caution in food_result.cautions %}
+<div class="note-box peach" style="margin-bottom:14px;">
+  <strong>Age &amp; Safety Protection Active</strong>
+  <p>{{ caution }}</p>
+</div>
+{% endfor %}
+
+{% if food_result.eligible_foods %}
+<section class="grid-3">
+  {% for item in food_result.eligible_foods %}
+  <article class="food-card">
+    <div class="food-card-head">
+      {{ food_svg(item['icon_key'], '48') }}
+      <div>
+        <span class="tag {{ food_group_map.get(item['food_group'], {}).get('badge_class', 'tag-mint') }}">{{ item['food_group'] }}</span>
+        <h2 style="font-size:1.15rem;margin-top:6px;">{{ item['name'] }}</h2>
+        {% if item['local_names'] %}<div class="field-hint">{{ item['local_names'] }}</div>{% endif %}
+      </div>
+    </div>
+    <p style="font-size:0.86rem;margin:0;"><strong>Suitable Age:</strong> {{ item['age_min_months'] }}–{{ item['age_max_months'] }} months · <strong>Diet:</strong> {{ item['vegetarian_flag']|replace('_', '-')|title }}</p>
+    <p style="font-size:0.86rem;margin:0;"><strong>Texture &amp; Prep:</strong> {{ item['texture_guidance'] }} {{ item['preparation'] }}</p>
+    <p style="font-size:0.84rem;margin:0;"><strong>Nutrition Role:</strong> {{ item['nutritional_role'] }}</p>
+    {% if item['choking_notes'] %}<p style="font-size:0.84rem;margin:0;color:var(--coral-deep);"><strong>Safety / Choking:</strong> {{ item['choking_notes'] }}</p>{% endif %}
+    <p style="font-size:0.82rem;margin:0;color:var(--text-muted);"><strong>Allergens:</strong> {{ item['allergen_tags'] or 'None tagged' }} · <strong>Alternatives:</strong> {{ item['affordable_alternatives'] }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% elif food_result.mode != 'exclusive_breastfeeding_only' %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip empty foods') }}
+  <h2 style="margin:0;">No foods matched these filters</h2>
+  <p style="margin:0;">Try widening your search keyword or clearing dietary/allergen filters.</p>
+</div>
+{% endif %}
+{% endblock %}

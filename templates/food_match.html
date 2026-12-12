@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Food Match Game | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}">Learning Hub</a>
+  <a href="{{ url_for('learning.build_a_plate') }}">Build-a-Plate</a>
+  <a href="{{ url_for('learning.quiz') }}">Food Group Quiz</a>
+  <a href="{{ url_for('learning.food_match') }}" class="active">Food Match Game</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">INTERACTIVE MATCHING GAME</p>
+    <h1>Food Match Game</h1>
+    <p>Match each familiar food to its food group! Drag and drop, or tap a food card and then tap the matching group box.</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span class="tag tag-mint" id="match-counter" aria-live="polite">0 of {{ match_items|length }} foods matched</span>
+    <button type="button" class="button-secondary" id="match-reset">Reset Game</button>
+  </div>
+</div>
+
+<div id="food-match-app" class="plate-arena">
+  <section class="card">
+    <h2 style="font-size:1.2rem;">1. Foods to Match</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;">
+      {% for item in match_items %}
+      <button
+        type="button"
+        class="plate-food-btn"
+        style="justify-content:flex-start;border-radius:14px;padding:10px 12px;"
+        draggable="true"
+        data-match-card
+        data-match-name="{{ item['name'] }}"
+        data-match-group="{{ item['group'] }}"
+        data-matched="false"
+      >
+        {{ food_svg(item['icon_key'], '36') }}
+        <span>{{ item['name'] }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div id="match-feedback" class="note-box" style="margin-top:18px;" aria-live="polite">
+      <strong>Ready to play!</strong>
+      <p>Tap or drag a food card, then tap its matching food-group box.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.2rem;">2. Six Food-Group Boxes</h2>
+    <div style="display:grid;gap:12px;margin-top:12px;">
+      {% for bucket in match_buckets %}
+      <div
+        class="plate-zone {{ bucket['panel_class'] }}"
+        tabindex="0"
+        role="button"
+        aria-label="Food group {{ bucket['name'] }}"
+        data-match-bucket="{{ bucket['name'] }}"
+        style="min-height:82px;"
+      >
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tag {{ bucket['badge_class'] }}">{{ bucket['name'] }}</span>
+          <span class="field-hint">{{ bucket['hint'] }}</span>
+        </div>
+        <div class="chip-row" data-bucket-items></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

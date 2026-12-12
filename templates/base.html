@@ -1,0 +1,154 @@
+{% from 'components/mascot.html' import pip_mascot %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}NutriCare — Child-Friendly Food &amp; Nutrition Learning{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{{ url_for('main.home') }}">
+        {{ pip_mascot('wave', 'sm', 'Pip the Pea') }}
+        <span>
+          NutriCare
+          <span class="brand-sub">Food &amp; Growth Learning</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu ☰
+      </button>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="{{ url_for('main.home') }}" class="{% if request.endpoint == 'main.home' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('main.dashboard') }}" class="{% if request.endpoint == 'main.dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('children.registered_children') }}" class="{% if request.endpoint in ('children.children', 'children.registered_children', 'children.child_detail', 'children.edit_child') %}active{% endif %}">Children</a>
+        <a href="{{ url_for('children.growth_tracking') }}" class="{% if request.endpoint == 'children.growth_tracking' %}active{% endif %}">Growth</a>
+        <a href="{{ url_for('growth_support.overview') }}" class="{% if request.blueprint == 'growth_support' %}active{% endif %}">Growth Support</a>
+        <a href="{{ url_for('food.meal_planner') }}" class="{% if request.endpoint == 'food.meal_planner' %}active{% endif %}">Meal Planner</a>
+        <a href="{{ url_for('food.food_guide') }}" class="{% if request.endpoint in ('food.food_guide', 'food.food_detail', 'food.local_alternatives', 'food.seasonal_foods') %}active{% endif %}">Food Explorer</a>
+        <a href="{{ url_for('food.recipes') }}" class="{% if request.endpoint in ('food.recipes', 'food.recipe_detail') %}active{% endif %}">Recipes</a>
+        <a href="{{ url_for('learning.learning') }}" class="{% if request.endpoint in ('learning.learning', 'learning.build_a_plate', 'learning.quiz', 'learning.food_match', 'learning.food_safety', 'learning.hydration', 'learning.nutrition_awareness', 'learning.printables', 'learning.printable_food_groups', 'learning.printable_food_safety') %}active{% endif %}">Learning</a>
+        <a href="{{ url_for('main.nutripal_page') }}" class="nav-ai-pill {% if request.endpoint == 'main.nutripal_page' %}active{% endif %}">Ask NutriPal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          {{ pip_mascot('happy', 'sm', 'Pip the Pea') }}
+          <strong>NutriCare Educational Prototype</strong>
+        </div>
+        <p style="font-size:0.86rem;margin-bottom:8px;">
+          A friendly Anganwadi-context food and nutrition learning platform. Content draws on educational public-health references (ICMR-NIN, FSSAI Eat Right India, WHO IYCF).
+        </p>
+        <p style="font-size:0.82rem;margin-bottom:0;">
+          <strong>Educational Disclaimer:</strong> NutriCare does not diagnose illnesses, interpret growth clinically, or prescribe medical diets. Always consult a qualified health professional or Anganwadi worker for individual child care. Use fictional records for demos.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size:0.95rem;">Explore &amp; Learn</h3>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('food.food_guide') }}">Food Explorer</a></li>
+          <li><a href="{{ url_for('food.local_alternatives') }}">Local Food Alternatives</a></li>
+          <li><a href="{{ url_for('food.meal_planner') }}">Weekly Meal Planner</a></li>
+          <li><a href="{{ url_for('food.recipes') }}">Healthy Recipes</a></li>
+          <li><a href="{{ url_for('food.seasonal_foods') }}">Seasonal Food Calendar</a></li>
+          <li><a href="{{ url_for('growth_support.safe_foods_library') }}">Safe Food Library</a></li>
+          <li><a href="{{ url_for('learning.printables') }}">Printable Materials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-size:0.95rem;">Activities &amp; Tools</h3>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('learning.build_a_plate') }}">Build-a-Plate Activity</a></li>
+          <li><a href="{{ url_for('learning.quiz') }}">Food Group Quiz</a></li>
+          <li><a href="{{ url_for('learning.food_match') }}">Food Match Game</a></li>
+          <li><a href="{{ url_for('learning.food_safety') }}">Food Safety &amp; Hygiene</a></li>
+          <li><a href="{{ url_for('learning.hydration') }}">Hydration Education</a></li>
+          <li><a href="{{ url_for('growth_support.overview') }}">Growth Support &amp; Referrals</a></li>
+          <li><a href="{{ url_for('admin.admin_panel') }}">Maintainer Content Manager</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile quick destination bar -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Quick mobile navigation">
+    <a href="{{ url_for('main.home') }}" class="{% if request.endpoint == 'main.home' %}active{% endif %}">Home</a>
+    <a href="{{ url_for('food.meal_planner') }}" class="{% if request.endpoint == 'food.meal_planner' %}active{% endif %}">Meals</a>
+    <a href="{{ url_for('food.food_guide') }}" class="{% if request.endpoint in ('food.food_guide', 'food.food_detail') %}active{% endif %}">Foods</a>
+    <a href="{{ url_for('main.nutripal_page') }}" class="{% if request.endpoint == 'main.nutripal_page' %}active{% endif %}">NutriPal</a>
+  </nav>
+
+  {% if show_floating_chat is not defined or show_floating_chat %}
+  <!-- Floating Ask NutriPal launcher positioned cleanly in outer desktop margin -->
+  <button type="button" class="nutripal-launcher no-print" id="nutripal-launcher" aria-expanded="false" aria-controls="nutripal-drawer" aria-label="Ask NutriPal food learning assistant" title="Ask NutriPal">
+    {{ pip_mascot('think', 'sm', 'Ask NutriPal') }}
+    <span class="launcher-text">Ask NutriPal</span>
+  </button>
+
+  <aside class="nutripal-drawer no-print" id="nutripal-drawer" aria-label="NutriPal food learning assistant">
+    <div class="chat-shell" data-chat-root="drawer">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          {{ pip_mascot('happy', 'sm', 'NutriPal') }}
+          <div>
+            <strong style="display:block;font-size:0.98rem;">NutriPal</strong>
+            <span style="font-size:0.75rem;color:var(--text-muted);">Friendly Food Companion</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button type="button" class="button-secondary button-sm" data-chat-clear>Clear</button>
+          <button type="button" class="button-cream button-sm" id="nutripal-close" aria-label="Close chat">✕</button>
+        </div>
+      </div>
+      <div class="chat-disclaimer">
+        NutriPal shares general food-learning information. It does not provide medical advice or individual diet plans. For a child's health concern, allergy, or feeding difficulty, contact a qualified health professional or local health worker.
+      </div>
+      <div class="chat-messages" data-chat-messages aria-live="polite" aria-busy="false"></div>
+      <div class="chat-suggestions">
+        <button type="button" class="chat-chip" data-chat-prompt="What are pulses?">What are pulses?</button>
+        <button type="button" class="chat-chip" data-chat-prompt="What food group does ragi belong to?">Ragi food group?</button>
+        <button type="button" class="chat-chip" data-chat-prompt="Why do people include different-coloured vegetables?">Colourful veggies?</button>
+        <button type="button" class="chat-chip" data-chat-prompt="What is on the weekly menu?">Weekly menu?</button>
+      </div>
+      <form class="chat-form" data-chat-form>
+        <label for="drawer-chat-input" class="sr-only">Ask NutriPal a food question</label>
+        <input id="drawer-chat-input" type="text" maxlength="500" placeholder="Ask about foods, meals, hygiene..." autocomplete="off" required>
+        <span class="chat-counter" data-chat-counter aria-live="off">0 / 500</span>
+        <button type="submit" class="button button-sm">Send</button>
+      </form>
+    </div>
+  </aside>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% if (show_floating_chat is not defined or show_floating_chat) or request.endpoint == 'main.nutripal_page' %}
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+  {% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

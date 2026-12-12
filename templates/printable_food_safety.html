@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Printable Food Safety Poster | NutriCare{% endblock %}
+
+{% block content %}
+<div class="page-heading row-heading">
+  <div style="display:flex;align-items:center;gap:14px;">
+    {{ pip_mascot('wave', 'sm', 'Pip safety poster') }}
+    <div>
+      <p class="eyebrow">NUTRICARE PRINTABLE POSTER</p>
+      <h1>Clean Hands &amp; Safe Food Poster</h1>
+      <p style="margin:0;">Simple everyday rules for clean water, handwashing, and safe feeding.</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;" class="no-print">
+    <button type="button" class="button" data-print-page>Print This Poster</button>
+    <a class="button-secondary" href="{{ url_for('learning.printables') }}">← Back</a>
+  </div>
+</div>
+
+<section class="grid-2">
+  <article class="card card-mint">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      {{ food_svg('hands', '48') }}
+      <h2 style="margin:0;">1. Wash Hands with Soap</h2>
+    </div>
+    <p style="margin:0;">Wash for 20 seconds before preparing food, before eating or feeding, and after using the toilet.</p>
+  </article>
+
+  <article class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      {{ food_svg('water', '48') }}
+      <h2 style="margin:0;">2. Keep Water Clean &amp; Covered</h2>
+    </div>
+    <p style="margin:0;">Use clean drinking water stored in a covered vessel with a clean tap or ladle.</p>
+  </article>
+
+  <article class="card card-peach">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      {{ food_svg('leafy', '48') }}
+      <h2 style="margin:0;">3. Wash Produce Before Cutting</h2>
+    </div>
+    <p style="margin:0;">Rinse fruits and leafy greens well in clean water before peeling or cooking.</p>
+  </article>
+
+  <article class="card card-butter">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      {{ food_svg('plate', '48') }}
+      <h2 style="margin:0;">4. Safe Textures &amp; Clean Bowls</h2>
+    </div>
+    <p style="margin:0;">Wash utensils with soap, serve food freshly cooked and covered, and mash hard foods for toddlers.</p>
+  </article>
+</section>
+
+<div class="note-box peach">
+  <strong>Health Boundary</strong>
+  <p>Educational hygiene poster adapted from WHO Five Keys to Safer Food. Seek immediate medical care for severe illness, choking, or dehydration.</p>
+</div>
+{% endblock %}

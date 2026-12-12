@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Content | Maintainer Content Manager | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('admin.admin_panel', tab='meals' if kind == 'meal' else ('foods' if kind == 'food' else ('recipes' if kind == 'recipe' else ('seasonal' if kind == 'seasonal' else ('facts' if kind == 'fact' else 'quiz'))))) }}">← Back to Content Manager</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">MAINTAINER EDIT FLOW</p>
+  <h1>
+    {% if kind == 'meal' %}Edit Weekly Meal Entry
+    {% elif kind == 'food' %}Edit Food Guide Item
+    {% elif kind == 'recipe' %}Edit Healthy Recipe
+    {% elif kind == 'seasonal' %}Edit Seasonal Food Entry
+    {% elif kind == 'fact' %}Edit Daily Food Fact
+    {% else %}Edit Quiz Question{% endif %}
+  </h1>
+</div>
+
+{% if kind == 'meal' %}
+<div class="form-card narrow">
+  <form method="POST" action="{{ url_for('admin.admin_edit_meal', meal_id=item['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="form-field"><label for="week_start">Week Starting</label><input id="week_start" name="week_start" type="date" value="{{ form_data.get('week_start', '') }}" required></div>
+      <div class="form-field"><label for="meal_date">Meal Date</label><input id="meal_date" name="meal_date" type="date" value="{{ form_data.get('meal_date', '') }}" required></div>
+      <div class="form-field">
+        <label for="day_name">Day Name</label>
+        <select id="day_name" name="day_name" required>
+          {% for d in days_of_week %}<option value="{{ d }}" {% if form_data.get('day_name') == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="age_group">Age Group</label>
+        <select id="age_group" name="age_group" required>
+          {% for code, label in age_groups %}<option value="{{ code }}" {% if form_data.get('age_group') == code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="meal_type">Meal Slot</label>
+        <select id="meal_type" name="meal_type" required>
+          {% for m in meal_types %}<option value="{{ m }}" {% if form_data.get('meal_type') == m %}selected{% endif %}>{{ m }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-field"><label for="meal_name">Dish Name</label><input id="meal_name" name="meal_name" maxlength="150" value="{{ form_data.get('meal_name', '') }}" required></div>
+    </div>
+    <div class="form-field" style="margin-top:12px;"><label for="ingredients">Ingredients</label><input id="ingredients" name="ingredients" maxlength="300" value="{{ form_data.get('ingredients', '') }}" required></div>
+    <div class="form-field"><label for="description">Description</label><input id="description" name="description" maxlength="300" value="{{ form_data.get('description', '') }}" required></div>
+    <fieldset class="form-field" style="border:1px solid var(--border);border-radius:12px;padding:12px;">
+      <legend style="font-weight:700;font-size:0.9rem;padding:0 6px;">Food Groups</legend>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
+        {% set selected_groups = form_data.get('food_groups_list', []) %}
+        {% for g in food_groups %}
+        <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:0.84rem;cursor:pointer;">
+          <input type="checkbox" name="food_groups" value="{{ g['name'] }}" style="width:auto;" {% if g['name'] in selected_groups %}checked{% endif %}>
+          <span>{{ g['name'] }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="form-field"><label for="source_note">Source Note</label><input id="source_note" name="source_note" maxlength="200" value="{{ form_data.get('source_note', '') }}" required></div>
+    <div class="form-field">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" name="is_verified" value="1" style="width:auto;" {% if form_data.get('is_sample') == 0 %}checked{% endif %}>
+        <span>Mark as Verified Centre Entry</span>
+      </label>
+    </div>
+    <button type="submit" class="button">Save Changes</button>
+  </form>
+</div>
+
+{% elif kind == 'food' %}
+<div class="grid-2" style="align-items:start;">
+  <section class="form-card">
+    <h2>Update Food Details</h2>
+    <form method="POST" action="{{ url_for('admin.admin_edit_food', food_id=item['id']) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-field"><label for="name">Food Name</label><input id="name" name="name" maxlength="120" value="{{ form_data.get('name', '') }}" required></div>
+      <div class="form-field">
+        <label for="food_group">Food Group</label>
+        <select id="food_group" name="food_group" required>
+          {% for g in food_groups %}<option value="{{ g['name'] }}" {% if form_data.get('food_group') == g['name'] %}selected{% endif %}>{{ g['name'] }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-field"><label for="short_description">Short Description</label><input id="short_description" name="short_description" maxlength="300" value="{{ form_data.get('short_description', '') }}" required></div>
+      <div class="form-field"><label for="detailed_description">Detailed Description</label><textarea id="detailed_description" name="detailed_description" rows="3" maxlength="1500" required>{{ form_data.get('detailed_description', '') }}</textarea></div>
+      <div class="form-field"><label for="local_note">Common Local Use</label><input id="local_note" name="local_note" maxlength="400" value="{{ form_data.get('local_note', '') }}"></div>
+      <div class="form-field"><label for="nutrition_points">Learning Points (one per line)</label><textarea id="nutrition_points" name="nutrition_points" rows="3" maxlength="1000" required>{{ form_data.get('nutrition_points', '') }}</textarea></div>
+      <div class="form-field"><label for="source_name">Source Name</label><input id="source_name" name="source_name" maxlength="200" value="{{ form_data.get('source_name', '') }}" required></div>
+      <button type="submit" class="button">Save Food Changes</button>
+    </form>
+  </section>
+
+  <section class="form-card">
+    <h2>Linked Local Alternatives</h2>
+    {% for alt in alternatives %}
+    <div class="meal-slot" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong>{{ alt['alternative_name'] }}</strong>
+        <form method="POST" action="{{ url_for('admin.admin_delete_alternative', alt_id=alt['id']) }}" data-confirm="Remove this alternative?" style="margin:0;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="button-danger button-sm">Remove</button>
+        </form>
+      </div>
+      <p style="margin:4px 0 0;">{{ alt['context_note'] }}</p>
+    </div>
+    {% else %}
+    <p class="field-hint">No alternatives linked yet.</p>
+    {% endfor %}
+
+    <h3 style="margin-top:18px;">Add Local Alternative</h3>
+    <form method="POST" action="{{ url_for('admin.admin_add_alternative', food_id=item['id']) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-field"><label for="alternative_name">Alternative Name</label><input id="alternative_name" name="alternative_name" maxlength="120" required></div>
+      <div class="form-field"><label for="context_note">Context Note</label><input id="context_note" name="context_note" maxlength="300" required></div>
+      <div class="form-field"><label for="alt_source">Source Note</label><input id="alt_source" name="source_note" maxlength="200" value="Reviewed Local Option"></div>
+      <button type="submit" class="button-secondary">Add Alternative</button>
+    </form>
+  </section>
+</div>
+
+{% elif kind == 'recipe' %}
+<div class="form-card narrow">
+  <form method="POST" action="{{ url_for('admin.admin_edit_recipe', recipe_id=item['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field"><label for="title">Recipe Title</label><input id="title" name="title" maxlength="150" value="{{ form_data.get('title', '') }}" required></div>
+    <div class="form-field"><label for="description">Description</label><input id="description" name="description" maxlength="400" value="{{ form_data.get('description', '') }}" required></div>
+    <div class="form-grid">
+      <div class="form-field"><label for="age_suitability">Age Suitability</label><input id="age_suitability" name="age_suitability" maxlength="80" value="{{ form_data.get('age_suitability', '') }}" required></div>
+      <div class="form-field"><label for="prep_time">Prep Time</label><input id="prep_time" name="prep_time" maxlength="40" value="{{ form_data.get('prep_time', '') }}" required></div>
+    </div>
+    <div class="form-field" style="margin-top:12px;"><label for="ingredients">Ingredients (one per line)</label><textarea id="ingredients" name="ingredients" rows="4" maxlength="2000" required>{{ form_data.get('ingredients', '') }}</textarea></div>
+    <div class="form-field"><label for="steps">Steps (one per line)</label><textarea id="steps" name="steps" rows="4" maxlength="3000" required>{{ form_data.get('steps', '') }}</textarea></div>
+    <fieldset class="form-field" style="border:1px solid var(--border);border-radius:12px;padding:12px;">
+      <legend style="font-weight:700;font-size:0.9rem;padding:0 6px;">Food Groups</legend>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
+        {% set selected_groups = form_data.get('food_groups_list', []) %}
+        {% for g in food_groups %}
+        <label style="display:flex;align-items:center;gap:6px;font-weight:500;font-size:0.84rem;cursor:pointer;">
+          <input type="checkbox" name="food_groups" value="{{ g['name'] }}" style="width:auto;" {% if g['name'] in selected_groups %}checked{% endif %}>
+          <span>{{ g['name'] }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="form-field"><label for="safety_note">Safety Note</label><input id="safety_note" name="safety_note" maxlength="400" value="{{ form_data.get('safety_note', '') }}" required></div>
+    <div class="form-field"><label for="source_note">Source Note</label><input id="source_note" name="source_note" maxlength="200" value="{{ form_data.get('source_note', '') }}" required></div>
+    <button type="submit" class="button">Save Recipe Changes</button>
+  </form>
+</div>
+
+{% elif kind == 'seasonal' %}
+<div class="form-card narrow">
+  <form method="POST" action="{{ url_for('admin.admin_edit_seasonal', item_id=item['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field"><label for="food_name">Food Name</label><input id="food_name" name="food_name" maxlength="120" value="{{ form_data.get('food_name', '') }}" required></div>
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="Fruit" {% if form_data.get('category') == 'Fruit' %}selected{% endif %}>Fruit</option>
+          <option value="Vegetable" {% if form_data.get('category') == 'Vegetable' %}selected{% endif %}>Vegetable</option>
+          <option value="Greens & Herbs" {% if form_data.get('category') == 'Greens & Herbs' %}selected{% endif %}>Greens &amp; Herbs</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="season_name">Season</label>
+        <select id="season_name" name="season_name">
+          {% for sn in ('Summer', 'Monsoon', 'Winter', 'All-Year') %}
+          <option value="{{ sn }}" {% if form_data.get('season_name') == sn %}selected{% endif %}>{{ sn }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-field" style="margin-top:12px;"><label for="month_or_season">Months / Season Note</label><input id="month_or_season" name="month_or_season" maxlength="100" value="{{ form_data.get('month_or_season', '') }}" required></div>
+    <div class="form-field"><label for="region_note">Region Note</label><input id="region_note" name="region_note" maxlength="300" value="{{ form_data.get('region_note', '') }}" required></div>
+    <div class="form-field"><label for="prep_tip">Prep Tip</label><input id="prep_tip" name="prep_tip" maxlength="300" value="{{ form_data.get('prep_tip', '') }}" required></div>
+    <div class="form-field"><label for="source_note">Source Note</label><input id="source_note" name="source_note" maxlength="200" value="{{ form_data.get('source_note', '') }}" required></div>
+    <button type="submit" class="button">Save Seasonal Changes</button>
+  </form>
+</div>
+
+{% elif kind == 'fact' %}
+<div class="form-card narrow">
+  <form method="POST" action="{{ url_for('admin.admin_edit_fact', fact_id=item['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field"><label for="fact_text">Fact Text</label><textarea id="fact_text" name="fact_text" rows="3" maxlength="500" required>{{ form_data.get('fact_text', '') }}</textarea></div>
+    <div class="form-field"><label for="topic">Topic</label><input id="topic" name="topic" maxlength="80" value="{{ form_data.get('topic', '') }}" required></div>
+    <div class="form-field"><label for="source_note">Source</label><input id="source_note" name="source_note" maxlength="200" value="{{ form_data.get('source_note', '') }}" required></div>
+    <div class="form-field"><label for="reviewer">Reviewer</label><input id="reviewer" name="reviewer" maxlength="80" value="{{ form_data.get('reviewer', '') }}" required></div>
+    <button type="submit" class="button">Save Fact Changes</button>
+  </form>
+</div>
+
+{% else %}
+<div class="form-card narrow">
+  <form method="POST" action="{{ url_for('admin.admin_edit_quiz', q_id=item['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field"><label for="question">Question</label><input id="question" name="question" maxlength="300" value="{{ form_data.get('question', '') }}" required></div>
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          {% for tp in ('Food Groups', 'Food Safety', 'Hydration', 'Seasonal Foods') %}
+          <option value="{{ tp }}" {% if form_data.get('topic') == tp %}selected{% endif %}>{{ tp }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="difficulty_label">Difficulty</label>
+        <select id="difficulty_label" name="difficulty_label">
+          <option value="Beginner" {% if form_data.get('difficulty_label') == 'Beginner' %}selected{% endif %}>Beginner</option>
+          <option value="Explorer" {% if form_data.get('difficulty_label') == 'Explorer' %}selected{% endif %}>Explorer</option>
+        </select>
+      </div>
+    </div>
+    {% set chosen_corr = form_data.get('correct_option', '1') %}
+    <fieldset class="form-field" style="margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px;">
+      <legend style="font-weight:700;font-size:0.9rem;padding:0 6px;">Choices (Select Correct Option)</legend>
+      {% for idx in range(1, 5) %}
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <input type="radio" name="correct_option" value="{{ idx }}" style="width:auto;" {% if chosen_corr == idx|string %}checked{% endif %} aria-label="Mark option {{ idx }} as correct">
+        <label for="opt{{ idx }}" class="sr-only">Option {{ idx }}</label>
+        <input id="opt{{ idx }}" name="opt{{ idx }}" maxlength="200" value="{{ form_data.get('opt' ~ idx, '') }}" required>
+      </div>
+      {% endfor %}
+    </fieldset>
+    <div class="form-field"><label for="explanation">Explanation</label><input id="explanation" name="explanation" maxlength="400" value="{{ form_data.get('explanation', '') }}" required></div>
+    <div class="form-field"><label for="source_note">Source Note</label><input id="source_note" name="source_note" maxlength="200" value="{{ form_data.get('source_note', '') }}" required></div>
+    <button type="submit" class="button">Save Quiz Changes</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Action Not Permitted | NutriCare{% endblock %}
+
+{% block content %}
+<section class="empty-state" style="max-width:560px;margin:24px auto;">
+  {{ pip_mascot('think', 'lg', 'Pip security reminder') }}
+  <p class="eyebrow">ERROR 403</p>
+  <h1>Security check failed or expired</h1>
+  <p>Your form security token was missing or expired. Please go back, refresh the page, and try submitting again.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+    <a class="button" href="{{ url_for('main.home') }}">Go Home</a>
+    <a class="button-secondary" href="{{ url_for('food.food_guide') }}">Explore Foods</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+[
+  {
+    "fact_text": "Pairing rice and dal together in dishes like khichdi gives meals a fuller mix of everyday energy and plant protein.",
+    "topic": "Food Groups",
+    "source_note": "ICMR-NIN Dietary Guidelines",
+    "reviewer": "Nutrition Reviewer",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "fact_text": "Ragi (finger millet) is a traditional grain naturally rich in calcium and works well in soft porridges and dosas.",
+    "topic": "Local Foods",
+    "source_note": "ICMR-NIN Millet Reference",
+    "reviewer": "Nutrition Reviewer",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "fact_text": "Washing hands with soap for at least 20 seconds before preparing or eating food helps keep meals safe and germ-free.",
+    "topic": "Food Safety",
+    "source_note": "WHO Five Keys to Safer Food",
+    "reviewer": "Public Health Reviewer",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "fact_text": "Choosing seasonal fruits and vegetables often means fresher taste, lower cost, and natural variety across the year.",
+    "topic": "Seasonal Foods",
+    "source_note": "FSSAI Eat Right India",
+    "reviewer": "Nutrition Reviewer",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "fact_text": "Adding a squeeze of lemon or fresh vitamin-C fruit alongside dals and green leafy vegetables helps the body use plant iron.",
+    "topic": "Food Groups",
+    "source_note": "ICMR-NIN Micronutrient Note",
+    "reviewer": "Nutrition Reviewer",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "fact_text": "Clean, safe drinking water kept in a covered container with a clean ladle or tap is the best everyday hydration habit.",
+    "topic": "Hydration",
+    "source_note": "ICMR-NIN Hydration Guidance",
+    "reviewer": "Public Health Reviewer",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "fact_text": "Soft textures—like mashed banana, smooth khichdi, and steamed grated carrot—help toddlers chew safely without choking.",
+    "topic": "Safe Feeding",
+    "source_note": "WHO IYCF Safe Textures",
+    "reviewer": "Nutrition Reviewer",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "fact_text": "Orange and dark green vegetables like pumpkin, carrot, and spinach bring vitamin-A building blocks to family meals.",
+    "topic": "Food Groups",
+    "source_note": "ICMR-NIN Dietary Diversity",
+    "reviewer": "Nutrition Reviewer",
+    "reviewed_on": "2026-12-01"
+  }
+]

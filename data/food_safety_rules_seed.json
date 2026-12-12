@@ -1,0 +1,86 @@
+[
+  {
+    "rule_code": "EXCL_BF_UNDER_6M",
+    "title": "Exclusive Breastfeeding Under 6 Months",
+    "age_min_months": 0,
+    "age_max_months": 5,
+    "severity": "critical",
+    "rule_text": "No complementary foods, water, honey, herbal mixtures, or recipes under 6 months. WHO and Indian IYCF guidance recommend exclusive breastfeeding for the first 6 months, with prompt health-worker support for any feeding or growth concern.",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+    "active": 1,
+    "reviewed_by": "WHO / NHM Reference Guide",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "rule_code": "NO_HONEY_UNDER_12M",
+    "title": "No Honey Before 12 Months",
+    "age_min_months": 0,
+    "age_max_months": 11,
+    "severity": "critical",
+    "rule_text": "Do not give honey (raw or cooked in porridges) to children younger than 12 months due to infant botulism risk.",
+    "source_url": "https://www.who.int/publications/i/item/9789240081864",
+    "active": 1,
+    "reviewed_by": "WHO / NHM Reference Guide",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "rule_code": "CHOKING_SAFE_TEXTURES",
+    "title": "Safe Textures & Choking Prevention",
+    "age_min_months": 6,
+    "age_max_months": 59,
+    "severity": "critical",
+    "rule_text": "Never offer whole nuts, whole grapes, hard raw carrot or apple chunks, popcorn, hard sweets, bones, or firm round pieces to young children. Always adapt texture to the child's age and ensure they sit upright supervised by a responsible adult—never feed while running, lying down, or travelling.",
+    "source_url": "https://www.who.int/publications/i/item/9789240081864",
+    "active": 1,
+    "reviewed_by": "WHO / NHM Reference Guide",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "rule_code": "ALLERGEN_EXCLUDE",
+    "title": "Known & Unknown Allergy Safeguard",
+    "age_min_months": 0,
+    "age_max_months": 72,
+    "severity": "critical",
+    "rule_text": "Exclude all caregiver-reported known allergens strictly from food suggestions and handouts. If allergy status is unknown, show an explicit caution banner rather than assuming 'no allergies', and never diagnose allergies or advise a home challenge.",
+    "source_url": "https://www.who.int/publications/i/item/9789240081864",
+    "active": 1,
+    "reviewed_by": "WHO / NHM Reference Guide",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "rule_code": "NO_SUGARY_DRINKS_TONICS",
+    "title": "Avoid Unhealthy Drinks, Excess Salt & Tonics",
+    "age_min_months": 0,
+    "age_max_months": 72,
+    "severity": "warning",
+    "rule_text": "Do not suggest sugary drinks, tea/coffee, highly salted or trans-fat foods, unpasteurised milk, raw/undercooked eggs/meat/fish, or commercial tonics/supplements as growth fixes.",
+    "source_url": "https://www.who.int/publications/i/item/9789240081864",
+    "active": 1,
+    "reviewed_by": "WHO / NHM Reference Guide",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "rule_code": "FOOD_HYGIENE_WATER",
+    "title": "Clean Hands, Safe Water & Fresh Food",
+    "age_min_months": 6,
+    "age_max_months": 72,
+    "severity": "warning",
+    "rule_text": "Wash hands with soap, use clean utensils and safe drinking water, wash fruits and vegetables well, cook animal/pulse foods thoroughly, cover prepared food from flies/dust, and avoid leaving cooked food out at warm ambient temperatures.",
+    "source_url": "https://nhm.gov.in/images/pdf/programmes/child-health/guidelines/Enhancing-optimal-IYCF-practices.pdf",
+    "active": 1,
+    "reviewed_by": "WHO / NHM Reference Guide",
+    "reviewed_at": "2026-12-12"
+  },
+  {
+    "rule_code": "MEDICAL_NEEDS_ROUTE",
+    "title": "Medical & Swallowing Red Flags Route to Care",
+    "age_min_months": 0,
+    "age_max_months": 72,
+    "severity": "critical",
+    "rule_text": "If a child has swallowing/chewing difficulties, repeated vomiting, persistent diarrhoea, severe illness, bilateral pitting oedema, or a medical prescribed diet, withhold personalised food lists and direct immediately to a qualified clinician or health facility.",
+    "source_url": "https://nhm.gov.in/New-Update-2022-24/CH-Programmes/HBNC-%26-HBYC-Resource-%20Material/Handbook_for_ASHA_on_HBYC%20English.pdf",
+    "active": 1,
+    "reviewed_by": "WHO / NHM Reference Guide",
+    "reviewed_at": "2026-12-12"
+  }
+]

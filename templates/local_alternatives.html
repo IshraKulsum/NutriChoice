@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Local Food Alternatives | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('food.food_guide') }}">Food Explorer</a>
+  <a href="{{ url_for('food.local_alternatives') }}" class="active">Local Food Alternatives</a>
+  <a href="{{ url_for('food.seasonal_foods') }}">Seasonal Food Calendar</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">FLEXIBLE LOCAL OPTIONS</p>
+  <h1>Local Food Alternatives</h1>
+  <p>When a specific ingredient is out of season or unavailable, explore familiar everyday options commonly found in local kitchens.</p>
+</div>
+
+<form class="search-bar no-print" method="GET" action="{{ url_for('food.local_alternatives') }}">
+  <label for="alt-search" class="sr-only">Search food or alternative</label>
+  <input id="alt-search" name="q" value="{{ search }}" placeholder="Search food or local option (e.g. jowar, sattu, paneer)...">
+  <label for="alt-group" class="sr-only">Filter by food group</label>
+  <select id="alt-group" name="group">
+    <option value="">All Food Groups</option>
+    {% for grp in food_groups %}
+    <option value="{{ grp['name'] }}" {% if selected_group == grp['name'] %}selected{% endif %}>{{ grp['name'] }}</option>
+    {% endfor %}
+  </select>
+  <button class="button" type="submit">Filter</button>
+  {% if search or selected_group %}
+  <a class="button-cream" href="{{ url_for('food.local_alternatives') }}">Reset</a>
+  {% endif %}
+</form>
+
+<div class="note-box peach" style="margin-top:0;margin-bottom:24px;">
+  <strong>Non-Equivalence &amp; Allergy Safety Notice</strong>
+  <p>
+    These local options are ideas for meal variety—they are <strong>not automatically nutritionally or medically identical</strong> and may not suit every age or person. Do not use this page to replace foods for allergies or medical diets; always check with a qualified health professional.
+  </p>
+</div>
+
+{% if grouped_alternatives %}
+<section class="grid-2">
+  {% for item in grouped_alternatives %}
+  <article class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        {{ food_svg(item['food']['icon_key'], '48') }}
+        <div>
+          <span class="tag tag-mint" style="margin-bottom:4px;">{{ item['food']['food_group'] }}</span>
+          <h2 style="margin:0;font-size:1.15rem;">
+            <a href="{{ url_for('food.food_detail', food_id=item['food']['id']) }}" style="text-decoration:none;">{{ item['food']['name'] }}</a>
+          </h2>
+        </div>
+      </div>
+      <a class="button-secondary button-sm" href="{{ url_for('food.food_detail', food_id=item['food']['id']) }}">Details →</a>
+    </div>
+
+    <div style="display:grid;gap:8px;">
+      {% for alt in item['alts'] %}
+      <div class="meal-slot">
+        <strong style="display:block;font-size:0.95rem;">Other local option: {{ alt['alternative_name'] }}</strong>
+        <p style="margin:2px 0 4px;">{{ alt['context_note'] }}</p>
+        <span class="field-hint">Source: {{ alt['source_note'] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip empty alternatives') }}
+  <p style="margin:0;">No local alternatives matched your filters.</p>
+  <a class="button" href="{{ url_for('food.local_alternatives') }}">Show All Alternatives</a>
+</div>
+{% endif %}
+{% endblock %}

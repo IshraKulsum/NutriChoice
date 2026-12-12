@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Growth Tracking &amp; Charts | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('children.registered_children') }}">Registered Children</a>
+  <a href="{{ url_for('children.children') }}">+ Register Child</a>
+  <a href="{{ url_for('children.growth_tracking') }}" class="active">Growth Tracking &amp; Charts</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">GROWTH RECORDS &amp; VISUALISATION</p>
+    <h1>Growth Tracking</h1>
+    <p>Save dated height (cm) and weight (kg) entries and view calendar-scaled measurement trends over time.</p>
+  </div>
+  <button type="button" class="button-secondary no-print" data-print-page>Print Records</button>
+</div>
+
+<div class="form-card no-print">
+  <h2 style="font-size:1.2rem;margin-bottom:14px;">Record a New Measurement</h2>
+  <form method="POST" action="{{ url_for('children.growth_tracking') }}" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-field">
+      <label for="child_id">Select Child</label>
+      {% set chosen_child = form_data.get('child_id') or selected_child_id %}
+      <select id="child_id" name="child_id" required>
+        <option value="">Choose a child</option>
+        {% for child in children %}
+        <option value="{{ child['id'] }}" {% if chosen_child|string == child['id']|string %}selected{% endif %}>
+          {{ child['name'] }} · {{ child['age'] }} months
+        </option>
+        {% endfor %}
+      </select>
+      {% if errors and errors.get('child_id') %}<span class="field-error">{{ errors['child_id'] }}</span>{% endif %}
+    </div>
+
+    <div class="form-field">
+      <label for="measurement_date">Measurement Date</label>
+      <input id="measurement_date" name="measurement_date" type="date" max="{{ today }}" value="{{ form_data.get('measurement_date', today) }}" required>
+      {% if errors and errors.get('measurement_date') %}<span class="field-error">{{ errors['measurement_date'] }}</span>{% endif %}
+      <span class="field-hint">Cannot be in the future.</span>
+    </div>
+
+    <div class="form-field">
+      <label for="height">Height (cm)</label>
+      <input id="height" name="height" type="number" min="{{ min_height|int }}" max="{{ max_height|int }}" step="0.1" value="{{ form_data.get('height', '') }}" placeholder="e.g. 82.5" required>
+      {% if errors and errors.get('height') %}<span class="field-error">{{ errors['height'] }}</span>{% endif %}
+      <span class="field-hint">Data-entry range {{ min_height|int }}–{{ max_height|int }} cm (not a medical reference range).</span>
+    </div>
+
+    <div class="form-field">
+      <label for="weight">Weight (kg)</label>
+      <input id="weight" name="weight" type="number" min="{{ min_weight }}" max="{{ max_weight|int }}" step="0.1" value="{{ form_data.get('weight', '') }}" placeholder="e.g. 10.2" required>
+      {% if errors and errors.get('weight') %}<span class="field-error">{{ errors['weight'] }}</span>{% endif %}
+      <span class="field-hint">Data-entry range {{ min_weight }}–{{ max_weight|int }} kg (not a medical reference range).</span>
+    </div>
+
+    <div style="grid-column:1 / -1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px;">
+      <button class="button" type="submit" {% if not children %}disabled{% endif %}>Save Measurement</button>
+      {% if not children %}
+      <a class="field-hint" href="{{ url_for('children.children') }}">Register a child profile first before saving growth measurements →</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">VISUAL TREND GRAPHS</p>
+    <h2>Height &amp; Weight Charts</h2>
+  </div>
+  <div style="min-width:250px;" class="no-print">
+    <label for="chart-child-filter" class="sr-only">Filter charts by child</label>
+    <select id="chart-child-filter">
+      <option value="">Choose a child to view charts...</option>
+      {% for child in children %}
+      <option value="{{ child['id'] }}" {% if selected_child_id|string == child['id']|string %}selected{% endif %}>
+        {{ child['name'] }} ({{ child['age'] }} months)
+      </option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+
+<p id="chart-child-summary" class="field-hint" style="margin-bottom:14px;">
+  Select a child to display their recorded height and weight trends.
+</p>
+
+<div class="grid-2">
+  <section class="card">
+    <h3 style="margin-bottom:8px;">Height Over Time (cm)</h3>
+    <div id="height-chart" class="chart-container"></div>
+    <div id="height-chart-details" class="chart-details" aria-live="polite"></div>
+  </section>
+  <section class="card">
+    <h3 style="margin-bottom:8px;">Weight Over Time (kg)</h3>
+    <div id="weight-chart" class="chart-container"></div>
+    <div id="weight-chart-details" class="chart-details" aria-live="polite"></div>
+  </section>
+</div>
+
+<script type="application/json" id="growth-chart-data">{{ chart_records | tojson }}</script>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">ACCESSIBLE TABLE ALTERNATIVE</p>
+    <h2>Saved Growth History</h2>
+  </div>
+  <p style="margin:0;font-size:0.9rem;">All dated entries remain safely stored in SQLite.</p>
+</div>
+
+{% if records %}
+<div class="table-card">
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Child</th>
+          <th>Date</th>
+          <th>Height</th>
+          <th>Weight</th>
+          <th class="no-print">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in records %}
+        <tr>
+          <td>
+            <a href="{{ url_for('children.child_detail', child_id=record['child_id']) }}" style="font-weight:700;text-decoration:none;">
+              {{ record['name'] }}
+            </a>
+          </td>
+          <td>{{ record['measurement_date'] }}</td>
+          <td>{{ record['height'] }} cm</td>
+          <td>{{ record['weight'] }} kg</td>
+          <td class="no-print">
+            <form method="POST" action="{{ url_for('children.delete_growth', record_id=record['id']) }}" data-confirm="Delete this growth measurement?" style="margin:0;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="child_id" value="{{ selected_child_id or record['child_id'] }}">
+              <button class="button-danger button-sm" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="table-foot">{{ records|length }} measurement(s)</div>
+</div>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip empty state') }}
+  <p style="margin:0;">No growth records saved yet. Use the form above to add a dated measurement.</p>
+</div>
+{% endif %}
+
+<div class="note-box">
+  <strong>Reminder — Record Visualisation Only</strong>
+  <p>This module stores and graphs dated height and weight measurements only. It does not diagnose growth concerns, label children as stunted/wasted/undernourished, or replace professional clinical assessment by trained staff.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Child Registration | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('children.registered_children') }}">Registered Children</a>
+  <a href="{{ url_for('children.children') }}" class="active">+ Register Child</a>
+  <a href="{{ url_for('children.growth_tracking') }}">Growth Tracking &amp; Charts</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">CHILD MANAGEMENT (DEMO RECORDS)</p>
+  <h1>Child Registration</h1>
+  <p>Enter fictional sample child details below for demo use. Records stay locally in SQLite and are never sent to AI.</p>
+</div>
+
+<div class="form-card narrow">
+  <form method="POST" action="{{ url_for('children.children') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-field">
+      <label for="name">Child's Name</label>
+      <input id="name" name="name" type="text" maxlength="100" value="{{ form_data.get('name', '') }}" placeholder="e.g. Aarav (fictional demo name)" required>
+      {% if errors and errors.get('name') %}<span class="field-error">{{ errors['name'] }}</span>{% endif %}
+      <span class="field-hint">Use fictional sample names during project testing and demonstrations.</span>
+    </div>
+
+    <div class="form-field">
+      <label for="age">Age (in months)</label>
+      <input id="age" name="age" type="number" min="0" max="72" value="{{ form_data.get('age', '') }}" placeholder="0–72 months" required>
+      {% if errors and errors.get('age') %}<span class="field-error">{{ errors['age'] }}</span>{% endif %}
+      <span class="field-hint">Accepted range: 0 to 72 months (up to 6 years).</span>
+    </div>
+
+    <div class="form-field">
+      <label for="date_of_birth">Date of Birth (Optional — needed for exact WHO age z-scores)</label>
+      <input id="date_of_birth" name="date_of_birth" type="date" value="{{ form_data.get('date_of_birth', '') }}">
+      {% if errors and errors.get('date_of_birth') %}<span class="field-error">{{ errors['date_of_birth'] }}</span>{% endif %}
+      <span class="field-hint">Keep fictional for demos; leave blank if unknown.</span>
+    </div>
+
+    <div class="form-field">
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">Select gender</option>
+        <option value="Male" {% if form_data.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if form_data.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+        <option value="Other" {% if form_data.get('gender') == 'Other' %}selected{% endif %}>Other</option>
+      </select>
+      {% if errors and errors.get('gender') %}<span class="field-error">{{ errors['gender'] }}</span>{% endif %}
+    </div>
+
+    <div class="form-field">
+      <label for="guardian">Parent / Guardian Name</label>
+      <input id="guardian" name="guardian" type="text" maxlength="100" value="{{ form_data.get('guardian', '') }}" placeholder="e.g. Meera (fictional guardian)" required>
+      {% if errors and errors.get('guardian') %}<span class="field-error">{{ errors['guardian'] }}</span>{% endif %}
+    </div>
+
+    <button class="button button-full" type="submit">Register Child</button>
+  </form>
+</div>
+
+<div style="text-align:center;margin-top:20px;">
+  <a href="{{ url_for('children.registered_children') }}" style="font-weight:700;text-decoration:none;">View Registered Children →</a>
+</div>
+
+<div class="note-box peach">
+  <strong>Privacy Notice</strong>
+  <p>This prototype does not store addresses, phone numbers, or photographs. Use fictional sample data for demos and protect real children's privacy.</p>
+</div>
+{% endblock %}

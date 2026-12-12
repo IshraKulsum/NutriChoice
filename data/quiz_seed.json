@@ -1,0 +1,252 @@
+[
+  {
+    "question": "Which food group does ragi (finger millet) belong to?",
+    "explanation": "Ragi is a traditional grain in the Cereals & Millets group that provides everyday energy along with natural calcium.",
+    "topic": "Food Groups",
+    "difficulty_label": "Beginner",
+    "source_note": "ICMR-NIN Millet Reference",
+    "options": [
+      {
+        "option_text": "Cereals & Millets",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Fruits",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Dairy & Animal-Source",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Vegetables",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "Which food belongs to the Pulses & Legumes (body-building) group?",
+    "explanation": "Moong dal is a lentil in the Pulses & Legumes group, offering plant protein to help growing bodies build strength.",
+    "topic": "Food Groups",
+    "difficulty_label": "Beginner",
+    "source_note": "ICMR-NIN Pulses Guide",
+    "options": [
+      {
+        "option_text": "Moong dal (yellow lentils)",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Ripe papaya",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Cucumber",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Ghee",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "Why is it helpful to include different-coloured vegetables on a plate?",
+    "explanation": "Different vegetable colours—like orange carrots, dark green spinach, and purple beetroot—bring a wider mix of vitamins, minerals, and fibre.",
+    "topic": "Food Groups",
+    "difficulty_label": "Beginner",
+    "source_note": "ICMR-NIN Dietary Diversity",
+    "options": [
+      {
+        "option_text": "Different colours offer a mix of vitamins and minerals",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Only green vegetables contain nutrients",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Coloured foods replace the need for clean water",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Vegetables are only meant for adults",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "When should hands be washed with soap and clean water?",
+    "explanation": "Washing hands with soap before preparing or eating food and after using the toilet helps stop germs from reaching food.",
+    "topic": "Food Safety",
+    "difficulty_label": "Beginner",
+    "source_note": "WHO Five Keys to Safer Food",
+    "options": [
+      {
+        "option_text": "Before preparing or eating food and after using the toilet",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Only when hands look visibly muddy",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Only at the end of the day",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Only with plain cold water without soap",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "How should hard foods like roasted peanuts be prepared if included for children under 4 years old?",
+    "explanation": "Whole nuts and hard round pieces can cause choking in young children, so they must be finely powdered or turned into a smooth paste (and checked for family allergies).",
+    "topic": "Food Safety",
+    "difficulty_label": "Explorer",
+    "source_note": "WHO Safe Child Feeding",
+    "options": [
+      {
+        "option_text": "Finely powdered or made into smooth paste (never whole)",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Served whole as a crunchy finger snack",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Given while running and playing",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Never cooked or ground",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "What is the safest everyday drink to keep children hydrated?",
+    "explanation": "Clean, safe drinking water stored in a covered, washed container is the best everyday choice for hydration.",
+    "topic": "Hydration",
+    "difficulty_label": "Beginner",
+    "source_note": "ICMR-NIN Hydration Guide",
+    "options": [
+      {
+        "option_text": "Clean, safe drinking water",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Sugary fizzy soda",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Unboiled pond water",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Strong tea or coffee",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "Why should water containers and cooked food be kept covered?",
+    "explanation": "Covering food and water protects them from dust, flies, and pests that can carry germs.",
+    "topic": "Food Safety",
+    "difficulty_label": "Beginner",
+    "source_note": "WHO Five Keys to Safer Food",
+    "options": [
+      {
+        "option_text": "To protect them from dust, insects, and contamination",
+        "is_correct": 1
+      },
+      {
+        "option_text": "So food stays raw longer",
+        "is_correct": 0
+      },
+      {
+        "option_text": "To remove all vitamins",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Only to keep the kitchen tidy",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "Which fruit is famous for being widely available in winter and rich in vitamin C?",
+    "explanation": "Guava and oranges peak during cooler winter months in many markets and are packed with vitamin C.",
+    "topic": "Seasonal Foods",
+    "difficulty_label": "Explorer",
+    "source_note": "ICMR-NIN Seasonal Produce",
+    "options": [
+      {
+        "option_text": "Guava",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Ice cream",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Refined sugar",
+        "is_correct": 0
+      },
+      {
+        "option_text": "White salt",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "What makes a balanced meal like dal-khichdi with spinach and curd work well?",
+    "explanation": "Combining a cereal (rice), a pulse (dal), a vegetable (spinach), and dairy (curd) brings together energy, protein, and protective nutrients.",
+    "topic": "Food Groups",
+    "difficulty_label": "Explorer",
+    "source_note": "FSSAI Eat Right India",
+    "options": [
+      {
+        "option_text": "It combines foods from multiple food groups together",
+        "is_correct": 1
+      },
+      {
+        "option_text": "It uses only one single ingredient",
+        "is_correct": 0
+      },
+      {
+        "option_text": "It replaces medical care when someone is ill",
+        "is_correct": 0
+      },
+      {
+        "option_text": "It never needs washing before cooking",
+        "is_correct": 0
+      }
+    ]
+  },
+  {
+    "question": "What should a caregiver do if a child shows signs of illness, severe allergy, or dehydration?",
+    "explanation": "Educational websites cannot diagnose or treat health problems—always contact a qualified healthcare professional or local health worker promptly.",
+    "topic": "Hydration",
+    "difficulty_label": "Beginner",
+    "source_note": "NutriCare Safety Guidelines",
+    "options": [
+      {
+        "option_text": "Contact a qualified health professional or local health worker",
+        "is_correct": 1
+      },
+      {
+        "option_text": "Ask an online quiz to prescribe medicine",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Wait several days without seeking advice",
+        "is_correct": 0
+      },
+      {
+        "option_text": "Guess a medical diet from social media",
+        "is_correct": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit {{ child['name'] }} | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('children.child_detail', child_id=child['id']) }}">← Back to {{ child['name'] }}</a>
+  <a href="{{ url_for('children.registered_children') }}">All Children</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">CHILD MANAGEMENT</p>
+  <h1>Edit Child Profile</h1>
+  <p>Update basic fictional/demo details for record #{{ child['id'] }}.</p>
+</div>
+
+<div class="form-card narrow">
+  <form method="POST" action="{{ url_for('children.edit_child', child_id=child['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-field">
+      <label for="name">Child's Name</label>
+      <input id="name" name="name" type="text" maxlength="100" value="{{ form_data.get('name', child['name']) }}" required>
+      {% if errors and errors.get('name') %}<span class="field-error">{{ errors['name'] }}</span>{% endif %}
+    </div>
+
+    <div class="form-field">
+      <label for="age">Age (in months)</label>
+      <input id="age" name="age" type="number" min="0" max="72" value="{{ form_data.get('age', child['age']) }}" required>
+      {% if errors and errors.get('age') %}<span class="field-error">{{ errors['age'] }}</span>{% endif %}
+    </div>
+
+    <div class="form-field">
+      <label for="date_of_birth">Date of Birth (Optional — required for WHO WAZ/HAZ)</label>
+      <input id="date_of_birth" name="date_of_birth" type="date" value="{{ form_data.get('date_of_birth', child['date_of_birth'] or '') }}">
+      {% if errors and errors.get('date_of_birth') %}<span class="field-error">{{ errors['date_of_birth'] }}</span>{% endif %}
+    </div>
+
+    <div class="form-field">
+      <label for="gender">Gender</label>
+      {% set sel_gender = form_data.get('gender', child['gender']) %}
+      <select id="gender" name="gender" required>
+        <option value="Male" {% if sel_gender == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if sel_gender == 'Female' %}selected{% endif %}>Female</option>
+        <option value="Other" {% if sel_gender == 'Other' %}selected{% endif %}>Other</option>
+      </select>
+      {% if errors and errors.get('gender') %}<span class="field-error">{{ errors['gender'] }}</span>{% endif %}
+    </div>
+
+    <div class="form-field">
+      <label for="guardian">Parent / Guardian Name</label>
+      <input id="guardian" name="guardian" type="text" maxlength="100" value="{{ form_data.get('guardian', child['guardian']) }}" required>
+      {% if errors and errors.get('guardian') %}<span class="field-error">{{ errors['guardian'] }}</span>{% endif %}
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+      <button class="button" type="submit">Save Changes</button>
+      <a class="button-secondary" href="{{ url_for('children.child_detail', child_id=child['id']) }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

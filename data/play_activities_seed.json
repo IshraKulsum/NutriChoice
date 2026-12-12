@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Face-to-Face Peek-a-Boo & Warm Vocal Turn-Taking",
+    "age_min_months": 0,
+    "age_max_months": 5,
+    "age_band_label": "Birth to 5 months",
+    "domain": "Bonding & Early Communication",
+    "activity_idea": "Hold baby close, make warm eye contact, smile, and gently imitate the soft cooing sounds your baby makes during quiet awake moments.",
+    "caregiver_tip": "Responding warmly when baby looks or vocalises helps build early brain connections alongside exclusive breastfeeding.",
+    "safety_note": "Always support the baby's head and neck gently; keep loose scarves or small objects out of reach.",
+    "source_note": "WHO/UNICEF Nurturing Care Framework & NHM HBYC Guide",
+    "active": 1
+  },
+  {
+    "title": "Safe Tummy Time & Bright Cloth Reach",
+    "age_min_months": 0,
+    "age_max_months": 5,
+    "age_band_label": "Birth to 5 months",
+    "domain": "Movement & Vision",
+    "activity_idea": "On a clean mat while baby is wide awake, slowly wave a brightly coloured clean cotton cloth side to side so baby tracks with their eyes and lifts their head briefly.",
+    "caregiver_tip": "Keep sessions short and joyful; never leave baby unsupervised on raised surfaces.",
+    "safety_note": "Place baby on a firm, clean surface on the floor—never on high beds without rails.",
+    "source_note": "NHM Handbook for ASHA on HBYC",
+    "active": 1
+  },
+  {
+    "title": "Clean Bowl & Wooden Spoon Clack Play",
+    "age_min_months": 6,
+    "age_max_months": 8,
+    "age_band_label": "6–8 months",
+    "domain": "Sensory & Fine Motor",
+    "activity_idea": "Give baby a clean, unbreakable steel katori and smooth wooden or rounded spoon to tap, explore texture, and practice reaching and transferring from hand to hand.",
+    "caregiver_tip": "Name actions calmly ('tap, tap, bright katori!') during calm play before or after mealtime.",
+    "safety_note": "Ensure utensils are larger than a toddler choke-tube gauge with zero sharp rims or flaking paint.",
+    "source_note": "NHM HBYC Early Childhood Development Guide",
+    "active": 1
+  },
+  {
+    "title": "Hidden Cup Surprise & Name-Calling Games",
+    "age_min_months": 9,
+    "age_max_months": 11,
+    "age_band_label": "9–11 months",
+    "domain": "Curiosity & Finger Dexterity",
+    "activity_idea": "Place a large clean soft cloth toy partway under an overturned bowl and encourage baby to lift the bowl, clap hands, and point toward familiar objects you name.",
+    "caregiver_tip": "Celebrate curiosity calmly; encouraging gentle pinching with thumb and forefinger helps safe finger-food self-feeding skills.",
+    "safety_note": "Never use small buttons, coins, marbles, or nuts for pincer-grasp play.",
+    "source_note": "WHO/UNICEF Care for Child Development",
+    "active": 1
+  },
+  {
+    "title": "Stacking Cups, Kitchen Sorting & Colour Naming",
+    "age_min_months": 12,
+    "age_max_months": 23,
+    "age_band_label": "12–23 months",
+    "domain": "Language, Counting & Pretend Play",
+    "activity_idea": "Let your toddler stack large plastic/steel cups, nest katoris by size, or pretend-feed a clean cloth doll with an empty spoon while naming everyday foods and colours.",
+    "caregiver_tip": "Interactive pretend meals reduce mealtime pressure and build cheerful curiosity around family food variety.",
+    "safety_note": "Always supervise toddlers around household vessels and water buckets; keep hot stove zones completely blocked.",
+    "source_note": "NHM HBYC & WHO Nurturing Care Guide",
+    "active": 1
+  },
+  {
+    "title": "Storybook Food Riddle, Garden Hunt & Jump Games",
+    "age_min_months": 24,
+    "age_max_months": 59,
+    "age_band_label": "24–59 months (2–5 years)",
+    "domain": "Social Play, Gross Motor & Food Curiosity",
+    "activity_idea": "Let preschoolers help rinse sturdy washed vegetables in a basin, sort kitchen spoons by colour, hop along drawn floor shapes, or act out how plants grow like Pip the Pea.",
+    "caregiver_tip": "Children feel proud helping with safe, non-sharp tasks alongside washing hands before eating together.",
+    "safety_note": "Supervise near water basins and keep knives, matches, and hot pans safely away.",
+    "source_note": "ICDS Early Childhood Care & Education (ECCE)",
+    "active": 1
+  },
+  {
+    "title": "Build-a-Plate Guessing & Kitchen Helper Teamwork",
+    "age_min_months": 60,
+    "age_max_months": 120,
+    "age_band_label": "60 months & above",
+    "domain": "School-Age Food Literacy & Active Play",
+    "activity_idea": "Invite older children to set family mats, count five-group variety on plates together, keep water bottles filled, and enjoy daily outdoor skipping or catching games.",
+    "caregiver_tip": "Interactive learning fosters positive everyday habits without body-shaming or calorie obsession.",
+    "safety_note": "Ensure outdoor play areas are clear and hydrated with safe drinking water.",
+    "source_note": "FSSAI Eat Right School & CBSE/ICDS Health Literacy",
+    "active": 1
+  }
+]

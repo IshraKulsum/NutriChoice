@@ -1,0 +1,705 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}{{ child['name'] }} — Growth Support | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('growth_support.overview') }}">← Growth Support Overview</a>
+  <a href="{{ url_for('children.child_detail', child_id=child['id']) }}">Child Profile</a>
+  <a href="{{ url_for('growth_support.caregiver_handout', child_id=child['id']) }}">Printable Caregiver Handout →</a>
+  <a href="{{ url_for('growth_support.safe_foods_library') }}">Safe Food Library</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">GROWTH SUPPORT &amp; NUTRITION GUIDANCE</p>
+    <h1>{{ child['name'] }}</h1>
+    <p>
+      Profile age: <strong>{{ child['age'] }} months</strong>
+      · DOB: <strong>{{ child['date_of_birth'] or 'Not recorded' }}</strong>
+      · Sex: <strong>{{ child['gender'] }}</strong>
+      · Age band: <strong>{{ age_band_label }}</strong>
+    </p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;" class="no-print">
+    <span class="tag {% if screening.overall_severity == 'severe' %}tag-coral{% elif screening.overall_severity in ('review', 'invalid') %}tag-peach{% elif screening.overall_severity in ('monitor', 'incomplete') %}tag-butter{% else %}tag-mint{% endif %}">
+      {{ screening.screening_status }}
+    </span>
+    <a class="button-secondary button-sm" href="{{ url_for('growth_support.caregiver_handout', child_id=child['id']) }}">Print Caregiver Handout</a>
+  </div>
+</div>
+
+<!-- 10-Section Jump Navigation -->
+<nav class="subnav no-print" aria-label="Growth Support sections">
+  <a href="#sec-overview">1. Overview</a>
+  <a href="#sec-records">2. Measurements</a>
+  <a href="#sec-charts">3. Charts</a>
+  <a href="#sec-assessment">4. Assessment</a>
+  <a href="#sec-safe-foods">5. Safe Foods</a>
+  <a href="#sec-meal-guidance">6. Age &amp; Meal Guide</a>
+  <a href="#sec-play">7. Play Activities</a>
+  <a href="#sec-review">8. Health Worker Review</a>
+  <a href="#sec-referrals">9. Referrals</a>
+  <a href="#sec-followups">10. Follow-Up</a>
+</nav>
+
+<div class="note-box" style="margin-bottom:22px;">
+  <strong>Educational Screening &amp; Safety Notice</strong>
+  <p>{{ screening.clinical_release_notice }}</p>
+</div>
+
+<!-- Priority Referral Banner whenever concern/medical/oedema flags exist -->
+{% if referral_advice.referral_recommended or food_result.mode == 'medical_review_required' %}
+<section class="card {% if screening.overall_severity == 'severe' or food_result.mode == 'medical_review_required' %}card-peach{% else %}card-butter{% endif %}" style="margin-bottom:24px;">
+  <div class="row-heading">
+    <div>
+      <p class="eyebrow">PRIORITY ACTION (A) — PROFESSIONAL ASSESSMENT FIRST</p>
+      <h2>Arrange Health-Worker / Medical Review</h2>
+      <p style="margin-bottom:6px;">
+        <strong>{{ referral_advice.priority }}</strong> · Rule: <code>{{ referral_advice.rule_code }}</code><br>
+        {{ referral_advice.reason }}
+      </p>
+      <p style="margin:0;"><strong>Recommended Destination:</strong> {{ referral_advice.destination }} — {{ referral_advice.next_action }}</p>
+    </div>
+    <a class="button no-print" href="#sec-referrals">Create / Manage Referral ↓</a>
+  </div>
+  <p class="field-hint" style="margin-top:8px;">Source reference: {{ referral_advice.source }}. Food education below never substitutes for health-worker or medical assessment.</p>
+</section>
+{% endif %}
+
+<!-- SECTION 1: GROWTH OVERVIEW -->
+<section id="sec-overview" class="card" style="margin-bottom:24px;">
+  <div class="row-heading" style="margin-bottom:12px;">
+    <div>
+      <p class="eyebrow">SECTION 1 · GROWTH OVERVIEW</p>
+      <h2>Profile Summary &amp; Birth-Date Settings</h2>
+    </div>
+    {% if screening.outside_under5_scope %}
+      <span class="tag tag-lavender">Age >= 60 months (Under-5 Standards Withheld)</span>
+    {% endif %}
+  </div>
+
+  <div class="grid-3" style="margin-bottom:16px;">
+    <div class="note-box" style="margin:0;">
+      <strong>Latest Measurement</strong>
+      {% if screening.latest_record %}
+        <p>{{ screening.latest_record['date'] }}: {{ screening.latest_record['height'] }} cm · {{ screening.latest_record['weight'] }} kg
+        {% if screening.latest_record['muac_cm'] %} · MUAC {{ screening.latest_record['muac_cm'] }} cm{% endif %}</p>
+      {% else %}
+        <p>No measurements recorded yet.</p>
+      {% endif %}
+    </div>
+    <div class="note-box" style="margin:0;">
+      <strong>Latest Staff Review</strong>
+      {% if reviews %}
+        <p>{{ reviews[0]['reviewed_at'][:10] }} by {{ reviews[0]['reviewer_name'] }} ({{ reviews[0]['reviewer_role'] }})</p>
+      {% else %}
+        <p>No health-worker review logged yet.</p>
+      {% endif %}
+    </div>
+    <div class="note-box" style="margin:0;">
+      <strong>Referral &amp; Follow-up Status</strong>
+      {% if referrals %}
+        <p>{{ referrals[0]['status'] }} — {{ referrals[0]['referred_to'] }} (Due: {{ referrals[0]['follow_up_date'] or 'Not set' }})</p>
+      {% else %}
+        <p>No active referral logged.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <form method="POST" action="{{ url_for('growth_support.update_child_meta', child_id=child['id']) }}" class="form-grid no-print">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field">
+      <label for="gs_dob">Date of Birth (for exact WHO age in days)</label>
+      <input id="gs_dob" name="date_of_birth" type="date" max="{{ today }}" value="{{ child['date_of_birth'] }}">
+    </div>
+    <div class="form-field">
+      <label for="gs_gender">Biological Sex (WHO reference selection)</label>
+      <select id="gs_gender" name="gender" required>
+        <option value="Male" {% if child['gender'] == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if child['gender'] == 'Female' %}selected{% endif %}>Female</option>
+        <option value="Other" {% if child['gender'] == 'Other' %}selected{% endif %}>Other (WHO M/F calculation withheld)</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="gs_notes">Care Context Note (non-clinical)</label>
+      <input id="gs_notes" name="child_notes" type="text" maxlength="400" value="{{ child['child_notes'] or '' }}" placeholder="Optional demo context note">
+    </div>
+    <div class="form-field" style="justify-content:flex-end;">
+      <button type="submit" class="button-secondary">Update Birth Date &amp; Sex</button>
+    </div>
+  </form>
+</section>
+
+<!-- SECTION 2: GROWTH MEASUREMENT RECORDS -->
+<section id="sec-records" class="card" style="margin-bottom:24px;">
+  <p class="eyebrow">SECTION 2 · GROWTH MEASUREMENT RECORDS</p>
+  <h2>Record Measurement &amp; Inspect Measurement History</h2>
+  <p class="field-hint" style="margin-bottom:14px;">
+    WHO length vs. height guidance: measure lying down (recumbent length) under 24 months and standing height at 24 months or older. MUAC applies strictly to 6–59 months. Oedema assessment should only be marked Yes/No by trained staff.
+  </p>
+
+  <form method="POST" action="{{ url_for('growth_support.add_measurement', child_id=child['id']) }}" class="form-grid no-print" style="margin-bottom:20px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field">
+      <label for="m_date">Measurement Date</label>
+      <input id="m_date" name="measurement_date" type="date" max="{{ today }}" value="{{ today }}" required>
+    </div>
+    <div class="form-field">
+      <label for="m_weight">Weight (kg)</label>
+      <input id="m_weight" name="weight" type="number" min="{{ min_weight }}" max="{{ max_weight|int }}" step="0.1" placeholder="e.g. 10.5" required>
+    </div>
+    <div class="form-field">
+      <label for="m_height">Length / Height (cm)</label>
+      <input id="m_height" name="height" type="number" min="{{ min_height|int }}" max="{{ max_height|int }}" step="0.1" placeholder="e.g. 82.0" required>
+    </div>
+    <div class="form-field">
+      <label for="m_method">Measurement Method</label>
+      <select id="m_method" name="measure_method" required>
+        <option value="recumbent_length" {% if (eff_age_months is not none and eff_age_months < 24) %}selected{% endif %}>Recumbent length (lying down)</option>
+        <option value="standing_height" {% if (eff_age_months is none or eff_age_months >= 24) %}selected{% endif %}>Standing height</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="m_muac">MUAC (cm — 6 to 59 months only, optional)</label>
+      <input id="m_muac" name="muac_cm" type="number" min="{{ muac_min }}" max="{{ muac_max }}" step="0.1"
+             placeholder="{% if eff_age_months is not none and (eff_age_months < 6 or eff_age_months >= 60) %}Outside 6–59m scope{% else %}e.g. 13.2{% endif %}"
+             {% if eff_age_months is not none and (eff_age_months < 6 or eff_age_months >= 60) %}data-outside-muac="true"{% endif %}>
+      <span class="field-hint">Under-five MUAC cut-offs apply only to ages 6–59 months.</span>
+    </div>
+    <div class="form-field">
+      <label for="m_oedema">Bilateral Pitting Oedema (Trained Staff Only)</label>
+      <select id="m_oedema" name="oedema_status">
+        <option value="unknown">Not checked / Unknown</option>
+        <option value="no">No (checked by trained staff)</option>
+        <option value="yes">Yes — urgent medical assessment needed</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="m_recorder">Recorded By (Name or Initials)</label>
+      <input id="m_recorder" name="recorded_by" type="text" maxlength="100" placeholder="e.g. Sunita (AWW)" required>
+    </div>
+    <div class="form-field">
+      <label for="m_role">Recorder Role</label>
+      <select id="m_role" name="recorder_role" required>
+        {% for role in recorder_roles %}
+        <option value="{{ role }}">{{ role }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-field form-grid-full">
+      <label for="m_notes">Measurement Notes</label>
+      <input id="m_notes" name="measurement_notes" type="text" maxlength="400" placeholder="Optional scale/technique note or context...">
+    </div>
+    <div class="form-field form-grid-full">
+      <button type="submit" class="button">Save Measurement &amp; Update Screening</button>
+    </div>
+  </form>
+
+  {% if screening.record_series %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Weight / Height</th>
+          <th>Method &amp; MUAC</th>
+          <th>Age at Visit</th>
+          <th>WAZ / HAZ / WHZ</th>
+          <th>Recorder &amp; Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in screening.record_series|reverse %}
+        {% set w = item.who %}
+        <tr>
+          <td>{{ item.date }}</td>
+          <td>{{ item.weight }} kg · {{ item.height }} cm</td>
+          <td>
+            {{ item.method or 'Method missing' }}
+            {% if item.muac_cm %}<br><span class="field-hint">MUAC: {{ item.muac_cm }} cm</span>{% endif %}
+            {% if item.oedema_status == 'yes' %}<br><span class="tag tag-coral">Oedema: Yes</span>{% endif %}
+          </td>
+          <td>
+            {% if w.age_months is not none %}
+              {{ '%.1f'|format(w.age_months) }} m ({{ w.age_days }} d)
+            {% else %}
+              <span class="field-hint">DOB missing</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if w.status == 'outside_under5_scope' %}
+              <span class="field-hint">>= 60m (Withheld)</span>
+            {% elif w.status == 'reference_unavailable' %}
+              <span class="field-hint">Ref unavailable</span>
+            {% else %}
+              WAZ: <strong>{{ w.waz if w.waz is not none else '—' }}</strong> ·
+              LAZ/HAZ: <strong>{{ w.haz if w.haz is not none else '—' }}</strong> ·
+              WLZ/WHZ: <strong>{{ w.whz if w.whz is not none else '—' }}</strong>
+            {% endif %}
+          </td>
+          <td>
+            {{ item.recorded_by or 'Legacy entry' }}{% if item.recorder_role %} ({{ item.recorder_role }}){% endif %}
+            {% if item.notes %}<div class="field-hint">{{ item.notes }}</div>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    {{ pip_mascot('think', 'md', 'Pip empty measurements') }}
+    <p style="margin:0;">No measurements logged yet. Use the form above to add the first dated record.</p>
+  </div>
+  {% endif %}
+</section>
+
+<!-- SECTION 3: GROWTH CHARTS -->
+<section id="sec-charts" class="card" style="margin-bottom:24px;">
+  <p class="eyebrow">SECTION 3 · GROWTH CHARTS</p>
+  <h2>Longitudinal Measurement &amp; Z-Score Trends</h2>
+  <p class="field-hint">Calendar-date proportioned charts with collapsible accessible data tables below each graph.</p>
+
+  <div class="grid-2" style="margin-top:12px;">
+    <div>
+      <h3 style="font-size:1.05rem;">Height / Length Over Time (cm)</h3>
+      <div id="gs-height-chart" class="chart-container"></div>
+      <div id="gs-height-chart-details" class="chart-details" aria-live="polite"></div>
+    </div>
+    <div>
+      <h3 style="font-size:1.05rem;">Weight Over Time (kg)</h3>
+      <div id="gs-weight-chart" class="chart-container"></div>
+      <div id="gs-weight-chart-details" class="chart-details" aria-live="polite"></div>
+    </div>
+  </div>
+
+  {% if z_chart_records and not screening.outside_under5_scope %}
+  <div style="margin-top:18px;">
+    <h3 style="font-size:1.05rem;">WHO Z-Score Trajectory (WAZ / HAZ / WHZ — Under 5 Years)</h3>
+    <div id="gs-zscore-chart" class="chart-container"></div>
+    <div id="gs-zscore-chart-details" class="chart-details" aria-live="polite"></div>
+  </div>
+  {% endif %}
+  <script type="application/json" id="gs-anthro-data">{{ chart_records | tojson }}</script>
+  <script type="application/json" id="gs-zscore-data">{{ z_chart_records | tojson }}</script>
+</section>
+
+<!-- SECTION 4: GROWTH ASSESSMENT (SEPARATE INDICATORS) -->
+<section id="sec-assessment" class="card" style="margin-bottom:24px;">
+  <p class="eyebrow">SECTION 4 · SEPARATE SCREENING INDICATORS (NOT A MEDICAL DIAGNOSIS)</p>
+  <h2>Growth Assessment &amp; Data Quality Check</h2>
+  <p style="margin-bottom:14px;">
+    Overall Screen:
+    <span class="tag {% if screening.overall_severity == 'severe' %}tag-coral{% elif screening.overall_severity in ('review', 'invalid') %}tag-peach{% elif screening.overall_severity in ('monitor', 'incomplete') %}tag-butter{% else %}tag-mint{% endif %}">
+      {{ screening.screening_status }}
+    </span>
+    <span class="field-hint" style="margin-left:8px;">Reference: {{ screening.reference_version }}</span>
+  </p>
+
+  <div class="grid-4" style="margin-bottom:16px;">
+    <article class="card card-butter">
+      <p class="eyebrow">UNDERWEIGHT SCREEN (WAZ)</p>
+      <h3 style="font-size:1rem;">{{ screening.waz_screen.label }}</h3>
+      <p class="field-hint" style="margin:0;">{{ screening.waz_screen.detail }}</p>
+    </article>
+    <article class="card card-lavender">
+      <p class="eyebrow">STUNTING SCREEN (LAZ / HAZ)</p>
+      <h3 style="font-size:1rem;">{{ screening.haz_screen.label }}</h3>
+      <p class="field-hint" style="margin:0;">{{ screening.haz_screen.detail }}</p>
+    </article>
+    <article class="card card-peach">
+      <p class="eyebrow">WASTING SCREEN (WLZ / WHZ)</p>
+      <h3 style="font-size:1rem;">{{ screening.whz_screen.label }}</h3>
+      <p class="field-hint" style="margin:0;">{{ screening.whz_screen.detail }}</p>
+    </article>
+    <article class="card card-mint">
+      <p class="eyebrow">MUAC SCREEN (6–59M ONLY)</p>
+      <h3 style="font-size:1rem;">{{ screening.muac_screen.label }}</h3>
+      <p class="field-hint" style="margin:0;">{{ screening.muac_screen.detail }}</p>
+    </article>
+  </div>
+
+  <div class="note-box" style="margin-bottom:12px;">
+    <strong>Longitudinal Growth Trend</strong>
+    <p>{{ screening.trend.summary }}</p>
+  </div>
+
+  {% if screening.triggers %}
+  <div class="note-box butter" style="margin-bottom:12px;">
+    <strong>What Triggered This Screening Status</strong>
+    <ul style="margin:6px 0 0;padding-left:18px;">
+      {% for trig in screening.triggers %}
+      <li>{{ trig }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if screening.quality_warnings %}
+  <div class="note-box peach">
+    <strong>Measurement Completeness &amp; Technique Warnings</strong>
+    <ul style="margin:6px 0 0;padding-left:18px;">
+      {% for qw in screening.quality_warnings %}
+      <li>{{ qw }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+
+<!-- SECTION 5: SAFE FOOD RECOMMENDATIONS & ALLERGY PROFILE -->
+<section id="sec-safe-foods" class="card" style="margin-bottom:24px;">
+  <div class="row-heading" style="margin-bottom:12px;">
+    <div>
+      <p class="eyebrow">SECTION 5 · SAFE FOOD RECOMMENDATIONS (DETERMINISTIC FILTER)</p>
+      <h2>Caregiver Allergies, Dietary Pattern &amp; Safe Food Ideas</h2>
+    </div>
+    <a class="button-secondary button-sm no-print" href="{{ url_for('growth_support.caregiver_handout', child_id=child['id']) }}">Open Printable Handout →</a>
+  </div>
+
+  <form method="POST" action="{{ url_for('growth_support.save_food_profile', child_id=child['id']) }}" class="form-card no-print" style="margin-bottom:20px;background:var(--cream);">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="allergy_status">Allergy Status (Never treat unknown as "no allergies")</label>
+        <select id="allergy_status" name="allergy_status">
+          {% for code, lbl in allergy_status_choices %}
+          <option value="{{ code }}" {% if food_profile.get('allergy_status') == code %}selected{% endif %}>{{ lbl }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="dietary_pattern">Family Dietary Pattern</label>
+        <select id="dietary_pattern" name="dietary_pattern">
+          {% for code, lbl in diet_choices %}
+          <option value="{{ code }}" {% if food_profile.get('dietary_pattern') == code %}selected{% endif %}>{{ lbl }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field form-grid-full">
+        <span style="font-weight:700;font-size:0.9rem;">Known Food Allergens (Strictly Excluded)</span>
+        <div class="checkbox-group">
+          {% for acode, alabel in allergen_choices %}
+          <label class="checkbox-pill">
+            <input type="checkbox" name="known_allergens" value="{{ acode }}" {% if acode in known_allergens_list %}checked{% endif %}>
+            {{ alabel }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="excluded_foods">Cultural / Religious / Personal Foods Avoided</label>
+        <input id="excluded_foods" name="excluded_foods" type="text" maxlength="300" value="{{ food_profile.get('excluded_foods', '') }}" placeholder="e.g. banana, beef, pork (comma-separated)">
+      </div>
+      <div class="form-field">
+        <label for="local_unavail">Foods Unavailable Locally</label>
+        <input id="local_unavail" name="local_unavailable_foods" type="text" maxlength="300" value="{{ food_profile.get('local_unavailable_foods', '') }}" placeholder="e.g. fish, papaya (comma-separated)">
+      </div>
+      <div class="form-field">
+        <label for="swallowing_concerns">Swallowing or Chewing Difficulty</label>
+        <select id="swallowing_concerns" name="feeding_or_swallowing_concerns">
+          <option value="no" {% if food_profile.get('feeding_or_swallowing_concerns') == 'no' %}selected{% endif %}>No chewing/swallowing trouble reported</option>
+          <option value="unknown" {% if food_profile.get('feeding_or_swallowing_concerns') == 'unknown' %}selected{% endif %}>Not yet checked</option>
+          <option value="yes" {% if food_profile.get('feeding_or_swallowing_concerns') == 'yes' %}selected{% endif %}>Yes — swallowing/chewing difficulty (route to doctor)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="updated_by">Profile Updated By</label>
+        <input id="updated_by" name="updated_by" type="text" maxlength="100" value="{{ food_profile.get('updated_by', '') }}" placeholder="e.g. Meera / ASHA">
+      </div>
+      <div class="form-field form-grid-full">
+        <span style="font-weight:700;font-size:0.9rem;">Clinical Red Flags (Withholds food plan &amp; routes to medical review)</span>
+        {% set existing_flags = (food_profile.get('medical_red_flags') or '').split(',') %}
+        <div class="checkbox-group">
+          {% for fcode, flbl in [('swallowing_difficulty', 'Swallowing difficulty'), ('repeated_vomiting', 'Repeated vomiting'), ('persistent_diarrhoea', 'Persistent diarrhoea'), ('prescribed_diet', 'Doctor prescribed special diet'), ('severe_illness', 'Severe illness / lethargy')] %}
+          <label class="checkbox-pill">
+            <input type="checkbox" name="medical_red_flags" value="{{ fcode }}" {% if fcode in existing_flags %}checked{% endif %}>
+            {{ flbl }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="form-field form-grid-full">
+        <label for="clinician_note">Clinician Advice / Existing Special Notes</label>
+        <input id="clinician_note" name="clinician_advice_note" type="text" maxlength="400" value="{{ food_profile.get('clinician_advice_note', '') }}" placeholder="Optional guidance noted from doctor/clinic visit">
+      </div>
+      <div class="form-field form-grid-full">
+        <button type="submit" class="button">Save Preferences &amp; Refresh Safe Food Ideas</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Panel B Header: Clearly Disclaimed -->
+  <div class="note-box butter" style="margin-bottom:14px;">
+    <strong>Panel (B): General food ideas — not a treatment plan</strong>
+    <p>{{ food_result.disclaimer }}</p>
+  </div>
+
+  {% for caution in food_result.cautions %}
+  <div class="note-box peach" style="margin-bottom:10px;">
+    <strong>Important Feeding &amp; Safety Caution</strong>
+    <p>{{ caution }}</p>
+  </div>
+  {% endfor %}
+
+  {% if food_result.eligible_foods %}
+  <div class="grid-3" style="margin-top:14px;">
+    {% for item in food_result.eligible_foods %}
+    <article class="food-card">
+      <div class="food-card-head">
+        {{ food_svg(item['icon_key'], '48') }}
+        <div>
+          <span class="tag {{ food_group_map.get(item['food_group'], {}).get('badge_class', 'tag-mint') }}">{{ item['food_group'] }}</span>
+          <h3 style="margin-top:6px;">{{ item['name'] }}</h3>
+          {% if item['local_names'] %}<div class="field-hint">{{ item['local_names'] }}</div>{% endif %}
+        </div>
+      </div>
+      <p style="font-size:0.88rem;margin:0;"><strong>Texture &amp; Prep:</strong> {{ item['texture_guidance'] }} {{ item['preparation'] }}</p>
+      <p style="font-size:0.85rem;margin:0;"><strong>Role:</strong> {{ item['nutritional_role'] }}</p>
+      {% if item['choking_notes'] %}<p style="font-size:0.84rem;margin:0;color:var(--coral-deep);"><strong>Choking Safety:</strong> {{ item['choking_notes'] }}</p>{% endif %}
+      <p style="font-size:0.82rem;margin:0;color:var(--text-muted);">
+        <strong>Allergens:</strong> {{ item['allergen_tags'] or 'None tagged among common 8' }}
+        {% if item['needs_allergy_confirmation'] %} · <em>Verify with caregiver (allergy status unknown)</em>{% endif %}
+        · <strong>Diet:</strong> {{ item['vegetarian_flag']|replace('_', '-')|title }}
+      </p>
+      {% if item['affordable_alternatives'] %}
+      <p style="font-size:0.82rem;margin:0;"><strong>Affordable local options:</strong> {{ item['affordable_alternatives'] }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if food_result.excluded_foods %}
+  <details class="chart-details" style="margin-top:16px;">
+    <summary>Why {{ food_result.excluded_foods|length }} catalogue item(s) were hidden by safety/preference rules</summary>
+    <ul>
+      {% for ex in food_result.excluded_foods %}
+      <li><strong>{{ ex.name }}:</strong> {{ ex.reason }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</section>
+
+<!-- SECTION 6: FOOD AND MEAL GUIDANCE -->
+<section id="sec-meal-guidance" class="card" style="margin-bottom:24px;">
+  <p class="eyebrow">SECTION 6 · AGE-BASED FOOD &amp; HYGIENE GUIDANCE</p>
+  <h2>{{ food_result.age_guide.title }}</h2>
+  <div class="grid-3" style="margin-bottom:16px;">
+    <div class="note-box" style="margin:0;">
+      <strong>Everyday Guidance</strong>
+      <p>{{ food_result.age_guide.what_to_do }}</p>
+    </div>
+    <div class="note-box butter" style="margin:0;">
+      <strong>Safe Texture &amp; Consistency</strong>
+      <p>{{ food_result.age_guide.texture }}</p>
+    </div>
+    <div class="note-box peach" style="margin:0;">
+      <strong>Critical Safety Rules</strong>
+      <p>{{ food_result.age_guide.safety }}</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+    <a class="button-secondary button-sm" href="{{ url_for('growth_support.age_guidance_page') }}">Compare All 5 Age Bands →</a>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.food_safety') }}">Handwashing &amp; Food Hygiene →</a>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.hydration') }}">Safe Water &amp; Hydration →</a>
+  </div>
+</section>
+
+<!-- SECTION 7: DEVELOPMENTAL PLAY ACTIVITIES -->
+<section id="sec-play" class="card" style="margin-bottom:24px;">
+  <p class="eyebrow">SECTION 7 · DEVELOPMENTAL PLAY ACTIVITIES</p>
+  <h2>Warm Play, Talk &amp; Curiosity Ideas ({{ age_band_label }})</h2>
+  {% if child_play %}
+  <div class="grid-2" style="margin-top:12px;">
+    {% for p in child_play %}
+    <article class="card card-lavender">
+      <span class="tag tag-lavender">{{ p['domain'] }}</span>
+      <h3 style="margin-top:8px;">{{ p['title'] }}</h3>
+      <p style="font-size:0.9rem;">{{ p['activity_idea'] }}</p>
+      <p style="font-size:0.84rem;margin-bottom:4px;"><strong>Caregiver Tip:</strong> {{ p['caregiver_tip'] }}</p>
+      <p class="field-hint" style="margin:0;"><strong>Play Safety:</strong> {{ p['safety_note'] }} ({{ p['source_note'] }})</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Select or verify child age to view age-matched developmental play activities, or browse all bands on the Age Guidance page.</p>
+  {% endif %}
+</section>
+
+<!-- SECTION 8: HEALTH WORKER REVIEW -->
+<section id="sec-review" class="card" style="margin-bottom:24px;">
+  <p class="eyebrow">SECTION 8 · HEALTH WORKER REVIEW AUDIT LOG</p>
+  <h2>Record Health-Worker Review Sign-Off</h2>
+  <form method="POST" action="{{ url_for('growth_support.add_review', child_id=child['id']) }}" class="form-grid no-print" style="margin-bottom:18px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-field">
+      <label for="rev_name">Reviewer Name / ID</label>
+      <input id="rev_name" name="reviewer_name" type="text" maxlength="100" placeholder="e.g. Dr. Kavita / Supervisor AWC-4" required>
+    </div>
+    <div class="form-field">
+      <label for="rev_role">Reviewer Role</label>
+      <select id="rev_role" name="reviewer_role" required>
+        {% for role in recorder_roles %}
+        <option value="{{ role }}">{{ role }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="rev_ref_needed">Referral Needed After Review?</label>
+      <select id="rev_ref_needed" name="referral_needed">
+        <option value="0" {% if not referral_advice.referral_recommended %}selected{% endif %}>No — routine monitoring / follow-up</option>
+        <option value="1" {% if referral_advice.referral_recommended %}selected{% endif %}>Yes — arrange health-worker / facility referral</option>
+      </select>
+    </div>
+    <div class="form-field form-grid-full">
+      <label for="rev_notes">Review Notes (non-diagnostic record notes)</label>
+      <input id="rev_notes" name="review_notes" type="text" maxlength="500" placeholder="Summary of appetite check, feeding context verification, or caregiver counselling">
+    </div>
+    <div class="form-field form-grid-full">
+      <button type="submit" class="button-secondary">Save Health Worker Review</button>
+    </div>
+  </form>
+
+  {% if reviews %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Reviewed Date</th>
+          <th>Reviewer &amp; Role</th>
+          <th>Status Snapshot</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rv in reviews %}
+        <tr>
+          <td>{{ rv['reviewed_at'][:16] }}</td>
+          <td>{{ rv['reviewer_name'] }}<div class="field-hint">{{ rv['reviewer_role'] }}</div></td>
+          <td>{{ rv['screening_status'] }}{% if rv['referral_needed'] %} · <strong>Referral Flagged</strong>{% endif %}</td>
+          <td>{{ rv['review_notes'] or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="field-hint">No Health Worker Reviews recorded yet.</p>
+  {% endif %}
+</section>
+
+<!-- SECTION 9: REFERRAL MANAGEMENT & SECTION 10: FOLLOW-UP TRACKING -->
+<section id="sec-referrals" class="card" style="margin-bottom:24px;">
+  <p class="eyebrow">SECTION 9 · VERIFIED REFERRAL MANAGEMENT</p>
+  <h2>Create &amp; Track Referrals</h2>
+  <p class="field-hint">Rule Match: <code>{{ referral_advice.rule_code }}</code> — {{ referral_advice.destination }}</p>
+
+  <form method="POST" action="{{ url_for('growth_support.create_referral', child_id=child['id']) }}" class="form-grid no-print" style="margin-bottom:22px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="rule_code" value="{{ referral_advice.rule_code }}">
+    <input type="hidden" name="rule_source" value="{{ referral_advice.source }}">
+    <div class="form-field">
+      <label for="ref_reason">Referral Reason</label>
+      <input id="ref_reason" name="referral_reason" type="text" maxlength="300" value="{{ referral_advice.reason }}" required>
+    </div>
+    <div class="form-field">
+      <label for="ref_to">Referred To (Facility / Worker)</label>
+      <input id="ref_to" name="referred_to" type="text" maxlength="160" value="{{ referral_advice.destination }}" required>
+    </div>
+    <div class="form-field">
+      <label for="ref_facility">Facility Type</label>
+      <select id="ref_facility" name="facility_type">
+        <option value="Anganwadi / VHSND">Anganwadi / VHSND</option>
+        <option value="PHC / CHC Medical Officer">PHC / CHC Medical Officer</option>
+        <option value="Nutrition Rehabilitation Centre (NRC)">Nutrition Rehabilitation Centre (NRC)</option>
+        <option value="District Paediatric Clinic">District Paediatric Clinic</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="ref_priority">Priority Level</label>
+      <input id="ref_priority" name="priority_level" type="text" maxlength="80" value="{{ referral_advice.priority }}">
+    </div>
+    <div class="form-field">
+      <label for="ref_date">Referral Date</label>
+      <input id="ref_date" name="referral_date" type="date" value="{{ today }}" required>
+    </div>
+    <div class="form-field">
+      <label for="ref_follow_date">Follow-Up Due Date</label>
+      <input id="ref_follow_date" name="follow_up_date" type="date" value="{{ referral_advice.suggested_followup_date }}">
+    </div>
+    <div class="form-field">
+      <label for="ref_by">Created By (Staff Name)</label>
+      <input id="ref_by" name="created_by" type="text" maxlength="100" placeholder="e.g. Sunita (AWW)" required>
+    </div>
+    <div class="form-field">
+      <label for="ref_role">Staff Role</label>
+      <select id="ref_role" name="reviewer_role">
+        {% for role in recorder_roles %}
+        <option value="{{ role }}">{{ role }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-field form-grid-full">
+      <label for="ref_next">Next Action Plan</label>
+      <input id="ref_next" name="next_action" type="text" maxlength="300" value="{{ referral_advice.next_action }}">
+    </div>
+    <div class="form-field form-grid-full">
+      <button type="submit" class="button">Save Referral &amp; Schedule Follow-Up</button>
+    </div>
+  </form>
+
+  <div id="sec-followups">
+    <p class="eyebrow">SECTION 10 · FOLLOW-UP TRACKING</p>
+    <h3>Active &amp; Historical Referrals</h3>
+    {% if referrals %}
+    <div style="display:grid;gap:14px;">
+      {% for rf in referrals %}
+      <div class="note-box {% if rf['follow_up_date'] and rf['follow_up_date'] < today and rf['status'] != 'Completed / Closed' %}coral{% endif %}" style="margin:0;">
+        <div class="row-heading" style="margin-bottom:8px;">
+          <div>
+            <strong>{{ rf['referred_to'] }} ({{ rf['priority_level'] }})</strong>
+            <div class="field-hint">Referred {{ rf['referral_date'] }} by {{ rf['created_by'] }} · Rule {{ rf['rule_code'] }} · Due: {{ rf['follow_up_date'] or 'Not scheduled' }}</div>
+          </div>
+          <span class="tag {% if rf['status'] == 'Completed / Closed' %}tag-mint{% else %}tag-lavender{% endif %}">{{ rf['status'] }}</span>
+        </div>
+        <p style="margin-bottom:8px;">{{ rf['referral_reason'] }}{% if rf['outcome_note'] %} · <strong>Outcome:</strong> {{ rf['outcome_note'] }}{% endif %}</p>
+        <form method="POST" action="{{ url_for('growth_support.update_referral', referral_id=rf['id']) }}" class="form-grid no-print">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="form-field">
+            <label>Update Status</label>
+            <select name="status">
+              {% for rs in referral_statuses %}
+              <option value="{{ rs }}" {% if rf['status'] == rs %}selected{% endif %}>{{ rs }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Follow-Up Due Date</label>
+            <input name="follow_up_date" type="date" value="{{ rf['follow_up_date'] or '' }}">
+          </div>
+          <div class="form-field">
+            <label>Outcome / Visit Note</label>
+            <input name="outcome_note" type="text" maxlength="400" value="{{ rf['outcome_note'] or '' }}" placeholder="Summary from facility/home visit">
+          </div>
+          <div class="form-field">
+            <label>Next Action</label>
+            <input name="next_action" type="text" maxlength="300" value="{{ rf['next_action'] or '' }}">
+          </div>
+          <div class="form-field form-grid-full">
+            <button type="submit" class="button-secondary button-sm">Update Follow-Up</button>
+          </div>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="field-hint">No referrals or follow-up visits scheduled for {{ child['name'] }} yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

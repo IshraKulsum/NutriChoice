@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-grains" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#FFF1B8"/>
+    <path d="M32 48 V18" stroke="#8C6726" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="26" cy="24" rx="4.5" ry="2.6" transform="rotate(-30 26 24)" fill="#E3AD4D" stroke="#8C6726" stroke-width="1.6"/>
+    <ellipse cx="38" cy="24" rx="4.5" ry="2.6" transform="rotate(30 38 24)" fill="#E3AD4D" stroke="#8C6726" stroke-width="1.6"/>
+    <ellipse cx="25" cy="32" rx="4.5" ry="2.6" transform="rotate(-30 25 32)" fill="#E3AD4D" stroke="#8C6726" stroke-width="1.6"/>
+    <ellipse cx="39" cy="32" rx="4.5" ry="2.6" transform="rotate(30 39 32)" fill="#E3AD4D" stroke="#8C6726" stroke-width="1.6"/>
+    <ellipse cx="26" cy="40" rx="4.5" ry="2.6" transform="rotate(-25 26 40)" fill="#E3AD4D" stroke="#8C6726" stroke-width="1.6"/>
+    <ellipse cx="38" cy="40" rx="4.5" ry="2.6" transform="rotate(25 38 40)" fill="#E3AD4D" stroke="#8C6726" stroke-width="1.6"/>
+    <circle cx="32" cy="15" r="3" fill="#E3AD4D" stroke="#8C6726" stroke-width="1.6"/>
+  </symbol>
+
+  <symbol id="icon-rice" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#DDF3E4"/>
+    <path d="M16 32 C16 23, 48 23, 48 32 Z" fill="#FFFFFF" stroke="#356E64" stroke-width="2"/>
+    <circle cx="26" cy="27" r="2" fill="#88C9A1"/>
+    <circle cx="34" cy="26" r="2" fill="#E98C78"/>
+    <circle cx="39" cy="28" r="1.8" fill="#F6C86E"/>
+    <path d="M14 32 H50 C49 44, 41 49, 32 49 C23 49, 15 44, 14 32 Z" fill="#4F8F83" stroke="#34433F" stroke-width="2"/>
+    <path d="M24 49 H40" stroke="#34433F" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-bowl" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#DDF3E4"/>
+    <path d="M16 32 C16 23, 48 23, 48 32 Z" fill="#FFFFFF" stroke="#356E64" stroke-width="2"/>
+    <circle cx="26" cy="27" r="2" fill="#88C9A1"/>
+    <circle cx="34" cy="26" r="2" fill="#E98C78"/>
+    <circle cx="39" cy="28" r="1.8" fill="#F6C86E"/>
+    <path d="M14 32 H50 C49 44, 41 49, 32 49 C23 49, 15 44, 14 32 Z" fill="#4F8F83" stroke="#34433F" stroke-width="2"/>
+    <path d="M24 49 H40" stroke="#34433F" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-pulses" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#FFE5D6"/>
+    <ellipse cx="26" cy="34" rx="10" ry="7" transform="rotate(-18 26 34)" fill="#E99A5C" stroke="#7A4520" stroke-width="2"/>
+    <ellipse cx="39" cy="30" rx="10" ry="7" transform="rotate(15 39 30)" fill="#F3B86A" stroke="#7A4520" stroke-width="2"/>
+    <circle cx="24" cy="34" r="2" fill="#FFF9F1"/>
+    <circle cx="38" cy="29" r="2" fill="#FFF9F1"/>
+    <ellipse cx="33" cy="42" rx="8.5" ry="5.5" fill="#D87D4A" stroke="#7A4520" stroke-width="2"/>
+  </symbol>
+
+  <symbol id="icon-carrot" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#FFE5D6"/>
+    <path d="M38 15 C34 11, 31 16, 33 21 M42 18 C46 13, 49 18, 43 22" stroke="#356E64" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M20 46 L34 21 C38 19, 44 25, 42 29 L23 48 C21 49, 19 48, 20 46 Z" fill="#EE8354" stroke="#7A381D" stroke-width="2"/>
+    <path d="M31 28 L35 31 M27 35 L30 37" stroke="#7A381D" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-leafy" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#DDF3E4"/>
+    <path d="M32 48 V22" stroke="#2F685E" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M32 40 C19 37, 17 22, 32 16 C47 22, 45 37, 32 40 Z" fill="#6BB697" stroke="#2F685E" stroke-width="2"/>
+    <path d="M32 28 L25 24 M32 33 L39 29" stroke="#2F685E" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-pumpkin" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#FFF1B8"/>
+    <path d="M32 16 C32 13, 35 12, 37 14" stroke="#356E64" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="32" cy="34" rx="16" ry="13" fill="#F09B4B" stroke="#7A4520" stroke-width="2"/>
+    <ellipse cx="32" cy="34" rx="7.5" ry="13" fill="#F5AE65" stroke="#7A4520" stroke-width="1.8"/>
+  </symbol>
+
+  <symbol id="icon-fruit" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#FFE5D6"/>
+    <path d="M32 19 C32 14, 36 12, 41 14 C40 19, 36 21, 32 19 Z" fill="#6BB697" stroke="#2F685E" stroke-width="1.8"/>
+    <circle cx="32" cy="35" r="14" fill="#E98C78" stroke="#7A381D" stroke-width="2"/>
+    <circle cx="27" cy="30" r="3" fill="#FFF9F1" fill-opacity="0.5"/>
+  </symbol>
+
+  <symbol id="icon-banana" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#FFF1B8"/>
+    <path d="M18 39 C26 46, 42 41, 46 21 C47 18, 43 17, 42 20 C37 33, 27 38, 19 36 C17 36, 17 38, 18 39 Z" fill="#F7D259" stroke="#8C6726" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M44 19 L46 16" stroke="#8C6726" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-dairy" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#EAE3FA"/>
+    <path d="M21 20 H43 L40 46 H24 Z" fill="#FFFFFF" stroke="#4D4273" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M22.5 29 H41.5 L40 45 H24 Z" fill="#DDEFFB"/>
+    <circle cx="32" cy="36" r="3.2" fill="#4F8F83" fill-opacity="0.45"/>
+  </symbol>
+
+  <symbol id="icon-egg" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#EAE3FA"/>
+    <path d="M32 16 C25 16, 21 26, 21 34 C21 41, 26 46, 32 46 C38 46, 43 41, 43 34 C43 26, 39 16, 32 16 Z" fill="#FFF9F1" stroke="#6E5A4F" stroke-width="2"/>
+    <circle cx="32" cy="34" r="6" fill="#F7C75D"/>
+  </symbol>
+
+  <symbol id="icon-seeds" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#DDF3E4"/>
+    <ellipse cx="24" cy="30" rx="5" ry="7" transform="rotate(-22 24 30)" fill="#C99B6B" stroke="#6B4B2A" stroke-width="1.8"/>
+    <ellipse cx="38" cy="29" rx="5" ry="7" transform="rotate(20 38 29)" fill="#E3C18D" stroke="#6B4B2A" stroke-width="1.8"/>
+    <ellipse cx="31" cy="40" rx="5" ry="6.5" fill="#B5835A" stroke="#6B4B2A" stroke-width="1.8"/>
+  </symbol>
+
+  <symbol id="icon-plate" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#DDF3E4"/>
+    <circle cx="32" cy="32" r="17" fill="#FFFFFF" stroke="#4F8F83" stroke-width="2.2"/>
+    <path d="M32 19 A13 13 0 0 1 45 32 H32 Z" fill="#FFE5D6"/>
+    <path d="M32 32 H45 A13 13 0 0 1 32 45 Z" fill="#FFF1B8"/>
+    <path d="M19 32 A13 13 0 0 1 32 19 V32 Z" fill="#DDF3E4"/>
+    <path d="M19 32 H32 V45 A13 13 0 0 1 19 32 Z" fill="#EAE3FA"/>
+  </symbol>
+
+  <symbol id="icon-water" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#E3F2FA"/>
+    <path d="M32 14 C32 14, 21 29, 21 37 C21 43.6, 26 48, 32 48 C38 48, 43 43.6, 43 37 C43 29, 32 14, 32 14 Z" fill="#77BCE6" stroke="#2D6282" stroke-width="2"/>
+    <path d="M27 37 C27 40, 29 42, 32 42" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icon-hands" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#DDF3E4"/>
+    <rect x="20" y="29" width="24" height="15" rx="7" fill="#9BD7C7" stroke="#2F685E" stroke-width="2"/>
+    <circle cx="24" cy="21" r="4" fill="#FFFFFF" stroke="#4F8F83" stroke-width="1.6"/>
+    <circle cx="34" cy="18" r="5" fill="#FFFFFF" stroke="#4F8F83" stroke-width="1.6"/>
+    <circle cx="42" cy="23" r="3" fill="#FFFFFF" stroke="#4F8F83" stroke-width="1.6"/>
+  </symbol>
+
+  <symbol id="icon-leaf" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#DDF3E4"/>
+    <path d="M32 46 V26" stroke="#356E64" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M32 30 C21 28, 19 19, 25 16 C31 17, 32 24, 32 30 Z" fill="#6BB697" stroke="#356E64" stroke-width="2"/>
+    <path d="M32 34 C43 32, 45 23, 39 20 C33 21, 32 28, 32 34 Z" fill="#8FD1A8" stroke="#356E64" stroke-width="2"/>
+  </symbol>
+</svg>

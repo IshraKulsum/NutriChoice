@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Food Learning Hub | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}" class="active">Learning Hub</a>
+  <a href="{{ url_for('learning.build_a_plate') }}">Build-a-Plate</a>
+  <a href="{{ url_for('learning.quiz') }}">Food Group Quiz</a>
+  <a href="{{ url_for('learning.food_match') }}">Food Match Game</a>
+  <a href="{{ url_for('learning.food_safety') }}">Food Safety</a>
+  <a href="{{ url_for('learning.hydration') }}">Hydration</a>
+  <a href="{{ url_for('learning.printables') }}">Printables</a>
+</div>
+
+<div class="hero-card" style="margin-bottom:28px;">
+  <div>
+    <p class="eyebrow">PLAYFUL FOOD EDUCATION</p>
+    <h1>Food Learning Hub</h1>
+    <p>Explore all six food groups, build a colourful learning plate, test your knowledge with Pip the Pea, and practise clean-hands and hydration habits.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('learning.build_a_plate') }}">Play Build-a-Plate →</a>
+      <a class="button-secondary" href="{{ url_for('learning.quiz') }}">Start Food Quiz</a>
+      <a class="button-cream" href="{{ url_for('learning.food_match') }}">Play Food Match</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    {{ pip_mascot('celebrate', 'md', 'Pip celebrating learning') }}
+    <span class="mascot-caption">Learn together with adult guidance!</span>
+  </div>
+</div>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">INTERACTIVE ACTIVITIES</p>
+    <h2>Activities &amp; Healthy Habit Guides</h2>
+  </div>
+</div>
+
+<section class="grid-3">
+  <article class="card card-interactive card-mint">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('plate', '48') }}
+      <h3 style="margin:0;">Build-a-Plate</h3>
+    </div>
+    <p>Drag or tap foods onto six food-group sections to see how everyday variety works together.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.build_a_plate') }}">Open Activity →</a>
+  </article>
+
+  <article class="card card-interactive card-butter">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('grains', '48') }}
+      <h3 style="margin:0;">Food Group Quiz</h3>
+    </div>
+    <p>Answer multiple-choice questions with instant explanations—no personal details asked.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.quiz') }}">Take the Quiz →</a>
+  </article>
+
+  <article class="card card-interactive card-peach">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('pulses', '48') }}
+      <h3 style="margin:0;">Food Match Game</h3>
+    </div>
+    <p>Match familiar local foods with their matching food group using drag, tap, or keyboard.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.food_match') }}">Play Match Game →</a>
+  </article>
+
+  <article class="card card-interactive">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('hands', '48') }}
+      <h3 style="margin:0;">Food Safety &amp; Hygiene</h3>
+    </div>
+    <p>Practise handwashing steps, clean produce washing, covered storage, and choking-safe textures.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.food_safety') }}">Read Safety Guide →</a>
+  </article>
+
+  <article class="card card-interactive card-lavender">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('water', '48') }}
+      <h3 style="margin:0;">Hydration Education</h3>
+    </div>
+    <p>Learn why clean drinking water matters every day with an interactive water-cup visual.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.hydration') }}">Open Hydration Page →</a>
+  </article>
+
+  <article class="card card-interactive">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('leaf', '48') }}
+      <h3 style="margin:0;">Printables &amp; Posters</h3>
+    </div>
+    <p>Print clean classroom-friendly food-group charts, weekly menus, recipes, and hygiene posters.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('learning.printables') }}">View Printables →</a>
+  </article>
+</section>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">FOOD GROUP GUIDE</p>
+    <h2>Explore All Six Food Groups</h2>
+  </div>
+</div>
+
+<section class="grid-3">
+  {% for grp in food_groups %}
+  <article class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg(grp['icon_key'], '48') }}
+      <div>
+        <span class="tag {{ grp['badge_class'] }}" style="margin-bottom:4px;">{{ grp['role'] }}</span>
+        <h3 style="margin:0;">{{ grp['name'] }}</h3>
+      </div>
+    </div>
+    <p>{{ grp['summary'] }}</p>
+    <a href="{{ url_for('food.food_guide', group=grp['name']) }}" style="font-weight:700;text-decoration:none;">Browse {{ grp['name'] }} →</a>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

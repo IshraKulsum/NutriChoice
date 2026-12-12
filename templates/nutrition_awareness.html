@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Nutrition Awareness | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}">Learning Hub</a>
+  <a href="{{ url_for('learning.food_safety') }}">Food Safety &amp; Hygiene</a>
+  <a href="{{ url_for('learning.hydration') }}">Hydration Education</a>
+  <a href="{{ url_for('learning.nutrition_awareness') }}" class="active">Nutrition Awareness</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">LEARN &amp; SHARE</p>
+  <h1>Nutrition Awareness</h1>
+  <p>Simple messages to support healthy food habits, clean preparation, and safe feeding for young children.</p>
+</div>
+
+<section class="grid-3">
+  <article class="card card-mint">
+    <div style="margin-bottom:12px;">{{ food_svg('plate', '48') }}</div>
+    <h2>Eat a variety of foods</h2>
+    <p style="margin:0;">Offer a variety of locally available foods such as grains, pulses, vegetables, fruits and suitable protein-rich foods.</p>
+  </article>
+
+  <article class="card card-peach">
+    <div style="margin-bottom:12px;">{{ food_svg('pulses', '48') }}</div>
+    <h2>Include protein-rich foods</h2>
+    <p style="margin:0;">Pulses, beans, lentils, curd, paneer, or thoroughly cooked eggs (where eaten) contribute important nutrients to a balanced diet.</p>
+  </article>
+
+  <article class="card card-butter">
+    <div style="margin-bottom:12px;">{{ food_svg('fruit', '48') }}</div>
+    <h2>Choose seasonal produce</h2>
+    <p style="margin:0;">Seasonal fruits and vegetables add colour, variety, vitamins, minerals and natural fibre to daily meals.</p>
+  </article>
+
+  <article class="card">
+    <div style="margin-bottom:12px;">{{ food_svg('water', '48') }}</div>
+    <h2>Drink safe water</h2>
+    <p style="margin:0;">Use clean, safe drinking water and keep drinking-water containers clean and covered.</p>
+  </article>
+
+  <article class="card card-mint">
+    <div style="margin-bottom:12px;">{{ food_svg('hands', '48') }}</div>
+    <h2>Wash hands</h2>
+    <p style="margin:0;">Wash hands with soap before preparing or eating food and after using the toilet or changing a child.</p>
+  </article>
+
+  <article class="card card-lavender">
+    <div style="margin-bottom:12px;">{{ food_svg('bowl', '48') }}</div>
+    <h2>Feed safely and patiently</h2>
+    <p style="margin:0;">Use age-appropriate soft textures, supervise children while eating, and avoid whole hard foods that may cause choking.</p>
+  </article>
+</section>
+
+<div class="note-box">
+  <strong>For Caregivers</strong>
+  <p>Children have different nutritional needs. Follow official local nutrition guidance and seek advice from an Anganwadi worker or qualified health professional when concerned.</p>
+</div>
+{% endblock %}

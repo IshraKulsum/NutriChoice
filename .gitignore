@@ -1,0 +1,24 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.nutricare_secret
+.vercel
+
+# Python virtual environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Backups, reports, and local SQLite databases (exclude real/demo data from commits)
+audit_reports/
+CHANGELOG_NOTES.md
+backup_original/
+backups/
+*.bak
+nutricare.db
+nutricare.db-journal
+nutricare.db-wal
+nutricare.db-shm

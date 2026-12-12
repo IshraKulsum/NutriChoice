@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Food Explorer | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('food.food_guide') }}" class="active">Food Explorer</a>
+  <a href="{{ url_for('food.local_alternatives') }}">Local Food Alternatives</a>
+  <a href="{{ url_for('food.seasonal_foods') }}">Seasonal Food Calendar</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">REVIEWED FOOD LIBRARY</p>
+    <h1>Food Explorer</h1>
+    <p>Search familiar everyday foods, filter by food group, and explore local options in plain language.</p>
+  </div>
+  <a class="button-secondary" href="{{ url_for('learning.build_a_plate') }}">Try Build-a-Plate →</a>
+</div>
+
+<form class="search-bar no-print" method="GET" action="{{ url_for('food.food_guide') }}">
+  <label for="food-search" class="sr-only">Search foods</label>
+  <input id="food-search" name="q" value="{{ search }}" placeholder="Search food name or description (e.g. ragi, spinach, banana)...">
+  <label for="food-group-select" class="sr-only">Filter by food group</label>
+  <select id="food-group-select" name="group">
+    <option value="">All Food Groups</option>
+    {% for grp in food_groups %}
+    <option value="{{ grp['name'] }}" {% if selected_group == grp['name'] %}selected{% endif %}>{{ grp['name'] }}</option>
+    {% endfor %}
+  </select>
+  <button class="button" type="submit">Filter</button>
+  {% if search or selected_group %}
+  <a class="button-cream" href="{{ url_for('food.food_guide') }}">Reset</a>
+  {% endif %}
+</form>
+
+{% if foods %}
+<section class="grid-3">
+  {% for food in foods %}
+  {% set g_meta = food_group_map.get(food['food_group'], {'badge_class': 'tag-mint'}) %}
+  <article class="food-card">
+    <div>
+      <div class="food-card-head" style="margin-bottom:12px;">
+        {{ food_svg(food['icon_key'], '64') }}
+        <div>
+          <span class="tag {{ g_meta['badge_class'] }}" style="margin-bottom:6px;">{{ food['food_group'] }}</span>
+          <h2 style="font-size:1.18rem;margin:0;">{{ food['name'] }}</h2>
+        </div>
+      </div>
+      <p>{{ food['short_description'] }}</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
+      <span class="field-hint">Reviewed {{ food['reviewed_on'] }}</span>
+      <a class="button-secondary button-sm" href="{{ url_for('food.food_detail', food_id=food['id']) }}">Learn more →</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip found no matching foods') }}
+  <h2 style="margin:0;">No foods matched your search</h2>
+  <p style="margin:0;">Try clearing filters or searching for familiar foods like rice, moong dal, carrot, or banana.</p>
+  <a class="button" href="{{ url_for('food.food_guide') }}">Show All Foods</a>
+</div>
+{% endif %}
+{% endblock %}

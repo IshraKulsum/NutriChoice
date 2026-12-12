@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Food Group Quiz | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}">Learning Hub</a>
+  <a href="{{ url_for('learning.build_a_plate') }}">Build-a-Plate</a>
+  <a href="{{ url_for('learning.quiz') }}" class="active">Food Group Quiz</a>
+  <a href="{{ url_for('learning.food_match') }}">Food Match Game</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">INTERACTIVE QUIZ (NO PERSONAL DATA SAVED)</p>
+  <h1>Food &amp; Safety Quiz</h1>
+  <p>Choose a topic or play all questions. Each answer gives a quick, friendly explanation.</p>
+</div>
+
+<div class="subnav no-print" role="group" aria-label="Quiz topic filters">
+  <button type="button" class="button-secondary button-sm active" data-quiz-topic="All" aria-pressed="true">All Topics</button>
+  <button type="button" class="button-secondary button-sm" data-quiz-topic="Food Groups" aria-pressed="false">Food Groups</button>
+  <button type="button" class="button-secondary button-sm" data-quiz-topic="Food Safety" aria-pressed="false">Food Safety</button>
+  <button type="button" class="button-secondary button-sm" data-quiz-topic="Hydration" aria-pressed="false">Hydration</button>
+  <button type="button" class="button-secondary button-sm" data-quiz-topic="Seasonal Foods" aria-pressed="false">Seasonal Foods</button>
+</div>
+
+<section id="quiz-app" class="card narrow" style="max-width:720px;">
+  <div id="quiz-stage">
+    <div class="row-heading" style="margin-bottom:16px;">
+      <span class="tag tag-mint" id="quiz-progress">Question 1</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="tag tag-butter" id="quiz-topic-tag">Topic</span>
+        <span class="tag tag-lavender" id="quiz-score">Score: 0</span>
+      </div>
+    </div>
+
+    <h2 id="quiz-question-text" style="font-size:1.35rem;margin-bottom:18px;">Loading question...</h2>
+
+    <div id="quiz-options" role="group" aria-label="Answer choices"></div>
+
+    <div id="quiz-feedback" style="display:none;margin-top:16px;" aria-live="polite"></div>
+
+    <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+      <button type="button" class="button" id="quiz-next" style="display:none;">Next Question →</button>
+    </div>
+  </div>
+
+  <div id="quiz-result" style="display:none;text-align:center;padding:20px 10px;">
+    <div style="display:flex;justify-content:center;margin-bottom:12px;">
+      {{ pip_mascot('celebrate', 'lg', 'Pip celebrating quiz completion') }}
+    </div>
+    <h2 id="quiz-final-score" style="margin-bottom:8px;">Quiz Complete!</h2>
+    <p id="quiz-final-summary" style="max-width:480px;margin:0 auto 20px;"></p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <button type="button" class="button" id="quiz-restart">Play Again (All Topics)</button>
+      <a class="button-secondary" href="{{ url_for('learning.food_match') }}">Try Food Match Game →</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="quiz-data">{{ questions_json | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

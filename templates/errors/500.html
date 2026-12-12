@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Something Went Wrong | NutriCare{% endblock %}
+
+{% block content %}
+<section class="empty-state" style="max-width:560px;margin:24px auto;">
+  {{ pip_mascot('think', 'lg', 'Pip error helper') }}
+  <p class="eyebrow">ERROR 500</p>
+  <h1>Something unexpected happened</h1>
+  <p>Please return to the home page and try again. Existing saved data remains safe.</p>
+  <a class="button" href="{{ url_for('main.home') }}">Return Home</a>
+</section>
+{% endblock %}

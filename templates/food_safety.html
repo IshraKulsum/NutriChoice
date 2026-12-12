@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Food Safety &amp; Hygiene Corner | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}">Learning Hub</a>
+  <a href="{{ url_for('learning.food_safety') }}" class="active">Food Safety &amp; Hygiene</a>
+  <a href="{{ url_for('learning.hydration') }}">Hydration Education</a>
+  <a href="{{ url_for('learning.nutrition_awareness') }}">Nutrition Awareness</a>
+  <a href="{{ url_for('learning.printable_food_safety') }}">Print Safety Poster</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">PUBLIC-HEALTH FOOD SAFETY LEARNING</p>
+    <h1>Food Safety &amp; Hygiene Corner</h1>
+    <p>Everyday clean habits for preparing, washing, storing, and serving food safely to young children.</p>
+  </div>
+  <a class="button-secondary no-print" href="{{ url_for('learning.printable_food_safety') }}">Open Printable Poster →</a>
+</div>
+
+<section class="grid-3">
+  <article class="card card-mint">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('hands', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Wash Hands with Soap</h2>
+    </div>
+    <p style="margin:0;">Always wash hands with soap and clean water before cooking, before feeding a child, before eating, and after using the toilet or changing diapers.</p>
+  </article>
+
+  <article class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('water', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Use Clean, Covered Water</h2>
+    </div>
+    <p style="margin:0;">Use safe treated or boiled-and-cooled drinking water for washing ready-to-eat produce, mixing foods, and drinking. Keep containers covered.</p>
+  </article>
+
+  <article class="card card-peach">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('leafy', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Wash Fruits &amp; Greens</h2>
+    </div>
+    <p style="margin:0;">Rinse fruits, vegetables, and leafy greens thoroughly in clean water before peeling or cutting so surface dirt does not move inside.</p>
+  </article>
+
+  <article class="card card-butter">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('bowl', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Cook Thoroughly &amp; Store Safely</h2>
+    </div>
+    <p style="margin:0;">Cook dals, vegetables, and eggs until fully done. Serve freshly cooked meals warm and keep cooked food covered away from dust and insects.</p>
+  </article>
+
+  <article class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('plate', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Keep Utensils &amp; Surfaces Clean</h2>
+    </div>
+    <p style="margin:0;">Wash plates, spoons, ladles, and chopping boards with soap and clean water, and dry them on a clean rack above the floor.</p>
+  </article>
+
+  <article class="card card-lavender">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('seeds', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Prevent Choking with Safe Textures</h2>
+    </div>
+    <p style="margin:0;">Seat young children calmly while eating. Mash or grate hard foods, remove seeds, and never serve whole peanuts or hard round chunks under age 4.</p>
+  </article>
+</section>
+
+<section class="card" style="margin-top:28px;">
+  <div class="row-heading" style="margin-bottom:14px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      {{ pip_mascot('happy', 'sm', 'Pip handwashing helper') }}
+      <div>
+        <p class="eyebrow">INTERACTIVE CHECKLIST</p>
+        <h2 style="margin:0;">5-Step Clean Hands Practice</h2>
+      </div>
+    </div>
+    <span class="tag tag-mint" id="handwash-progress" aria-live="polite">0 of 5 clean-hand steps checked</span>
+  </div>
+
+  <div style="display:grid;gap:10px;">
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;">
+      <input type="checkbox" data-hand-step style="width:auto;">
+      <span><strong>1. Wet</strong> hands with clean running or poured water.</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;">
+      <input type="checkbox" data-hand-step style="width:auto;">
+      <span><strong>2. Soap &amp; Lather</strong> palms, backs of hands, between fingers, and under nails.</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;">
+      <input type="checkbox" data-hand-step style="width:auto;">
+      <span><strong>3. Scrub for 20 seconds</strong> (hum "Happy Birthday" twice!).</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;">
+      <input type="checkbox" data-hand-step style="width:auto;">
+      <span><strong>4. Rinse</strong> away all soap bubbles with clean water.</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;">
+      <input type="checkbox" data-hand-step style="width:auto;">
+      <span><strong>5. Dry</strong> with a clean cloth or air-dry cleanly before touching food.</span>
+    </label>
+  </div>
+</section>
+
+<div class="note-box peach">
+  <strong>Source &amp; Infant-Feeding Boundary</strong>
+  <p>Adapted from WHO Five Keys to Safer Food and public-health safe-feeding education. NutriCare does not provide infant medical feeding instructions or unsafe preservation advice—always consult a qualified health worker for individual child care.</p>
+</div>
+{% endblock %}

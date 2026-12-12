@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Dashboard | NutriCare{% endblock %}
+
+{% block content %}
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">ADULT WORKSPACE OVERVIEW</p>
+    <h1>NutriCare Dashboard</h1>
+    <p>Privacy-safe counts, quick module shortcuts, and a preview of the sample weekly menu.</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    {{ pip_mascot('happy', 'sm', 'Pip the Pea') }}
+    <a class="button" href="{{ url_for('children.children') }}">+ Register Demo Child</a>
+  </div>
+</div>
+
+<section class="grid-4" aria-label="Summary statistics">
+  <div class="stat-card">
+    {{ food_svg('leaf', '48') }}
+    <div>
+      <span class="stat-value">{{ stats.child_count }}</span>
+      <span class="stat-label">Child Profiles (Demo)</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    {{ food_svg('plate', '48') }}
+    <div>
+      <span class="stat-value">{{ stats.growth_count }}</span>
+      <span class="stat-label">Growth Measurements</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    {{ food_svg('bowl', '48') }}
+    <div>
+      <span class="stat-value">{{ stats.weekly_meal_count }}</span>
+      <span class="stat-label">Meal Entries (Active Week)</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    {{ food_svg('carrot', '48') }}
+    <div>
+      <span class="stat-value">{{ stats.food_and_learning_count }}</span>
+      <span class="stat-label">Foods &amp; Recipes</span>
+    </div>
+  </div>
+</section>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">QUICK ACTIONS</p>
+    <h2>Jump to Any Module</h2>
+  </div>
+</div>
+
+<section class="grid-3">
+  <a class="card card-interactive card-mint" href="{{ url_for('children.registered_children') }}" style="text-decoration:none;">
+    <h3>Child Records &amp; Registration</h3>
+    <p style="margin:0;">Manage demo child profiles separately from public food learning pages.</p>
+  </a>
+  <a class="card card-interactive card-peach" href="{{ url_for('children.growth_tracking') }}" style="text-decoration:none;">
+    <h3>Growth Records &amp; Charts</h3>
+    <p style="margin:0;">Log dated height and weight measurements and visualize trend lines over time.</p>
+  </a>
+  <a class="card card-interactive card-mint" href="{{ url_for('growth_support.overview') }}" style="text-decoration:none;">
+    <h3>Growth Support &amp; Safe Food Guidance</h3>
+    <p style="margin:0;">
+      WHO screening indicators, age-filtered safe Indian foods, allergies, and referral follow-up.
+      {% if stats.gs_counts %}
+        ({{ stats.gs_counts.needing_review }} review · {{ stats.gs_counts.open_referrals }} open referrals)
+      {% endif %}
+    </p>
+  </a>
+  <a class="card card-interactive card-butter" href="{{ url_for('food.meal_planner') }}" style="text-decoration:none;">
+    <h3>7-Day Weekly Meal Planner</h3>
+    <p style="margin:0;">Filter by week and age group, check verified/sample tags, or print the menu.</p>
+  </a>
+  <a class="card card-interactive" href="{{ url_for('food.food_guide') }}" style="text-decoration:none;">
+    <h3>Food Explorer &amp; Alternatives</h3>
+    <p style="margin:0;">Search local foods, view nutrition notes, and discover seasonal produce.</p>
+  </a>
+  <a class="card card-interactive card-lavender" href="{{ url_for('learning.learning') }}" style="text-decoration:none;">
+    <h3>Games, Safety &amp; Hydration</h3>
+    <p style="margin:0;">Open Build-a-Plate, Food Quiz, Food Match, Handwashing &amp; Hydration guides.</p>
+  </a>
+  <a class="card card-interactive" href="{{ url_for('learning.printables') }}" style="text-decoration:none;">
+    <h3>Printables &amp; Maintainer Tools</h3>
+    <p style="margin:0;">Print clean menus, food-group posters, recipe cards, or edit content as maintainer.</p>
+  </a>
+</section>
+
+<div class="grid-2" style="margin-top:28px;">
+  <section class="card">
+    <div class="row-heading" style="margin-bottom:14px;">
+      <div>
+        <p class="eyebrow">
+          {% if stats.is_historical_week %}SAMPLE TEMPLATE WEEK ({{ stats.active_week }}){% else %}CURRENT WEEK MENU PREVIEW{% endif %}
+        </p>
+        <h2 style="margin:0;">{{ stats.preview_day }} Sample (1–3 Years)</h2>
+      </div>
+      <a class="button-secondary button-sm" href="{{ url_for('food.meal_planner', week_start=stats.active_week) }}">Full 7-Day Plan →</a>
+    </div>
+    {% if menu_preview %}
+      <div style="display:grid;gap:10px;">
+        {% for entry in menu_preview %}
+        <div class="meal-slot">
+          <div class="meal-slot-top">
+            <span class="meal-slot-type">{{ entry['meal_type'] }}</span>
+            <span class="tag {% if entry['is_sample'] %}tag-sample{% else %}tag-verified{% endif %}">
+              {% if entry['is_sample'] %}Sample Educational Entry{% else %}Verified Centre Entry{% endif %}
+            </span>
+          </div>
+          <h4>{{ entry['meal_name'] }}</h4>
+          <p style="margin:0;">{{ entry['ingredients'] }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        {{ pip_mascot('think', 'md', 'Pip waiting') }}
+        <p style="margin:0;">No meal entries seeded for this week yet. Open the Meal Planner to add or select another week.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:20px;">
+    <div class="card">
+      <p class="eyebrow">PRIVACY-SAFE RECENT ACTIVITY</p>
+      <h2>Local Record Summary</h2>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;color:var(--text-muted);">
+        <li><strong>{{ stats.child_count }}</strong> child profile(s) stored in local SQLite (names omitted from public dashboard).</li>
+        <li><strong>{{ stats.growth_count }}</strong> growth measurement(s) logged{% if stats.latest_growth_date %}, latest recorded on <strong>{{ stats.latest_growth_date }}</strong>{% endif %}.</li>
+        <li><strong>{{ stats.recipe_count }}</strong> reviewed child-friendly recipes and <strong>{{ stats.quiz_count }}</strong> quiz questions active.</li>
+        <li><strong>{{ stats.seasonal_count }}</strong> seasonal produce entries available in the calendar.</li>
+      </ul>
+    </div>
+
+    {% if daily_fact %}
+    <div class="card card-mint">
+      <p class="eyebrow">DAILY LEARNING TIP</p>
+      <h3 style="margin-bottom:8px;">{{ daily_fact['topic'] }}</h3>
+      <p style="color:var(--text);font-weight:600;margin-bottom:8px;">{{ daily_fact['fact_text'] }}</p>
+      <span class="field-hint">Reviewed learning content · {{ daily_fact['source_note'] }} ({{ daily_fact['reviewed_on'] }})</span>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Seasonal Food Calendar | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('food.food_guide') }}">Food Explorer</a>
+  <a href="{{ url_for('food.local_alternatives') }}">Local Food Alternatives</a>
+  <a href="{{ url_for('food.seasonal_foods') }}" class="active">Seasonal Food Calendar</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">FRESH BY SEASON</p>
+  <h1>Seasonal Food Calendar</h1>
+  <p>Discover fruits, vegetables, and leafy greens commonly found across Summer, Monsoon, Winter, and All-Year markets.</p>
+</div>
+
+<div class="subnav no-print" aria-label="Filter by season">
+  {% for season in ('All', 'Summer', 'Monsoon', 'Winter', 'All-Year') %}
+  <a href="{{ url_for('food.seasonal_foods', season=season, category=selected_category, q=search) }}" class="{% if selected_season == season %}active{% endif %}">{{ season }}</a>
+  {% endfor %}
+</div>
+
+<form class="search-bar no-print" method="GET" action="{{ url_for('food.seasonal_foods') }}">
+  <input type="hidden" name="season" value="{{ selected_season }}">
+  <label for="seasonal-search" class="sr-only">Search seasonal produce</label>
+  <input id="seasonal-search" name="q" value="{{ search }}" placeholder="Search produce name or prep tip...">
+  <label for="seasonal-cat" class="sr-only">Filter by category</label>
+  <select id="seasonal-cat" name="category">
+    <option value="All" {% if selected_category == 'All' %}selected{% endif %}>All Categories</option>
+    <option value="Fruit" {% if selected_category == 'Fruit' %}selected{% endif %}>Fruits</option>
+    <option value="Vegetable" {% if selected_category == 'Vegetable' %}selected{% endif %}>Vegetables</option>
+    <option value="Greens & Herbs" {% if selected_category == 'Greens & Herbs' %}selected{% endif %}>Greens &amp; Herbs</option>
+  </select>
+  <button class="button" type="submit">Filter</button>
+  {% if selected_season != 'All' or selected_category != 'All' or search %}
+  <a class="button-cream" href="{{ url_for('food.seasonal_foods') }}">Reset</a>
+  {% endif %}
+</form>
+
+{% if seasonal_items %}
+<section class="grid-3">
+  {% for item in seasonal_items %}
+  <article class="card card-interactive">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      {{ food_svg(item['icon_key'], '48') }}
+      <div>
+        <div class="chip-row" style="margin-bottom:4px;">
+          <span class="tag {% if item['season_name'] == 'Summer' %}tag-butter{% elif item['season_name'] == 'Monsoon' %}tag-mint{% elif item['season_name'] == 'Winter' %}tag-lavender{% else %}tag-peach{% endif %}">
+            {{ item['season_name'] }}
+          </span>
+          <span class="tag tag-teal">{{ item['category'] }}</span>
+        </div>
+        <h2 style="font-size:1.15rem;margin:0;">{{ item['food_name'] }}</h2>
+      </div>
+    </div>
+
+    <p style="font-weight:700;color:var(--text);font-size:0.88rem;margin-bottom:6px;">
+      Typical Season: {{ item['month_or_season'] }}
+    </p>
+    <p style="font-size:0.9rem;margin-bottom:8px;">{{ item['region_note'] }}</p>
+    <p style="font-size:0.86rem;background:var(--cream);padding:8px 10px;border-radius:8px;margin-bottom:8px;">
+      <strong>Safe prep tip:</strong> {{ item['prep_tip'] }}
+    </p>
+    <span class="field-hint">Source: {{ item['source_note'] }} ({{ item['reviewed_on'] }})</span>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip seasonal empty') }}
+  <p style="margin:0;">No seasonal entries matched these filters.</p>
+  <a class="button" href="{{ url_for('food.seasonal_foods') }}">Show All Seasons</a>
+</div>
+{% endif %}
+
+<div class="note-box butter">
+  <strong>Local Market Availability Note</strong>
+  <p>Availability varies by local market, weather, and region. Always check fresh produce locally and wash thoroughly in clean water before serving.</p>
+</div>
+{% endblock %}

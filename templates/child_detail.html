@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}{{ child['name'] }} — Child Details | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('children.registered_children') }}">← All Registered Children</a>
+  <a href="{{ url_for('growth_support.child_workspace', child_id=child['id']) }}" class="active">Growth Support &amp; Nutrition Guidance →</a>
+  <a href="{{ url_for('children.growth_tracking', child_id=child['id']) }}">Log Quick Measurement</a>
+  <a href="{{ url_for('children.edit_child', child_id=child['id']) }}">Edit Profile</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">CHILD PROFILE &amp; RECORD VISUALISATION</p>
+    <h1>{{ child['name'] }}</h1>
+    <p>
+      Age: <strong>{{ child['age'] }} months</strong>
+      {% if child['date_of_birth'] %} · DOB: <strong>{{ child['date_of_birth'] }}</strong>{% endif %}
+      · Gender: <strong>{{ child['gender'] }}</strong> · Guardian: <strong>{{ child['guardian'] }}</strong>
+    </p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+    <a class="button-secondary" href="{{ url_for('children.edit_child', child_id=child['id']) }}">Edit Details</a>
+    <a class="button" href="{{ url_for('growth_support.child_workspace', child_id=child['id']) }}">Open Growth Support →</a>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:24px;">
+  <section class="card">
+    <p class="eyebrow">HEIGHT TREND (CM)</p>
+    <h2 style="font-size:1.25rem;">Height Measurements Over Time</h2>
+    <div id="child-height-chart" class="chart-container"></div>
+    <div id="child-height-chart-details" class="chart-details" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <p class="eyebrow">WEIGHT TREND (KG)</p>
+    <h2 style="font-size:1.25rem;">Weight Measurements Over Time</h2>
+    <div id="child-weight-chart" class="chart-container"></div>
+    <div id="child-weight-chart-details" class="chart-details" aria-live="polite"></div>
+  </section>
+</div>
+
+<script type="application/json" id="single-child-chart-data">{{ chart_records | tojson }}</script>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">ACCESSIBLE TABLE VIEW</p>
+    <h2>Dated Measurements</h2>
+  </div>
+</div>
+
+{% if records %}
+<div class="table-card">
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Height</th>
+          <th>Weight</th>
+          <th class="no-print">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in records %}
+        <tr>
+          <td>{{ record['measurement_date'] }}</td>
+          <td>{{ record['height'] }} cm</td>
+          <td>{{ record['weight'] }} kg</td>
+          <td class="no-print">
+            <form method="POST" action="{{ url_for('children.delete_growth', record_id=record['id']) }}" data-confirm="Delete this measurement?" style="margin:0;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="child_id" value="{{ child['id'] }}">
+              <button class="button-danger button-sm" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="table-foot">{{ records|length }} measurement(s) saved</div>
+</div>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('happy', 'md', 'Pip mascot') }}
+  <p style="margin:0;">No height or weight measurements recorded for {{ child['name'] }} yet.</p>
+  <a class="button" href="{{ url_for('children.growth_tracking', child_id=child['id']) }}">Log First Measurement →</a>
+</div>
+{% endif %}
+
+<div class="note-box">
+  <strong>Non-Diagnostic Visualisation Reminder</strong>
+  <p>Charts and tables show dated measurement history only. NutriCare never labels a child as healthy, unhealthy, stunted, wasted, or undernourished. Official growth assessment must be carried out by trained health staff.</p>
+</div>
+{% endblock %}

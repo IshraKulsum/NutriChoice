@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Weekly Meal Planner | NutriCare{% endblock %}
+
+{% block content %}
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">FOOD &amp; NUTRITION PLANNING</p>
+    <h1>Weekly Meal Planner</h1>
+    <p>Explore a 7-day balanced meal plan by week and age group. Print a clean menu sheet or view food-group variety.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+    <button type="button" class="button-secondary" data-print-page>Print Weekly Menu</button>
+    {% if is_admin %}
+      <a class="button" href="{{ url_for('admin.admin_panel', tab='meals') }}">Manage Menu Entries</a>
+    {% else %}
+      <a class="button-cream" href="{{ url_for('admin.admin_login') }}">Maintainer Login</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card no-print" style="margin-bottom:24px;">
+  <form method="GET" action="{{ url_for('food.meal_planner') }}" class="search-bar" style="margin-bottom:0;align-items:flex-end;">
+    <div style="flex:1 1 200px;">
+      <label for="week_start" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:6px;">Select Week</label>
+      <select id="week_start" name="week_start">
+        {% for wk in available_weeks %}
+        <option value="{{ wk }}" {% if wk == selected_week %}selected{% endif %}>Week starting {{ wk }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div style="flex:1 1 200px;">
+      <label for="age_group" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:6px;">Select Age Group</label>
+      <select id="age_group" name="age_group">
+        {% for code, label in age_groups %}
+        <option value="{{ code }}" {% if code == age_group %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button class="button" type="submit">Show 7-Day Plan</button>
+  </form>
+</div>
+
+<div class="row-heading" style="margin-bottom:18px;">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <span class="tag tag-mint">Age Group: {{ age_group_label }}</span>
+    {% if selected_week %}
+      <span class="tag tag-butter">Week of {{ selected_week }}</span>
+    {% endif %}
+    {% if is_historical_week %}
+      <span class="tag tag-peach">Historical Sample Template Week</span>
+    {% endif %}
+  </div>
+  <span class="field-hint">Each entry shows whether it is a Sample Educational Entry or Verified Centre Entry.</span>
+</div>
+
+{% if days_with_meals %}
+<section class="meal-days-grid">
+  {% for day_info in days_with_meals %}
+  <article class="meal-card">
+    <div class="meal-card-header">
+      <div>
+        <h2 style="margin:0;font-size:1.25rem;">{{ day_info['day_name'] }}</h2>
+        {% if day_info['meal_date'] %}
+        <span class="field-hint">{{ day_info['meal_date'] }}</span>
+        {% endif %}
+      </div>
+      <span class="tag tag-teal">{{ day_info['entries']|length }} meal(s)</span>
+    </div>
+
+    {% if day_info['entries'] %}
+      {% for entry in day_info['entries'] %}
+      <div class="meal-slot">
+        <div class="meal-slot-top">
+          <span class="meal-slot-type">{{ entry['meal_type'] }}</span>
+          <span class="tag {% if entry['is_sample'] %}tag-sample{% else %}tag-verified{% endif %}">
+            {% if entry['is_sample'] %}Sample Educational Entry{% else %}Verified Centre Entry{% endif %}
+          </span>
+        </div>
+        <h4>{{ entry['meal_name'] }}</h4>
+        {% if entry['description'] %}
+        <p>{{ entry['description'] }}</p>
+        {% endif %}
+        {% if entry['ingredients'] %}
+        <p style="font-size:0.82rem;color:var(--text);"><strong>Ingredients:</strong> {{ entry['ingredients'] }}</p>
+        {% endif %}
+
+        {% if entry['group_badges'] %}
+        <div class="chip-row" style="margin-top:6px;">
+          {% for grp in entry['group_badges'] %}
+          <span class="tag {{ grp['badge_class'] }}" style="font-size:0.72rem;padding:3px 9px;">{{ grp['name'] }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if entry['source_note'] %}
+        <div class="field-hint" style="margin-top:6px;">
+          Source: {{ entry['source_note'] }}{% if entry['reviewed_on'] %} · Reviewed {{ entry['reviewed_on'] }}{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="field-hint" style="margin:0;">No entries saved for {{ day_info['day_name'] }} in this age group yet.</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip empty menu') }}
+  <h2 style="margin:0;">No meals found for this week</h2>
+  <p style="margin:0;">Select another week above or ask an authorised maintainer to add weekly menu entries.</p>
+</div>
+{% endif %}
+
+<div class="note-box peach">
+  <strong>Educational &amp; Safe-Feeding Disclaimer</strong>
+  <p>
+    Sample meal ideas illustrate balanced everyday food variety and are not individualised medical or diet prescriptions. For infants (6–12 months) and toddlers, prepare soft textures, avoid whole nuts or hard chunks that can cause choking, and consult an Anganwadi worker or qualified health professional for individual feeding advice.
+  </p>
+</div>
+{% endblock %}

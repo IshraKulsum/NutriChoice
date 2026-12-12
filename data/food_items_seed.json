@@ -1,0 +1,437 @@
+[
+  {
+    "name": "Ragi (Finger Millet)",
+    "food_group": "Cereals & Millets",
+    "short_description": "An earthy, calcium-rich traditional millet often made into soft porridges, dosas, or rotis.",
+    "detailed_description": "Ragi is a small reddish-brown grain widely grown across India. When milled into fine flour and cooked well with water or milk, it makes a smooth, comforting porridge suitable for young learners and families alike.",
+    "local_note": "Commonly used in Anganwadi weaning mixes and regional morning malts.",
+    "nutrition_points": "Provides slow-release everyday energy from complex carbohydrates.\nNaturally contains calcium and iron useful in balanced family meals.\nPairs nicely with soft fruits like mashed banana.",
+    "icon_key": "grains",
+    "source_name": "ICMR-NIN Dietary Guidelines for Indians",
+    "source_url_or_reference": "ICMR-NIN Dietary Guidelines (2024 Educational Reference)",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Jowar (Sorghum)",
+        "context_note": "A mild white millet that works well for soft rotis and porridges.",
+        "source_note": "ICMR-NIN Millet Reference"
+      },
+      {
+        "alternative_name": "Bajra (Pearl Millet)",
+        "context_note": "A warm winter grain commonly eaten as soft bhakri or khichdi.",
+        "source_note": "ICMR-NIN Millet Reference"
+      },
+      {
+        "alternative_name": "Wheat Dalia",
+        "context_note": "Cracked wheat widely available in local markets for sweet or savoury porridge.",
+        "source_note": "FSSAI Eat Right Reference"
+      }
+    ]
+  },
+  {
+    "name": "Rice",
+    "food_group": "Cereals & Millets",
+    "short_description": "A gentle, easy-to-cook staple grain that forms the base of khichdi, idli, and dal-rice bowls.",
+    "detailed_description": "Rice is one of the most familiar energy-giving grains in everyday meals. Cooking it extra soft makes it easy for toddlers to chew, and pairing it with dal and vegetables creates a colourful, balanced meal.",
+    "local_note": "Available across local ration and household kitchens year-round.",
+    "nutrition_points": "Main source of gentle, easily digested meal energy.\nCombines with lentils (like moong or toor dal) to round out meal variety.\nCan be steamed into idli, poha, or soft khichdi.",
+    "icon_key": "rice",
+    "source_name": "ICMR-NIN Dietary Guidelines for Indians",
+    "source_url_or_reference": "ICMR-NIN Dietary Guidelines (2024 Educational Reference)",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Poha (Flattened Rice)",
+        "context_note": "Cooks in minutes and softens easily with peas and carrots.",
+        "source_note": "FSSAI Eat Right Reference"
+      },
+      {
+        "alternative_name": "Suji (Semolina)",
+        "context_note": "Makes quick warm vegetable upma or soft toddler porridge.",
+        "source_note": "Local Home Kitchen Reference"
+      },
+      {
+        "alternative_name": "Dalia (Cracked Wheat)",
+        "context_note": "A hearty whole-grain alternative for khichdi and porridge.",
+        "source_note": "ICMR-NIN Dietary Guidelines"
+      }
+    ]
+  },
+  {
+    "name": "Whole Wheat (Atta)",
+    "food_group": "Cereals & Millets",
+    "short_description": "Everyday flour used for soft chapatis, parathas, and wholesome broken wheat dalia.",
+    "detailed_description": "Whole wheat retains the grain's natural outer fibre layer. Freshly cooked soft chapatis can be torn into small pieces and dipped in warm dal or curd so younger children can eat them comfortably.",
+    "local_note": "Staple grain across northern and central kitchens.",
+    "nutrition_points": "Supplies steady daily energy and dietary fibre.\nEasy to enrich with finely chopped greens like spinach or methi.\nWorks in both savoury meals and soft porridges.",
+    "icon_key": "grains",
+    "source_name": "FSSAI Eat Right India",
+    "source_url_or_reference": "FSSAI Eat Right India Resource Guide",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Jowar Flour",
+        "context_note": "Naturally gluten-free local millet flatbread option.",
+        "source_note": "ICMR-NIN Millet Reference"
+      },
+      {
+        "alternative_name": "Ragi Flour",
+        "context_note": "Can be mixed into chapati dough or cooked into porridge.",
+        "source_note": "ICMR-NIN Millet Reference"
+      },
+      {
+        "alternative_name": "Rice Flour",
+        "context_note": "Used for soft steamed rice rotis or dosas.",
+        "source_note": "Regional Food Reference"
+      }
+    ]
+  },
+  {
+    "name": "Moong Dal (Yellow Split Lentils)",
+    "food_group": "Pulses & Legumes",
+    "short_description": "Mild, quick-cooking yellow lentils ideal for soft khichdi, soups, and savoury pancakes.",
+    "detailed_description": "Moong dal is prized in child-friendly cooking because it cooks quickly to a creamy, soft consistency without heavy spices. It blends seamlessly with rice, pumpkin, carrot, or spinach.",
+    "local_note": "One of the most accessible body-building pulses in Indian homes.",
+    "nutrition_points": "Rich plant source of protein for growing bodies.\nGentle texture when well-cooked and mashed.\nPairs with rice or chapati for complete everyday meals.",
+    "icon_key": "pulses",
+    "source_name": "ICMR-NIN Dietary Guidelines for Indians",
+    "source_url_or_reference": "ICMR-NIN Pulses & Legumes Guide",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Masoor Dal (Red Lentils)",
+        "context_note": "Cooks fast and turns velvety smooth in soups and khichdi.",
+        "source_note": "ICMR-NIN Pulses Guide"
+      },
+      {
+        "alternative_name": "Toor Dal (Pigeon Pea)",
+        "context_note": "Everyday staple for sambar and comforting dal bowls.",
+        "source_note": "ICMR-NIN Pulses Guide"
+      },
+      {
+        "alternative_name": "Urad Dal",
+        "context_note": "Used fermented with rice to make soft, fluffy idlis.",
+        "source_note": "Regional Food Reference"
+      }
+    ]
+  },
+  {
+    "name": "Bengal Gram / Chana",
+    "food_group": "Pulses & Legumes",
+    "short_description": "Versatile pulses eaten as soft cooked chana, gram-flour cheela, or roasted sattu.",
+    "detailed_description": "Bengal gram appears in kitchens in many forms: whole chana, split chana dal, fine besan flour, and roasted sattu. Always cook whole chana until very soft and mash lightly for young children to prevent choking.",
+    "local_note": "Sattu (roasted chana flour) is a classic, affordable protein boost in local snacks.",
+    "nutrition_points": "Provides plant protein, fibre, and important minerals.\nBesan makes quick savoury pancakes (cheela) with hidden chopped vegetables.\nWhole chickpeas must be softened/mashed for children under 4.",
+    "icon_key": "pulses",
+    "source_name": "ICMR-NIN / ICDS Reference",
+    "source_url_or_reference": "ICDS Supplementary Nutrition Food Reference",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Roasted Chana Flour (Sattu)",
+        "context_note": "Smooth powder option with zero choking risk when mixed safely.",
+        "source_note": "ICDS Educational Reference"
+      },
+      {
+        "alternative_name": "Rajma (Kidney Beans)",
+        "context_note": "Creamy protein-rich beans when pressure-cooked until soft.",
+        "source_note": "ICMR-NIN Pulses Guide"
+      },
+      {
+        "alternative_name": "Green Moong",
+        "context_note": "Can be sprouted and lightly steamed for older preschoolers.",
+        "source_note": "FSSAI Eat Right Reference"
+      }
+    ]
+  },
+  {
+    "name": "Spinach (Palak)",
+    "food_group": "Vegetables",
+    "short_description": "Tender green leafy vegetable packed with natural folate, iron-supporting nutrients, and colour.",
+    "detailed_description": "Fresh spinach cooks down quickly into soft, bright-green ribbons that blend smoothly into dal, khichdi, or paratha dough. Always wash leafy greens thoroughly in clean water before cooking.",
+    "local_note": "Available in local vegetable markets especially during cooler months.",
+    "nutrition_points": "Contributes vitamins A, C, folate, and plant minerals.\nWash each leaf carefully in safe clean water to remove grit.\nPairing cooked greens with a squeeze of lemon adds bright flavour.",
+    "icon_key": "leafy",
+    "source_name": "ICMR-NIN Dietary Guidelines for Indians",
+    "source_url_or_reference": "ICMR-NIN Green Leafy Vegetables Note",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Amaranth Leaves (Chaulai)",
+        "context_note": "Vibrant local green leafy vegetable common in summer and monsoon.",
+        "source_note": "Regional Produce Guide"
+      },
+      {
+        "alternative_name": "Drumstick Leaves (Moringa)",
+        "context_note": "Nutrient-dense small leaves stirred into sambar or dal.",
+        "source_note": "ICMR-NIN Local Greens Reference"
+      },
+      {
+        "alternative_name": "Fenugreek Leaves (Methi)",
+        "context_note": "Aromatic greens chopped finely into soft parathas or khichdi.",
+        "source_note": "Regional Produce Guide"
+      }
+    ]
+  },
+  {
+    "name": "Carrot",
+    "food_group": "Vegetables",
+    "short_description": "Naturally sweet orange root vegetable that softens beautifully when steamed or simmered.",
+    "detailed_description": "Carrots bring cheerful orange colour to plates. While raw carrot sticks can be a choking hazard for toddlers, steamed, boiled, or finely grated carrots in upma, poha, and khichdi are soft and safe.",
+    "local_note": "Widely grown and affordable across winter and many all-year markets.",
+    "nutrition_points": "Rich in beta-carotene (a building block for vitamin A, supporting vision).\nGrate finely or cook until soft for children under 4 years.\nAdds natural mild sweetness to savoury dishes.",
+    "icon_key": "carrot",
+    "source_name": "WHO & ICMR-NIN IYCF Guide",
+    "source_url_or_reference": "WHO Complementary Feeding Safety Note",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Pumpkin (Kaddu)",
+        "context_note": "Even softer orange vegetable great for mashing and soups.",
+        "source_note": "ICMR-NIN Vegetable Guide"
+      },
+      {
+        "alternative_name": "Sweet Potato",
+        "context_note": "Naturally sweet root vegetable easy to boil and mash.",
+        "source_note": "ICMR-NIN Vegetable Guide"
+      },
+      {
+        "alternative_name": "Beetroot",
+        "context_note": "Earthy pink-red root vegetable tasty when cooked and mashed.",
+        "source_note": "FSSAI Eat Right Reference"
+      }
+    ]
+  },
+  {
+    "name": "Pumpkin (Kaddu)",
+    "food_group": "Vegetables",
+    "short_description": "Soft golden vegetable with gentle natural sweetness ideal for soups, sambar, and mashes.",
+    "detailed_description": "Yellow and orange pumpkin cooks down into a creamy mash with very little effort. It helps thicken dal or khichdi while adding bright colour and protective nutrients.",
+    "local_note": "Stores well at room temperature before cutting, making it budget-friendly.",
+    "nutrition_points": "Contains beta-carotene and fibre in a gentle, soft texture.\nEasy for babies and toddlers starting solid family foods.\nBlends well into sambar, soup, or dal.",
+    "icon_key": "pumpkin",
+    "source_name": "ICMR-NIN Vegetable Guide",
+    "source_url_or_reference": "ICMR-NIN Dietary Guidelines for Indians",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Bottle Gourd (Lauki)",
+        "context_note": "Very mild, hydrating summer vegetable soft when cooked.",
+        "source_note": "Regional Produce Guide"
+      },
+      {
+        "alternative_name": "Carrot",
+        "context_note": "Similar orange colour and mild natural sweetness.",
+        "source_note": "ICMR-NIN Vegetable Guide"
+      },
+      {
+        "alternative_name": "Sweet Potato",
+        "context_note": "Creamy texture when boiled and mashed.",
+        "source_note": "Regional Produce Guide"
+      }
+    ]
+  },
+  {
+    "name": "Sweet Potato (Shakarkandi)",
+    "food_group": "Vegetables",
+    "short_description": "Naturally sweet, soft root vegetable that gives both steady energy and colourful vitamins.",
+    "detailed_description": "Boiled or steamed sweet potato peels effortlessly and mashes with a fork. It makes an inviting evening snack for young children without needing added sugar.",
+    "local_note": "Popular seasonal root snack available across local markets.",
+    "nutrition_points": "Provides steady energy, dietary fibre, and beta-carotene.\nServe soft and mashed or in small tender cubes.\nGreat alternative to deep-fried snacks.",
+    "icon_key": "carrot",
+    "source_name": "ICMR-NIN Dietary Guidelines",
+    "source_url_or_reference": "ICMR-NIN Tubers & Roots Reference",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Potato",
+        "context_note": "Soft, mild energy vegetable easy to mash into dal or curd.",
+        "source_note": "Regional Produce Guide"
+      },
+      {
+        "alternative_name": "Pumpkin",
+        "context_note": "Soft golden vegetable with gentle sweetness.",
+        "source_note": "ICMR-NIN Vegetable Guide"
+      },
+      {
+        "alternative_name": "Yam (Suran/Ratalu)",
+        "context_note": "Hearty root vegetable cooked soft in curries.",
+        "source_note": "Regional Produce Guide"
+      }
+    ]
+  },
+  {
+    "name": "Banana",
+    "food_group": "Fruits",
+    "short_description": "Soft, naturally sweet fruit in its own protective peel—convenient and toddler-friendly.",
+    "detailed_description": "Ripe bananas need no cooking and are naturally wrapped in a clean peel. They mash easily for infants learning new textures and slice neatly for older children's snack breaks.",
+    "local_note": "Available throughout the year in most local markets.",
+    "nutrition_points": "Offers quick fruit energy, potassium, and gentle fibre.\nEasy to mash smoothly for younger children.\nAlways choose ripe, soft bananas and wash hands before peeling.",
+    "icon_key": "banana",
+    "source_name": "WHO IYCF / ICMR-NIN",
+    "source_url_or_reference": "WHO Infant & Young Child Feeding Guide",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Ripe Papaya",
+        "context_note": "Equally soft fruit rich in colourful vitamins.",
+        "source_note": "ICMR-NIN Fruits Reference"
+      },
+      {
+        "alternative_name": "Chikoo (Sapota)",
+        "context_note": "Sweet, soft local fruit (always remove seeds and peel).",
+        "source_note": "Regional Fruit Guide"
+      },
+      {
+        "alternative_name": "Stewed Apple",
+        "context_note": "Peel and steam apple slices until soft for toddlers.",
+        "source_note": "WHO Safe Texture Guide"
+      }
+    ]
+  },
+  {
+    "name": "Ripe Papaya",
+    "food_group": "Fruits",
+    "short_description": "Juicy orange fruit rich in vitamin A precursors and vitamin C, easy to mash or cube.",
+    "detailed_description": "When ripe, papaya has a buttery soft texture that children enjoy. Scoop away the black seeds and outer skin, wash the whole fruit before cutting, and serve fresh cubes or smooth puree.",
+    "local_note": "Widely grown across home gardens and local fruit carts.",
+    "nutrition_points": "Packed with vitamin C and beta-carotene.\nSoft, spoon-friendly texture suitable for young learners.\nWash the outside skin thoroughly with clean water before slicing.",
+    "icon_key": "fruit",
+    "source_name": "ICMR-NIN Dietary Guidelines",
+    "source_url_or_reference": "ICMR-NIN Fruits Reference",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Ripe Mango",
+        "context_note": "Juicy seasonal summer favourite rich in vitamin A precursors.",
+        "source_note": "ICMR-NIN Fruits Reference"
+      },
+      {
+        "alternative_name": "Banana",
+        "context_note": "Available year-round with a soft, mashable texture.",
+        "source_note": "ICMR-NIN Fruits Reference"
+      },
+      {
+        "alternative_name": "Muskmelon",
+        "context_note": "Soft, hydrating melon when deseeded and ripe.",
+        "source_note": "Regional Fruit Guide"
+      }
+    ]
+  },
+  {
+    "name": "Guava & Amla (Vitamin-C Fruits)",
+    "food_group": "Fruits",
+    "short_description": "Crisp local fruits bursting with vitamin C; serve ripe, peeled, and seed-free for young children.",
+    "detailed_description": "Local vitamin-C fruits like ripe guava and amla are nutritional stars. Because crunchy raw guava and seeds can pose choking risks for toddlers, choose soft ripe guava, remove hard seeds, and slice thinly—or offer soft citrus wedges.",
+    "local_note": "Often far more affordable locally than imported fruits.",
+    "nutrition_points": "Rich natural source of vitamin C.\nEnjoying vitamin-C fruits around meals helps the body use plant iron from dals and greens.\nRemove seeds and cut thin soft pieces for small children.",
+    "icon_key": "fruit",
+    "source_name": "ICMR-NIN Dietary Guidelines",
+    "source_url_or_reference": "ICMR-NIN Micronutrient Education Note",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Sweet Orange / Mosambi",
+        "context_note": "Juicy deseeded segments rich in vitamin C.",
+        "source_note": "ICMR-NIN Fruits Reference"
+      },
+      {
+        "alternative_name": "Ripe Papaya",
+        "context_note": "Very soft fruit with zero crunch/choking risk.",
+        "source_note": "ICMR-NIN Fruits Reference"
+      },
+      {
+        "alternative_name": "Lemon Squeeze on Dal",
+        "context_note": "A drop of fresh lemon juice adds vitamin C to meals.",
+        "source_note": "FSSAI Eat Right India"
+      }
+    ]
+  },
+  {
+    "name": "Curd (Dahi)",
+    "food_group": "Dairy & Animal-Source",
+    "short_description": "Cool, creamy fermented milk food providing calcium, protein, and friendly cultures.",
+    "detailed_description": "Fresh homemade curd is easy to spoon over soft rice, khichdi, or grated cucumber. Keep curd chilled or prepare fresh daily using clean utensils and boiled-then-cooled milk.",
+    "local_note": "Household staple eaten across almost every region.",
+    "nutrition_points": "Provides protein and calcium for growing bones and teeth.\nGentle on digestion and mixes easily with warm rice.\nKeep covered in clean containers and serve fresh.",
+    "icon_key": "dairy",
+    "source_name": "ICMR-NIN Dietary Guidelines",
+    "source_url_or_reference": "ICMR-NIN Milk & Dairy Guide",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Buttermilk (Chaas)",
+        "context_note": "Thin, refreshing fermented dairy drink for older children.",
+        "source_note": "FSSAI Eat Right India"
+      },
+      {
+        "alternative_name": "Homemade Paneer",
+        "context_note": "Soft crumbled milk cheese mild enough for toddlers.",
+        "source_note": "ICMR-NIN Milk & Dairy Guide"
+      },
+      {
+        "alternative_name": "Boiled Milk",
+        "context_note": "Traditional dairy beverage (offer plain water too for hydration).",
+        "source_note": "ICMR-NIN Milk & Dairy Guide"
+      }
+    ]
+  },
+  {
+    "name": "Egg (Where Family-Accepted)",
+    "food_group": "Dairy & Animal-Source",
+    "short_description": "Compact source of protein and key nutrients when thoroughly cooked and accepted by the household.",
+    "detailed_description": "For families and centres that include eggs, a fully cooked boiled or scrambled egg provides soft, nutrient-rich protein. Always cook eggs until both the white and yolk are firm.",
+    "local_note": "Included in some local nutrition programmes; plant alternatives exist for vegetarian homes.",
+    "nutrition_points": "Offers complete protein and nutrients like vitamin A and choline.\nMust always be thoroughly cooked—never serve raw or runny eggs.\nVegetarian families can use paneer, thick dal, or curd instead.",
+    "icon_key": "egg",
+    "source_name": "WHO & ICDS Food Safety Guide",
+    "source_url_or_reference": "WHO Five Keys to Safer Food",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Soft Paneer",
+        "context_note": "Vegetarian dairy protein rich in calcium.",
+        "source_note": "ICMR-NIN Dairy Guide"
+      },
+      {
+        "alternative_name": "Thick Moong Dal",
+        "context_note": "Everyday vegetarian protein option.",
+        "source_note": "ICMR-NIN Pulses Guide"
+      },
+      {
+        "alternative_name": "Curd & Roasted Chana Mix",
+        "context_note": "Wholesome vegetarian protein pairing.",
+        "source_note": "Regional Food Reference"
+      }
+    ]
+  },
+  {
+    "name": "Groundnuts & Sesame (Powdered)",
+    "food_group": "Nuts, Seeds & Fats",
+    "short_description": "Energy-dense nuts and seeds that should always be finely powdered or made into paste for young children.",
+    "detailed_description": "Roasted groundnuts (peanuts) and sesame seeds (til) pack lots of natural energy and helpful fats into a small spoonful. IMPORTANT: Whole nuts and hard seeds are a major choking hazard for children under 4—always grind finely and check family allergy safety first.",
+    "local_note": "Used in traditional chikki powder, poha, and Poshan laddoos.",
+    "nutrition_points": "Adds concentrated energy to small toddler meal portions.\nSAFETY: Never give whole peanuts to children under 4; use smooth paste or fine powder only.\nCheck family/medical allergy guidance before introducing nuts.",
+    "icon_key": "seeds",
+    "source_name": "WHO Safe Feeding & ICMR-NIN",
+    "source_url_or_reference": "WHO Choking Prevention & ICMR-NIN Note",
+    "reviewed_on": "2026-12-01",
+    "alternatives": [
+      {
+        "alternative_name": "Sesame Seed Powder (Til)",
+        "context_note": "Rich in calcium and energy when roasted and ground fine.",
+        "source_note": "ICMR-NIN Oilseeds Note"
+      },
+      {
+        "alternative_name": "Sunflower / Pumpkin Seed Powder",
+        "context_note": "Finely ground seed alternative for snacks and porridge.",
+        "source_note": "General Food Education"
+      },
+      {
+        "alternative_name": "Roasted Chana Flour (Sattu)",
+        "context_note": "Nut-free, protein-rich local energy booster.",
+        "source_note": "ICDS Reference"
+      }
+    ]
+  }
+]

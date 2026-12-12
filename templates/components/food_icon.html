@@ -1,0 +1,9 @@
+{% macro food_svg(icon_key='leaf', size='48') %}
+{% set valid_keys = ('grains', 'rice', 'bowl', 'pulses', 'carrot', 'leafy', 'pumpkin', 'fruit', 'banana', 'dairy', 'egg', 'seeds', 'plate', 'water', 'hands', 'leaf') %}
+{% set safe_key = icon_key if icon_key in valid_keys else 'leaf' %}
+<span class="food-svg-wrap food-svg-{{ size }}" aria-hidden="true">
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <use href="{{ url_for('static', filename='images/icons.svg') }}#icon-{{ safe_key }}"></use>
+  </svg>
+</span>
+{% endmacro %}

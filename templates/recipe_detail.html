@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}{{ recipe['title'] }} — Recipe Card | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('food.recipes') }}">← Back to All Recipes</a>
+  <a href="{{ url_for('food.food_guide') }}">Food Explorer</a>
+</div>
+
+<article class="card">
+  <div class="row-heading" style="margin-bottom:18px;">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+      {{ food_svg(recipe['icon_key'], '84') }}
+      <div>
+        <div class="chip-row" style="margin-bottom:8px;">
+          <span class="tag tag-peach">Approx. {{ recipe['prep_time'] }}</span>
+          <span class="tag tag-mint">Age guide: {{ recipe['age_suitability'] }}</span>
+        </div>
+        <h1 style="margin:0 0 6px;">{{ recipe['title'] }}</h1>
+        <p style="margin:0;">{{ recipe['description'] }}</p>
+      </div>
+    </div>
+    <button type="button" class="button-secondary no-print" data-print-page>Print Recipe Card</button>
+  </div>
+
+  <div class="chip-row" style="margin-bottom:20px;">
+    {% for grp in group_badges %}
+    <span class="tag {{ grp['badge_class'] }}">{{ grp['name'] }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="note-box peach" style="margin-top:0;margin-bottom:24px;">
+    <strong>Adult Supervision &amp; Food-Safety Note</strong>
+    <p>{{ recipe['safety_note'] }}</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-mint" style="box-shadow:none;">
+      <h2>Ingredients</h2>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:8px;">
+        {% for ing in ingredients_list %}
+        <li>{{ ing }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card" style="box-shadow:none;background:var(--cream);">
+      <h2>Simple Steps</h2>
+      <ol style="margin:0;padding-left:20px;display:grid;gap:10px;">
+        {% for step in steps_list %}
+        <li>{{ step }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+
+  <p class="field-hint" style="margin-top:18px;margin-bottom:0;">
+    Source: {{ recipe['source_note'] }} · Reviewed on {{ recipe['reviewed_on'] }}. Preparation times are approximate.
+  </p>
+</article>
+{% endblock %}

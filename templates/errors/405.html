@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Method Not Allowed | NutriCare{% endblock %}
+
+{% block content %}
+<section class="empty-state" style="max-width:560px;margin:24px auto;">
+  {{ pip_mascot('think', 'lg', 'Pip navigation helper') }}
+  <p class="eyebrow">ERROR 405</p>
+  <h1>That request method isn't supported here</h1>
+  <p>Please use the buttons and links on NutriCare pages rather than sending a direct request method to this URL.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+    <a class="button" href="{{ url_for('main.home') }}">Return Home</a>
+    <a class="button-secondary" href="{{ url_for('main.dashboard') }}">Open Dashboard</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Healthy Recipes | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('food.recipes') }}" class="active">Healthy Recipe Cards</a>
+  <a href="{{ url_for('food.seasonal_foods') }}">Seasonal Food Calendar</a>
+  <a href="{{ url_for('food.meal_planner') }}">Weekly Meal Planner</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">SIMPLE HOME &amp; CENTRE IDEAS</p>
+  <h1>Healthy Recipe Collection</h1>
+  <p>Colourful, familiar recipes with simple ingredients, clear steps, and adult-supervision safety reminders.</p>
+</div>
+
+<form class="search-bar no-print" method="GET" action="{{ url_for('food.recipes') }}">
+  <label for="recipe-search" class="sr-only">Search recipes</label>
+  <input id="recipe-search" name="q" value="{{ search }}" placeholder="Search recipe title or ingredient (e.g. khichdi, ragi, soup)...">
+  <label for="recipe-group" class="sr-only">Filter by food group</label>
+  <select id="recipe-group" name="group">
+    <option value="">All Food Groups</option>
+    {% for grp in food_groups %}
+    <option value="{{ grp['name'] }}" {% if selected_group == grp['name'] %}selected{% endif %}>{{ grp['name'] }}</option>
+    {% endfor %}
+  </select>
+  <button class="button" type="submit">Filter Recipes</button>
+  {% if search or selected_group %}
+  <a class="button-cream" href="{{ url_for('food.recipes') }}">Reset</a>
+  {% endif %}
+</form>
+
+{% if recipes %}
+<section class="grid-3">
+  {% for recipe in recipes %}
+  <article class="food-card">
+    <div>
+      <div class="food-card-head" style="margin-bottom:12px;">
+        {{ food_svg(recipe['icon_key'], '64') }}
+        <div>
+          <span class="tag tag-peach" style="margin-bottom:6px;">{{ recipe['prep_time'] }} · {{ recipe['age_suitability'] }}</span>
+          <h2 style="font-size:1.15rem;margin:0;">{{ recipe['title'] }}</h2>
+        </div>
+      </div>
+      <p style="margin-bottom:12px;">{{ recipe['description'] }}</p>
+      <div class="chip-row">
+        {% for grp in recipe['group_badges'] %}
+        <span class="tag {{ grp['badge_class'] }}" style="font-size:0.74rem;">{{ grp['name'] }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border);">
+      <span class="field-hint">Reviewed {{ recipe['reviewed_on'] }}</span>
+      <a class="button-secondary button-sm" href="{{ url_for('food.recipe_detail', recipe_id=recipe['id']) }}">Open Recipe →</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip empty recipes') }}
+  <p style="margin:0;">No recipes matched your search or food group filter.</p>
+  <a class="button" href="{{ url_for('food.recipes') }}">View All Recipes</a>
+</div>
+{% endif %}
+
+<div class="note-box butter">
+  <strong>Kitchen Safety Reminder</strong>
+  <p>An adult must handle all cooking, stoves, boiling water, knives, and hot appliances. Recipes support general healthy meal ideas and never promise to treat or cure any health condition.</p>
+</div>
+{% endblock %}

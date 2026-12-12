@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Printable Educational Materials | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}">Learning Hub</a>
+  <a href="{{ url_for('learning.printables') }}" class="active">Printables Hub</a>
+  <a href="{{ url_for('learning.printable_food_groups') }}">Food-Group Chart</a>
+  <a href="{{ url_for('learning.printable_food_safety') }}">Food Safety Poster</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">CLASSROOM &amp; HOME HANDOUTS</p>
+    <h1>Printable Educational Materials</h1>
+    <p>Clean, print-ready sheets with menus, navigation, action buttons, and floating chat automatically hidden when printing.</p>
+  </div>
+  {{ pip_mascot('happy', 'sm', 'Pip printables helper') }}
+</div>
+
+<section class="grid-2">
+  <article class="card card-mint">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('bowl', '48') }}
+      <h2 style="margin:0;">Weekly Meal Planner Sheet</h2>
+    </div>
+    <p>Select your desired week and age group on the Meal Planner page, then click <strong>Print Weekly Menu</strong> for a tidy 7-day handout.</p>
+    <a class="button button-sm" href="{{ url_for('food.meal_planner') }}">Open Meal Planner →</a>
+  </article>
+
+  <article class="card card-butter">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('plate', '48') }}
+      <h2 style="margin:0;">Food-Group Learning Chart</h2>
+    </div>
+    <p>A one-page poster showing all six food groups, their roles (energy, body-building, protective), and familiar local examples.</p>
+    <a class="button button-sm" href="{{ url_for('learning.printable_food_groups') }}">Open &amp; Print Chart →</a>
+  </article>
+
+  <article class="card card-peach">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('hands', '48') }}
+      <h2 style="margin:0;">Food Safety &amp; Handwashing Poster</h2>
+    </div>
+    <p>Clear 5-step handwashing and kitchen hygiene poster suitable for an Anganwadi notice board or kitchen wall.</p>
+    <a class="button button-sm" href="{{ url_for('learning.printable_food_safety') }}">Open &amp; Print Poster →</a>
+  </article>
+
+  <article class="card card-lavender">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('carrot', '48') }}
+      <h2 style="margin:0;">Printable Recipe Cards</h2>
+    </div>
+    <p>Open any recipe in the Healthy Recipe Collection and click <strong>Print Recipe Card</strong> to print ingredients, steps, and safety reminders.</p>
+    <a class="button button-sm" href="{{ url_for('food.recipes') }}">Browse Recipes →</a>
+  </article>
+</section>
+{% endblock %}

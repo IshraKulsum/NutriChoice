@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Build-a-Plate Activity | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}">Learning Hub</a>
+  <a href="{{ url_for('learning.build_a_plate') }}" class="active">Build-a-Plate</a>
+  <a href="{{ url_for('learning.quiz') }}">Food Group Quiz</a>
+  <a href="{{ url_for('learning.food_match') }}">Food Match Game</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">HANDS-ON MEAL VARIETY ACTIVITY</p>
+    <h1>Build-a-Plate</h1>
+    <p>Drag foods onto the six food-group sections—or tap a food and tap a section. Tap any placed item on the plate to remove just that food.</p>
+  </div>
+  <button type="button" class="button-secondary" id="plate-reset">Reset Plate</button>
+</div>
+
+<div id="build-a-plate-app" class="plate-arena">
+  <section class="card">
+    <h2 style="font-size:1.25rem;">1. Pick Familiar Foods</h2>
+    <p class="field-hint" style="margin-bottom:16px;">Drag any chip onto the plate, tap twice to auto-place, or tap to select and press Enter on the matching section.</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      {% for item in plate_foods %}
+      <button
+        type="button"
+        class="plate-food-btn"
+        draggable="true"
+        data-plate-food="{{ item['name'] }}"
+        data-plate-group="{{ item['group'] }}"
+      >
+        {{ food_svg(item['icon_key'], '36') }}
+        <span>{{ item['name'] }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="note-box butter" style="margin-top:20px;" aria-live="polite">
+      <strong>Feedback</strong>
+      <p id="plate-feedback" style="margin-bottom:6px;"></p>
+      <p id="plate-why" style="font-size:0.88rem;color:var(--text);"></p>
+    </div>
+  </section>
+
+  <section class="plate-visual">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+      <h2 style="font-size:1.25rem;margin:0;">2. Your Six-Group Learning Plate</h2>
+      <span class="tag tag-mint" id="plate-status" aria-live="polite">0 of 6 food groups explored</span>
+    </div>
+
+    <div class="plate-circle">
+      <div class="plate-zone card-butter" tabindex="0" role="button" aria-label="Cereals and Millets plate section" data-plate-zone="Cereals & Millets">
+        <span class="tag tag-butter">Cereals &amp; Millets</span>
+        <span class="field-hint">Energy base (rice, ragi, wheat)</span>
+        <div class="chip-row" data-zone-items></div>
+      </div>
+
+      <div class="plate-zone card-peach" tabindex="0" role="button" aria-label="Pulses and Legumes plate section" data-plate-zone="Pulses & Legumes">
+        <span class="tag tag-peach">Pulses &amp; Legumes</span>
+        <span class="field-hint">Body-building (moong dal, chana)</span>
+        <div class="chip-row" data-zone-items></div>
+      </div>
+
+      <div class="plate-zone card-mint" tabindex="0" role="button" aria-label="Vegetables plate section" data-plate-zone="Vegetables">
+        <span class="tag tag-mint">Vegetables</span>
+        <span class="field-hint">Colourful protection (palak, carrot)</span>
+        <div class="chip-row" data-zone-items></div>
+      </div>
+
+      <div class="plate-zone card-peach" tabindex="0" role="button" aria-label="Fruits plate section" data-plate-zone="Fruits">
+        <span class="tag tag-coral">Fruits</span>
+        <span class="field-hint">Fresh vitamin C (banana, papaya)</span>
+        <div class="chip-row" data-zone-items></div>
+      </div>
+
+      <div class="plate-zone card-lavender" tabindex="0" role="button" aria-label="Dairy and Animal-Source plate section" data-plate-zone="Dairy & Animal-Source">
+        <span class="tag tag-lavender">Dairy &amp; Animal-Source</span>
+        <span class="field-hint">Curd, milk, paneer, or cooked egg</span>
+        <div class="chip-row" data-zone-items></div>
+      </div>
+
+      <div class="plate-zone card-mint" tabindex="0" role="button" aria-label="Nuts, Seeds and Fats plate section" data-plate-zone="Nuts, Seeds & Fats">
+        <span class="tag tag-teal">Nuts, Seeds &amp; Fats</span>
+        <span class="field-hint">Finely powdered sesame/nuts or oil</span>
+        <div class="chip-row" data-zone-items></div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;margin-top:16px;">
+      {{ pip_mascot('happy', 'sm', 'Pip encourages meal variety') }}
+      <span class="field-hint">Pair your varied plate with clean covered drinking water! Illustrative educational game only—does not calculate personal calorie or nutrient needs.</span>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/plate.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,178 @@
+[
+  {
+    "food_name": "Ripe Mango",
+    "category": "Fruit",
+    "season_name": "Summer",
+    "month_or_season": "April – June",
+    "region_note": "Widely harvested in warm summer months across many regions.",
+    "prep_tip": "Serve ripe smooth pulp or soft seed-free slices.",
+    "icon_key": "fruit",
+    "source_note": "ICMR-NIN Seasonal Produce Guide",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Watermelon",
+    "category": "Fruit",
+    "season_name": "Summer",
+    "month_or_season": "March – June",
+    "region_note": "Common hot-weather fruit; availability varies by local market.",
+    "prep_tip": "Remove all seeds and dice into soft cubes.",
+    "icon_key": "fruit",
+    "source_note": "ICMR-NIN Summer Hydration Note",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Cucumber",
+    "category": "Vegetable",
+    "season_name": "Summer",
+    "month_or_season": "March – July",
+    "region_note": "Refreshing seasonal vegetable available in warm months.",
+    "prep_tip": "Peel, deseed, and finely grate for toddlers.",
+    "icon_key": "leafy",
+    "source_note": "Regional Produce Calendar",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Bottle Gourd (Lauki)",
+    "category": "Vegetable",
+    "season_name": "Summer",
+    "month_or_season": "March – August",
+    "region_note": "Mild tender gourd commonly cooked in hot weather.",
+    "prep_tip": "Peel and cook until very soft in dal or khichdi.",
+    "icon_key": "pumpkin",
+    "source_note": "Regional Produce Calendar",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Jamun (Black Plum)",
+    "category": "Fruit",
+    "season_name": "Monsoon",
+    "month_or_season": "June – August",
+    "region_note": "Traditional early-monsoon fruit; varies by region.",
+    "prep_tip": "Deseed completely and mash/cut carefully before serving.",
+    "icon_key": "fruit",
+    "source_note": "ICMR-NIN Seasonal Fruit Note",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Sweet Corn / Bhutta",
+    "category": "Vegetable",
+    "season_name": "Monsoon",
+    "month_or_season": "July – September",
+    "region_note": "Fresh cob corn in rainy season markets.",
+    "prep_tip": "NOTE: Whole corn kernels can be a choking hazard for under-4s; mash or puree well.",
+    "icon_key": "grains",
+    "source_note": "WHO Safe Texture Reference",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Okra (Bhindi)",
+    "category": "Vegetable",
+    "season_name": "Monsoon",
+    "month_or_season": "June – October",
+    "region_note": "Common monsoon/late-summer market vegetable.",
+    "prep_tip": "Wash and dry well before slicing and cooking soft.",
+    "icon_key": "leafy",
+    "source_note": "Regional Produce Calendar",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Amaranth Leaves (Chaulai)",
+    "category": "Greens & Herbs",
+    "season_name": "Monsoon",
+    "month_or_season": "June – September",
+    "region_note": "Hardy leafy greens thriving in monsoon warmth.",
+    "prep_tip": "Wash leaves thoroughly in clean water and simmer in dal.",
+    "icon_key": "leafy",
+    "source_note": "ICMR-NIN Green Leafy Guide",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Carrot",
+    "category": "Vegetable",
+    "season_name": "Winter",
+    "month_or_season": "November – February",
+    "region_note": "Sweet red/orange winter carrots peak in cool months.",
+    "prep_tip": "Steam or grate finely into khichdi, soup, or upma.",
+    "icon_key": "carrot",
+    "source_note": "ICMR-NIN Vegetable Guide",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Spinach (Palak)",
+    "category": "Greens & Herbs",
+    "season_name": "Winter",
+    "month_or_season": "November – March",
+    "region_note": "Tender winter greens widely available in cool weather.",
+    "prep_tip": "Wash each leaf thoroughly and cook softly into meals.",
+    "icon_key": "leafy",
+    "source_note": "ICMR-NIN Green Leafy Guide",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Green Peas (Matar)",
+    "category": "Vegetable",
+    "season_name": "Winter",
+    "month_or_season": "November – February",
+    "region_note": "Sweet fresh winter pods found across markets.",
+    "prep_tip": "Boil until tender and mash slightly for toddlers.",
+    "icon_key": "pulses",
+    "source_note": "WHO Safe Feeding Note",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Guava (Amrood)",
+    "category": "Fruit",
+    "season_name": "Winter",
+    "month_or_season": "October – February",
+    "region_note": "Fragrant vitamin-C rich winter fruit.",
+    "prep_tip": "Pick soft ripe guava, remove hard seeds, and slice thinly.",
+    "icon_key": "fruit",
+    "source_note": "ICMR-NIN Seasonal Fruit Note",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Orange & Kinnow",
+    "category": "Fruit",
+    "season_name": "Winter",
+    "month_or_season": "December – February",
+    "region_note": "Juicy cool-season citrus fruits.",
+    "prep_tip": "Peel and remove seeds and tough membranes for small children.",
+    "icon_key": "fruit",
+    "source_note": "ICMR-NIN Vitamin-C Education",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Banana",
+    "category": "Fruit",
+    "season_name": "All-Year",
+    "month_or_season": "Available Year-Round",
+    "region_note": "Usually available in most markets all year; varieties vary locally.",
+    "prep_tip": "Mash smoothly for infants or slice for older kids.",
+    "icon_key": "banana",
+    "source_note": "ICMR-NIN Fruits Guide",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Papaya",
+    "category": "Fruit",
+    "season_name": "All-Year",
+    "month_or_season": "Most Months (Peaks Warm Seasons)",
+    "region_note": "Widely available; local harvest peaks vary by region.",
+    "prep_tip": "Wash exterior before cutting; scoop out seeds.",
+    "icon_key": "fruit",
+    "source_note": "ICMR-NIN Fruits Guide",
+    "reviewed_on": "2026-12-01"
+  },
+  {
+    "food_name": "Pumpkin (Kaddu)",
+    "category": "Vegetable",
+    "season_name": "All-Year",
+    "month_or_season": "Available Most Months",
+    "region_note": "Stores well and appears across seasons in local markets.",
+    "prep_tip": "Cook into velvety soup, sambar, or khichdi.",
+    "icon_key": "pumpkin",
+    "source_note": "ICMR-NIN Vegetable Guide",
+    "reviewed_on": "2026-12-01"
+  }
+]

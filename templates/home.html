@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Welcome | NutriCare — Food &amp; Nutrition Learning{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+  <div>
+    <p class="eyebrow">CHILD-FRIENDLY FOOD &amp; NUTRITION LEARNING</p>
+    <h1>Welcome to NutriCare</h1>
+    <p style="font-size:1.06rem;max-width:540px;">
+      Explore colourful local foods, view a 7-day sample meal planner, learn safe kitchen habits, and ask NutriPal simple food questions—designed for Anganwadi educators, caregivers, and young learners.
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('food.food_guide') }}">Explore Food →</a>
+      <a class="button-secondary" href="{{ url_for('food.meal_planner') }}">View Weekly Menu</a>
+      <a class="button-cream" href="{{ url_for('main.nutripal_page') }}">Ask NutriPal</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    {{ pip_mascot('wave', 'lg', 'Pip the Pea waving welcome') }}
+    <span class="mascot-caption">Pip the Pea · Let's learn about food!</span>
+  </div>
+</section>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">START LEARNING</p>
+    <h2>Three Places to Begin</h2>
+  </div>
+  <a href="{{ url_for('main.dashboard') }}" style="font-weight:700;text-decoration:none;">Open Adult Dashboard →</a>
+</div>
+
+<section class="grid-3">
+  <article class="card card-interactive card-mint">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      {{ food_svg('carrot', '48') }}
+      <h3 style="margin:0;">Explore Food</h3>
+    </div>
+    <p>Discover familiar cereals, pulses, vegetables, fruits, and local alternatives in plain language.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('food.food_guide') }}">Open Food Explorer →</a>
+  </article>
+
+  <article class="card card-interactive card-peach">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      {{ food_svg('bowl', '48') }}
+      <h3 style="margin:0;">Weekly Menu</h3>
+    </div>
+    <p>Browse a 7-day sample meal planner by age group with ingredients, food-group chips, and print support.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('food.meal_planner') }}">View Weekly Menu →</a>
+  </article>
+
+  <article class="card card-interactive card-lavender">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      {{ pip_mascot('think', 'sm', 'NutriPal') }}
+      <h3 style="margin:0;">Ask NutriPal</h3>
+    </div>
+    <p>Ask our friendly food companion about food groups, recipes, seasonal produce, and safe food handling.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('main.nutripal_page') }}">Chat with NutriPal →</a>
+  </article>
+</section>
+
+{% if daily_fact %}
+<section class="card card-butter" style="margin-top:28px;">
+  <div class="row-heading">
+    <div style="display:flex;align-items:center;gap:14px;">
+      {{ pip_mascot('happy', 'sm', 'Pip shares a daily fact') }}
+      <div>
+        <span class="tag tag-mint" style="margin-bottom:6px;">Daily Food Fact · Reviewed Learning Content</span>
+        <p style="font-size:1.05rem;font-weight:700;color:var(--text);margin:4px 0 4px;">{{ daily_fact['fact_text'] }}</p>
+        <span class="field-hint">Topic: {{ daily_fact['topic'] }} · Source: {{ daily_fact['source_note'] }} (Reviewed {{ daily_fact['reviewed_on'] }})</span>
+      </div>
+    </div>
+    <a class="button-cream button-sm" href="{{ url_for('learning.learning') }}">Play Learning Games →</a>
+  </div>
+</section>
+{% endif %}
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">FOOD GROUPS AT A GLANCE</p>
+    <h2>Colourful Variety Every Day</h2>
+  </div>
+  <a href="{{ url_for('learning.build_a_plate') }}" style="font-weight:700;text-decoration:none;">Try Build-a-Plate →</a>
+</div>
+
+<section class="grid-3">
+  {% for group in food_groups %}
+  <a href="{{ url_for('food.food_guide', group=group['name']) }}" class="card card-interactive" style="text-decoration:none;display:flex;gap:14px;align-items:center;">
+    {{ food_svg(group['icon_key'], '48') }}
+    <div>
+      <span class="tag {{ group['badge_class'] }}" style="margin-bottom:6px;">{{ group['role'] }}</span>
+      <h3 style="margin:0 0 4px;font-size:1rem;">{{ group['name'] }}</h3>
+      <p style="font-size:0.84rem;margin:0;">{{ group['summary'] }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+
+<div class="note-box">
+  <strong>Project &amp; Educational Note</strong>
+  <p>
+    NutriCare is an educational and Anganwadi-context learning prototype. Child profile tools use fictional sample records during demos. Meal plans and food cards do not replace medical advice or official clinical assessment.
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Age-Based Feeding, Safety &amp; Play Guidance | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('growth_support.overview') }}">Growth Support Overview</a>
+  <a href="{{ url_for('growth_support.safe_foods_library') }}">Safe Food Library</a>
+  <a href="{{ url_for('growth_support.age_guidance_page') }}" class="active">Age Feeding &amp; Play Guidance</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">WHO &amp; INDIAN IYCF EDUCATIONAL REFERENCE</p>
+    <h1>Age-Based Food Guidance, Safety Rules &amp; Play</h1>
+    <p>Covers Birth–5 months, 6–8 months, 9–11 months, 12–23 months, and 2–5 years with texture progression and developmental play.</p>
+  </div>
+  <button type="button" class="button-secondary no-print" data-print-page>Print Guide</button>
+</div>
+
+<section class="grid-2" style="margin-bottom:26px;">
+  {% for guide in age_guides %}
+  <article class="card {% if guide.band_key == '0-5' %}card-peach{% elif guide.band_key in ('6-8', '9-11') %}card-butter{% else %}card-mint{% endif %}">
+    <p class="eyebrow">AGE BAND: {{ guide.band_key|upper }}</p>
+    <h2>{{ guide.title }}</h2>
+    <p style="font-size:0.9rem;"><strong>Feeding Focus:</strong> {{ guide.what_to_do }}</p>
+    <p style="font-size:0.88rem;"><strong>Texture Guidance:</strong> {{ guide.texture }}</p>
+    <p style="font-size:0.86rem;margin:0;"><strong>Safety Rules:</strong> {{ guide.safety }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">MANDATORY RULES ENFORCED BY NUTRICARE</p>
+    <h2>Core Food Safety Rules</h2>
+  </div>
+</div>
+<section class="grid-2" style="margin-bottom:26px;">
+  {% for rule in safety_rules %}
+  <article class="note-box {% if rule['severity'] == 'critical' %}peach{% else %}butter{% endif %}" style="margin:0;">
+    <strong>{{ rule['title'] }} ({{ rule['age_min_months'] }}–{{ rule['age_max_months'] }} months)</strong>
+    <p>{{ rule['rule_text'] }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">NURTURING CARE &amp; HBYC PLAY IDEAS</p>
+    <h2>Developmental Play Activities by Age</h2>
+  </div>
+</div>
+<section class="grid-2">
+  {% for act in play_activities %}
+  <article class="card card-lavender">
+    <span class="tag tag-lavender">{{ act['age_band_label'] }} · {{ act['domain'] }}</span>
+    <h3 style="margin-top:8px;">{{ act['title'] }}</h3>
+    <p style="font-size:0.9rem;">{{ act['activity_idea'] }}</p>
+    <p style="font-size:0.85rem;margin-bottom:4px;"><strong>Caregiver Tip:</strong> {{ act['caregiver_tip'] }}</p>
+    <p class="field-hint" style="margin:0;"><strong>Safety:</strong> {{ act['safety_note'] }} ({{ act['source_note'] }})</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

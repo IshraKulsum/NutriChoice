@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Printable Food-Group Chart | NutriCare{% endblock %}
+
+{% block content %}
+<div class="page-heading row-heading">
+  <div style="display:flex;align-items:center;gap:14px;">
+    {{ pip_mascot('happy', 'sm', 'Pip poster') }}
+    <div>
+      <p class="eyebrow">NUTRICARE PRINTABLE CHART</p>
+      <h1>Everyday Food-Group Guide</h1>
+      <p style="margin:0;">Combining foods from multiple groups each day creates colourful, balanced meals.</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;" class="no-print">
+    <button type="button" class="button" data-print-page>Print This Chart</button>
+    <a class="button-secondary" href="{{ url_for('learning.printables') }}">← Back</a>
+  </div>
+</div>
+
+<section class="grid-2">
+  {% for grp in food_groups %}
+  <article class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      {{ food_svg(grp['icon_key'], '48') }}
+      <div>
+        <span class="tag {{ grp['badge_class'] }}">{{ grp['role'] }}</span>
+        <h2 style="margin:4px 0 0;font-size:1.15rem;">{{ grp['name'] }}</h2>
+      </div>
+    </div>
+    <p style="margin:0;">{{ grp['summary'] }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<div class="note-box">
+  <strong>Educational Reference</strong>
+  <p>For general nutrition education only (adapted from ICMR-NIN &amp; FSSAI Eat Right India concepts). Follow age-safe textures and consult an Anganwadi or health worker for individual child care.</p>
+</div>
+{% endblock %}

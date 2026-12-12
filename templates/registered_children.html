@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Registered Children | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('children.registered_children') }}" class="active">Registered Children</a>
+  <a href="{{ url_for('children.children') }}">+ Register Child</a>
+  <a href="{{ url_for('children.growth_tracking') }}">Growth Tracking &amp; Charts</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">CHILD MANAGEMENT (LOCAL SQLITE)</p>
+    <h1>Registered Children</h1>
+    <p>Search saved profiles, open growth history details, edit basic info, or delete a record.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+    <button type="button" class="button-secondary" data-print-page>Print List</button>
+    <a class="button" href="{{ url_for('children.children') }}">+ Register Child</a>
+  </div>
+</div>
+
+<form class="search-bar no-print" method="GET" action="{{ url_for('children.registered_children') }}">
+  <label for="search-children" class="sr-only">Search child or guardian name</label>
+  <input id="search-children" name="search" value="{{ search }}" placeholder="Search child or guardian name...">
+  <button class="button" type="submit">Search</button>
+  <a class="button-secondary" href="{{ url_for('children.registered_children') }}">Show All</a>
+</form>
+
+{% if children %}
+<div class="table-card">
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Child Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Guardian</th>
+          <th class="no-print">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for child in children %}
+        <tr>
+          <td>#{{ child['id'] }}</td>
+          <td>
+            <a href="{{ url_for('children.child_detail', child_id=child['id']) }}" style="font-weight:700;text-decoration:none;">
+              {{ child['name'] }}
+            </a>
+          </td>
+          <td>{{ child['age'] }} months</td>
+          <td>{{ child['gender'] }}</td>
+          <td>{{ child['guardian'] }}</td>
+          <td class="no-print">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <a class="button button-sm" href="{{ url_for('growth_support.child_workspace', child_id=child['id']) }}">Growth Support</a>
+              <a class="button-secondary button-sm" href="{{ url_for('children.child_detail', child_id=child['id']) }}">Details</a>
+              <a class="button-cream button-sm" href="{{ url_for('children.edit_child', child_id=child['id']) }}">Edit</a>
+              <form method="POST" action="{{ url_for('children.delete_child', child_id=child['id']) }}" data-confirm="Delete this child record and any linked growth measurements?" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="button-danger button-sm" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="table-foot">{{ children|length }} record(s) shown</div>
+</div>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('think', 'md', 'Pip empty state') }}
+  <h2 style="margin:0;">No child records found</h2>
+  <p style="margin:0;">
+    {% if search %}No saved profiles matched "{{ search }}". Try clearing your search.{% else %}Register a fictional sample child to begin testing growth records.{% endif %}
+  </p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+    {% if search %}<a class="button-secondary" href="{{ url_for('children.registered_children') }}">Show All Records</a>{% endif %}
+    <a class="button" href="{{ url_for('children.children') }}">+ Register Child</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="note-box peach">
+  <strong>Prototype Privacy Reminder</strong>
+  <p>Only non-sensitive fictional names should be used for public classroom demonstrations. Never send child records to external services or AI.</p>
+</div>
+{% endblock %}

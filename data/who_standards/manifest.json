@@ -1,0 +1,31 @@
+{
+  "standard": "WHO Child Growth Standards (0-60 months, 2006)",
+  "source_repo": "https://github.com/WorldHealthOrganization/anthro (data-raw/growthstandards)",
+  "who_reference": "https://www.who.int/tools/child-growth-standards/standards",
+  "files": {
+    "weianthro.txt": {
+      "rows": 3654,
+      "bytes": 111813,
+      "sha256": "bc15a6a623dd1d5beaeed1497666332aa54bc4ccd15ff9658c487d79694ab77b",
+      "header": "sex\tage\tl\tm\ts"
+    },
+    "lenanthro.txt": {
+      "rows": 3654,
+      "bytes": 100323,
+      "sha256": "709f7a11881451daf7820f022d363d5bdb93746b5361d6bd9218af6ff838e0c2",
+      "header": "sex\tage\tl\tm\ts\tloh"
+    },
+    "wflanthro.txt": {
+      "rows": 1302,
+      "bytes": 43302,
+      "sha256": "ad470cf41b147bd2a16026e57fd17968df7bf746b9f0bf2ff85df95239643778",
+      "header": "sex\tlength\tl\tm\ts\tlorh"
+    },
+    "wfhanthro.txt": {
+      "rows": 1102,
+      "bytes": 37158,
+      "sha256": "0050d31041c2f7d4f8a34f27e8066fd73a24806835b9e4a0de1a7ee46d54d582",
+      "header": "sex\theight\tl\tm\ts\tlorh"
+    }
+  }
+}

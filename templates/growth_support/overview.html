@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}Growth Support &amp; Nutrition Guidance | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('growth_support.overview') }}" class="active">Growth Support Overview</a>
+  <a href="{{ url_for('growth_support.safe_foods_library') }}">Safe Food Library</a>
+  <a href="{{ url_for('growth_support.age_guidance_page') }}">Age Feeding &amp; Play Guidance</a>
+  <a href="{{ url_for('children.growth_tracking') }}">Quick Measurement Log</a>
+</div>
+
+<div class="page-heading row-heading">
+  <div>
+    <p class="eyebrow">SCREENING, SAFE FOODS &amp; REFERRAL SUPPORT</p>
+    <h1>Growth Support &amp; Nutrition Guidance</h1>
+    <p>Connects longitudinal child measurements, WHO under-five screening indicators, age-filtered safe foods, and health-worker follow-up.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;" class="no-print">
+    <a class="button-secondary" href="{{ url_for('growth_support.safe_foods_library') }}">Safe Food Library →</a>
+    <a class="button" href="{{ url_for('children.children') }}">+ Register Demo Child</a>
+  </div>
+</div>
+
+<div class="note-box peach" style="margin-bottom:22px;">
+  <strong>Educational Prototype Release Gate — Not Clinical Validation</strong>
+  <p>
+    NutriCare provides educational growth screening signals (WHO Child Growth Standards 0–60 months where eligible) and curated food guidance.
+    It does <strong>not</strong> diagnose malnutrition, prescribe therapeutic diets, or replace medical evaluation. Before real-world or field use, all thresholds, food rules, and referral copy must be reviewed by a qualified Indian paediatrician and Anganwadi/ICDS practitioner.
+  </p>
+</div>
+
+<section class="grid-4" aria-label="Growth Support summary metrics" style="margin-bottom:24px;">
+  <div class="stat-card">
+    {{ food_svg('leaf', '48') }}
+    <div>
+      <span class="stat-value">{{ counts.total_children }}</span>
+      <span class="stat-label">Registered Profiles</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    {{ food_svg('plate', '48') }}
+    <div>
+      <span class="stat-value">{{ counts.needing_review }}</span>
+      <span class="stat-label">Needing Closer Monitoring / Review</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    {{ food_svg('hands', '48') }}
+    <div>
+      <span class="stat-value">{{ counts.incomplete_or_invalid }}</span>
+      <span class="stat-label">Incomplete / Invalid Records</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    {{ food_svg('bowl', '48') }}
+    <div>
+      <span class="stat-value">{{ counts.open_referrals }}</span>
+      <span class="stat-label">Open Referrals ({{ counts.overdue_followups }} overdue)</span>
+    </div>
+  </div>
+</section>
+
+<div class="subnav no-print" aria-label="Filter child review queue">
+  <a href="{{ url_for('growth_support.overview', status='all') }}" class="{% if status_filter == 'all' %}active{% endif %}">All Children ({{ counts.total_children }})</a>
+  <a href="{{ url_for('growth_support.overview', status='review') }}" class="{% if status_filter == 'review' %}active{% endif %}">Needing Review ({{ counts.needing_review }})</a>
+  <a href="{{ url_for('growth_support.overview', status='incomplete') }}" class="{% if status_filter == 'incomplete' %}active{% endif %}">Incomplete / Invalid ({{ counts.incomplete_or_invalid }})</a>
+  <a href="{{ url_for('growth_support.overview', status='overdue') }}" class="{% if status_filter == 'overdue' %}active{% endif %}">Overdue Follow-Ups ({{ counts.overdue_followups }})</a>
+</div>
+
+{% if triage_rows %}
+<div class="table-card">
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Child</th>
+          <th>Age &amp; DOB</th>
+          <th>Latest Measurements</th>
+          <th>Screening Status</th>
+          <th>Referral / Review</th>
+          <th class="no-print">Workspace</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in triage_rows %}
+        {% set c = row.child %}
+        {% set sc = row.screening %}
+        {% set st = sc.screening_status %}
+        <tr>
+          <td>
+            <strong>{{ c['name'] }}</strong>
+            <div class="field-hint">{{ c['gender'] }} · Guardian: {{ c['guardian'] }}</div>
+          </td>
+          <td>
+            {{ c['age'] }} months
+            <div class="field-hint">
+              {% if c['date_of_birth'] %}DOB: {{ c['date_of_birth'] }}{% else %}DOB not recorded{% endif %}
+            </div>
+          </td>
+          <td>
+            {% if sc.latest_record %}
+              {{ sc.latest_record['date'] }}<br>
+              <span class="field-hint">{{ sc.latest_record['height'] }} cm · {{ sc.latest_record['weight'] }} kg</span>
+            {% else %}
+              <span class="field-hint">No measurements yet</span>
+            {% endif %}
+          </td>
+          <td>
+            <span class="tag {% if sc.overall_severity == 'severe' %}tag-coral{% elif sc.overall_severity in ('review', 'invalid') %}tag-peach{% elif sc.overall_severity in ('monitor', 'incomplete') %}tag-butter{% else %}tag-mint{% endif %}">
+              {{ st }}
+            </span>
+            {% if sc.outside_under5_scope %}
+              <div class="field-hint">60+ months (under-5 standards not applied)</div>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.open_referrals %}
+              <span class="tag {% if row.has_overdue %}tag-coral{% else %}tag-lavender{% endif %}">
+                {{ row.open_referrals|length }} Open Referral{% if row.has_overdue %} · Overdue{% endif %}
+              </span>
+            {% elif row.latest_review %}
+              <span class="field-hint">Reviewed {{ row.latest_review['reviewed_at'][:10] }} by {{ row.latest_review['reviewer_name'] }}</span>
+            {% else %}
+              <span class="field-hint">No review logged yet</span>
+            {% endif %}
+          </td>
+          <td class="no-print">
+            <a class="button button-sm" href="{{ url_for('growth_support.child_workspace', child_id=c['id']) }}">Open Growth Support →</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  {{ pip_mascot('happy', 'md', 'Pip empty state') }}
+  <h2 style="margin:0;">No child profiles match this filter</h2>
+  <p style="margin:0;">Try switching to "All Children" or register a fictional demo child to test Growth Support.</p>
+</div>
+{% endif %}
+
+<section class="grid-2" style="margin-top:26px;">
+  <article class="card card-mint">
+    <p class="eyebrow">AGE-FILTERED EDUCATION</p>
+    <h2>Safe Indian Food Library</h2>
+    <p>Search 15+ local household foods across cereals, millets, dals, vegetables, fruits, safe egg/dairy/fish, thinned nut pastes, and cooking fats with age-band &amp; allergy exclusions.</p>
+    <a class="button button-sm" href="{{ url_for('growth_support.safe_foods_library') }}">Explore Safe Food Library →</a>
+  </article>
+  <article class="card card-lavender">
+    <p class="eyebrow">0–5 MONTHS TO 5 YEARS</p>
+    <h2>Age-Based Feeding, Safety &amp; Play Guide</h2>
+    <p>Review exclusive breastfeeding boundaries under 6 months, texture progression from 6–23 months, choking safeguards, and age-matched play activities.</p>
+    <a class="button-secondary button-sm" href="{{ url_for('growth_support.age_guidance_page') }}">Read Age Guidance &amp; Play Ideas →</a>
+  </article>
+</section>
+{% endblock %}

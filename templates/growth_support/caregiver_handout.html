@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Caregiver Feeding &amp; Growth Handout — {{ child['name'] }} | NutriCare{% endblock %}
+
+{% block content %}
+<div class="page-heading row-heading no-print">
+  <div>
+    <p class="eyebrow">PRINTABLE CAREGIVER HANDOUT</p>
+    <h1>Handout Preview — {{ child['name'] }}</h1>
+    <p>Personalised safety exclusions applied automatically. Action buttons hide cleanly when printed.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="button-secondary" href="{{ url_for('growth_support.child_workspace', child_id=child['id']) }}">← Back to Workspace</a>
+    <button type="button" class="button" data-print-page>Print Caregiver Handout</button>
+  </div>
+</div>
+
+<article class="card" style="padding:28px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px;">
+    <div>
+      <p class="eyebrow">NUTRICARE CAREGIVER INFORMATION SHEET</p>
+      <h2 style="margin:0;">{{ child['name'] }} · {{ food_result.age_band_label }}</h2>
+      <p style="margin:4px 0 0;font-size:0.9rem;">
+        Diet Preference: <strong>{{ food_profile.get('dietary_pattern', 'unspecified')|replace('_', ' ')|title }}</strong>
+        · Allergy Status: <strong>{{ food_profile.get('allergy_status', 'unknown')|replace('_', ' ')|title }}</strong>
+        {% if food_profile.get('known_allergens') %} (Excluded: {{ food_profile['known_allergens'] }}){% endif %}
+      </p>
+    </div>
+    {{ pip_mascot('happy', 'sm', 'Pip mascot') }}
+  </div>
+
+  {% if referral_advice.referral_recommended or food_result.mode == 'medical_review_required' %}
+  <div class="note-box peach" style="margin-bottom:16px;">
+    <strong>Important: Arrange Health-Worker / Medical Review First</strong>
+    <p>{{ referral_advice.destination }} — {{ referral_advice.reason }} {{ referral_advice.next_action }}</p>
+  </div>
+  {% endif %}
+
+  <div class="note-box" style="margin-bottom:16px;">
+    <strong>General food ideas — not a treatment plan</strong>
+    <p>{{ food_result.disclaimer }}</p>
+  </div>
+
+  {% for c in food_result.cautions %}
+  <div class="note-box butter" style="margin-bottom:12px;">
+    <strong>Safety Notice</strong>
+    <p>{{ c }}</p>
+  </div>
+  {% endfor %}
+
+  <div class="note-box" style="margin-bottom:16px;">
+    <strong>{{ food_result.age_guide.title }}</strong>
+    <p style="margin-bottom:4px;">{{ food_result.age_guide.what_to_do }}</p>
+    <p style="margin:0;"><strong>Texture:</strong> {{ food_result.age_guide.texture }}</p>
+  </div>
+
+  {% if food_result.eligible_foods %}
+  <h3 style="margin-bottom:10px;">Age-Safe Everyday Food Ideas</h3>
+  <div class="grid-2" style="gap:12px;margin-bottom:18px;">
+    {% for item in food_result.eligible_foods %}
+    <div style="border:1px solid var(--border);border-radius:12px;padding:12px;">
+      <strong>{{ item['name'] }}</strong> <span class="field-hint">({{ item['food_group'] }})</span>
+      <p style="font-size:0.86rem;margin:4px 0;"><strong>Texture &amp; Prep:</strong> {{ item['texture_guidance'] }} {{ item['preparation'] }}</p>
+      {% if item['choking_notes'] %}<p style="font-size:0.82rem;margin:0;color:var(--coral-deep);"><strong>Choking Note:</strong> {{ item['choking_notes'] }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="note-box peach" style="margin-bottom:0;">
+    <strong>Hygiene, Safe Water &amp; Responsive Care</strong>
+    <p>Wash hands with soap before cooking and eating, serve freshly cooked food in clean utensils, offer safe clean drinking water alongside family meals, sit upright supervised while eating, and consult your Anganwadi worker, ASHA, or doctor for any illness or feeding worry.</p>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Ask NutriPal — Food Learning Assistant | NutriCare{% endblock %}
+
+{% block content %}
+<div class="page-heading" style="text-align:center;max-width:740px;margin:0 auto 22px;">
+  <p class="eyebrow">AI-SUPPORTED FOOD EDUCATION</p>
+  <h1>Ask NutriPal</h1>
+  <p style="margin-bottom:0;">
+    Your friendly food learning companion! Ask about food groups, seasonal fruits and vegetables, recipes, safe food handling, or the weekly sample menu.
+  </p>
+</div>
+
+<section class="chat-page-card" aria-label="NutriPal chat workspace">
+  <div class="chat-shell" data-chat-root="page">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        {{ pip_mascot('think', 'sm', 'NutriPal') }}
+        <div class="chat-header-text">
+          <strong style="display:block;font-size:1.05rem;">NutriPal</strong>
+          <span class="chat-status-text">
+            {% if ai_configured %}
+              Gemini AI connected · Reviewed NutriCare context
+            {% else %}
+              Local Reviewed Reference mode (AI key unset)
+            {% endif %}
+          </span>
+        </div>
+      </div>
+      <button type="button" class="button-secondary button-sm chat-clear-btn" data-chat-clear>Clear Chat</button>
+    </div>
+
+    <div class="chat-disclaimer">
+      <strong>Safety &amp; Privacy Boundary:</strong> NutriPal shares general food-learning information. It does not provide medical advice, diagnose health conditions, or build individual diet plans. Never enter identifiable child names, photos, or personal records. For a child's health concern, allergy, or feeding difficulty, contact a qualified healthcare professional or local health worker.
+    </div>
+
+    <div class="chat-messages" data-chat-messages aria-live="polite" aria-busy="false"></div>
+
+    <div class="chat-suggestions" aria-label="Suggested starter questions">
+      <button type="button" class="chat-chip" data-chat-prompt="What are pulses?">What are pulses?</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What food group does ragi belong to?">What food group does ragi belong to?</button>
+      <button type="button" class="chat-chip" data-chat-prompt="Why do people include different-coloured vegetables?">Why different-coloured vegetables?</button>
+      <button type="button" class="chat-chip" data-chat-prompt="What is on the weekly menu?">What is on the weekly menu?</button>
+      <button type="button" class="chat-chip" data-chat-prompt="How do I prevent choking hazards for toddlers?">Safe food textures?</button>
+    </div>
+
+    <form class="chat-form" data-chat-form>
+      <label for="page-chat-input" class="sr-only">Ask NutriPal a food or nutrition learning question</label>
+      <input id="page-chat-input" type="text" maxlength="500" placeholder="Ask a general food or nutrition question..." autocomplete="off" required>
+      <span class="chat-counter" data-chat-counter aria-live="off">0 / 500</span>
+      <button type="submit" class="button">Send</button>
+    </form>
+  </div>
+</section>
+
+<div class="note-box" style="max-width:780px;margin:22px auto 0;">
+  <strong>How NutriPal Works</strong>
+  <p>
+    Conversations are not stored in SQLite. High-risk medical, allergy, acute emergency, or child-measurement questions bypass AI and display safe referral guidance immediately.
+  </p>
+</div>
+{% endblock %}

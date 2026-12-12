@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Maintainer Login | NutriCare{% endblock %}
+
+{% block content %}
+<div class="page-heading" style="text-align:center;">
+  <p class="eyebrow">PROTECTED CONTENT MANAGEMENT</p>
+  <h1>Maintainer Login</h1>
+  <p>Authorised maintainers can sign in to manage weekly menu entries, food cards, recipes, seasonal foods, daily facts, and quiz questions.</p>
+</div>
+
+<div class="form-card narrow">
+  {% if not passcode_configured %}
+    <div class="empty-state" style="border:none;padding:12px;">
+      {{ pip_mascot('think', 'md', 'Pip lock notice') }}
+      <h2 style="margin:0;font-size:1.2rem;">Content Manager Locked</h2>
+      <p style="margin:0;">
+        No <code>ADMIN_PASSCODE</code> is configured in your <code>.env</code> file yet. To keep editing routes protected, NutriCare disables maintainer login until a passcode is set.
+      </p>
+      <p class="field-hint" style="margin:6px 0 0;">
+        Add <code>ADMIN_PASSCODE=your-chosen-passcode</code> to your local <code>.env</code> file and restart Flask.
+      </p>
+    </div>
+  {% else %}
+    <form method="POST" action="{{ url_for('admin.admin_login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-field">
+        <label for="passcode">Maintainer Passcode</label>
+        <input id="passcode" name="passcode" type="password" placeholder="Enter maintainer passcode" required autofocus {% if cooldown_seconds > 0 %}disabled{% endif %}>
+        <span class="field-hint">
+          {% if cooldown_seconds > 0 %}
+            Sign-in is temporarily paused for about {{ cooldown_seconds }} seconds after repeated failed attempts.
+          {% else %}
+            Configured in your local <code>.env</code> file as <code>ADMIN_PASSCODE</code>.
+          {% endif %}
+        </span>
+      </div>
+      <button type="submit" class="button button-full" {% if cooldown_seconds > 0 %}disabled{% endif %}>Sign In to Content Manager</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

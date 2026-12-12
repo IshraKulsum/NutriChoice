@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+
+{% block title %}{{ food['name'] }} — Food Guide | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('food.food_guide') }}">← Back to Food Explorer</a>
+  <a href="{{ url_for('food.local_alternatives') }}">All Local Alternatives</a>
+  <a href="{{ url_for('food.meal_planner') }}">Weekly Meal Planner</a>
+</div>
+
+<article class="card">
+  <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;">
+    {{ food_svg(food['icon_key'], '84') }}
+    <div>
+      <span class="tag {{ group_meta['badge_class'] }}" style="margin-bottom:8px;">{{ food['food_group'] }} · {{ group_meta['role'] }}</span>
+      <h1 style="margin:0 0 6px;">{{ food['name'] }}</h1>
+      <p style="margin:0;font-size:1.05rem;">{{ food['short_description'] }}</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h2>About This Food</h2>
+      <p>{{ food['detailed_description'] }}</p>
+      {% if food['local_note'] %}
+      <div class="card card-mint" style="padding:16px;">
+        <strong style="display:block;margin-bottom:4px;">Common Local Use</strong>
+        <p style="margin:0;">{{ food['local_note'] }}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <h2>Nutrition Learning Points</h2>
+      <ul style="margin:0 0 18px;padding-left:20px;display:grid;gap:8px;color:var(--text);">
+        {% for point in nutrition_points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="card card-butter" style="padding:16px;">
+        <strong style="display:block;margin-bottom:4px;">Reviewed Reference</strong>
+        <p style="margin:0;font-size:0.88rem;">
+          Source: {{ food['source_name'] }} ({{ food['source_url_or_reference'] }})<br>
+          Last reviewed: {{ food['reviewed_on'] }}
+        </p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<div class="section-heading">
+  <div>
+    <p class="eyebrow">SEASONAL OR BUDGET VARIETY</p>
+    <h2>Other Local Options to Explore</h2>
+  </div>
+</div>
+
+{% if alternatives %}
+<section class="grid-3">
+  {% for alt in alternatives %}
+  <article class="card card-peach">
+    <h3 style="margin-bottom:6px;">{{ alt['alternative_name'] }}</h3>
+    <p style="margin-bottom:8px;">{{ alt['context_note'] }}</p>
+    <span class="field-hint">Reference: {{ alt['source_note'] }}</span>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="card">
+  <p style="margin:0;">No separate alternative items listed for this entry yet.</p>
+</div>
+{% endif %}
+
+<div class="note-box peach">
+  <strong>Important Note on Food Alternatives</strong>
+  <p>
+    Other local options listed here are everyday kitchen ideas to explore when an item is unavailable. They are not automatically nutritionally equivalent or suitable for every child. Never use general food alternatives as substitutes for food allergies or medical diets—consult a qualified healthcare professional.
+  </p>
+</div>
+{% endblock %}

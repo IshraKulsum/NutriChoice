@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% from 'components/food_icon.html' import food_svg %}
+{% from 'components/mascot.html' import pip_mascot %}
+
+{% block title %}Hydration Education | NutriCare{% endblock %}
+
+{% block content %}
+<div class="subnav no-print">
+  <a href="{{ url_for('learning.learning') }}">Learning Hub</a>
+  <a href="{{ url_for('learning.food_safety') }}">Food Safety &amp; Hygiene</a>
+  <a href="{{ url_for('learning.hydration') }}" class="active">Hydration Education</a>
+  <a href="{{ url_for('learning.nutrition_awareness') }}">Nutrition Awareness</a>
+</div>
+
+<div class="page-heading">
+  <p class="eyebrow">EVERYDAY WATER HABITS</p>
+  <h1>Hydration Education</h1>
+  <p>Learn why clean, safe drinking water is part of everyday care and how families keep water habits simple and healthy.</p>
+</div>
+
+<div class="grid-3">
+  <article class="card card-mint">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('water', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Why Water Matters</h2>
+    </div>
+    <p style="margin:0;">Water keeps bodies cool during active play, helps carry nutrients in the body, and supports comfortable digestion alongside fibre-rich foods.</p>
+  </article>
+
+  <article class="card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('dairy', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Safe Water Storage</h2>
+    </div>
+    <p style="margin:0;">Store clean drinking water in a washed, tightly covered pot or bottle. Use a clean tap or long-handled ladle instead of dipping fingers into drinking water.</p>
+  </article>
+
+  <article class="card card-butter">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+      {{ food_svg('fruit', '48') }}
+      <h2 style="margin:0;font-size:1.15rem;">Water-Rich Everyday Foods</h2>
+    </div>
+    <p style="margin:0;">Alongside plain drinking water, juicy seasonal foods like watermelon, cucumber, oranges, mild buttermilk, and thin dal soups add natural fluids.</p>
+  </article>
+</div>
+
+<section class="card" style="margin-top:28px;">
+  <div class="row-heading" style="margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      {{ pip_mascot('happy', 'sm', 'Pip hydration tracker') }}
+      <div>
+        <p class="eyebrow">CLASSROOM VISUAL GAME</p>
+        <h2 style="margin:0;">Tap a Water Cup Activity</h2>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="tag tag-teal" id="water-cup-count" aria-live="polite">0 of 6 educational cups tapped</span>
+      <button type="button" class="button-secondary button-sm" id="water-cup-reset">Reset</button>
+    </div>
+  </div>
+  <p style="margin-bottom:8px;">A playful reminder for older toddlers and preschoolers to take regular sips of clean water during the day (not a medical prescription!).</p>
+
+  <div class="water-cups-grid">
+    {% for n in range(1, 7) %}
+    <button type="button" class="water-cup-btn" data-water-cup aria-pressed="false" aria-label="Toggle water cup {{ n }}">
+      {{ food_svg('water', '36') }}
+      <span>Cup {{ n }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="note-box peach">
+  <strong>Important Medical Boundary</strong>
+  <p>
+    This page provides general everyday hydration education only—it does not provide medical treatment instructions or ORS dosing advice. For infants under 6 months, or if anyone shows signs of illness, persistent vomiting/diarrhoea, dry mouth, unusual sleepiness, or dehydration, seek qualified medical care immediately.
+  </p>
+</div>
+{% endblock %}
