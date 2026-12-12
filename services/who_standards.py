@@ -88,8 +88,14 @@ def _load_verified_standards(standards_dir_str: str) -> dict[str, Any]:
             if fname not in files_meta or not fpath.exists():
                 return {"ok": False, "reason": f"Missing WHO reference file: {fname}"}
             expected_sha = files_meta[fname].get("sha256", "")
-            actual_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
-            if not expected_sha or actual_sha != expected_sha:
+            expected_lf = files_meta[fname].get("sha256_lf", "")
+            raw_bytes = fpath.read_bytes()
+            actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+            actual_lf = hashlib.sha256(raw_bytes.replace(b"\r\n", b"\n")).hexdigest()
+            if not (
+                (expected_sha and actual_sha == expected_sha)
+                or (expected_lf and actual_lf == expected_lf)
+            ):
                 return {"ok": False, "reason": f"Checksum mismatch for WHO reference file: {fname}"}
     except Exception as exc:
         return {"ok": False, "reason": f"Unable to verify WHO reference manifest: {exc}"}

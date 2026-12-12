@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from services.who_standards import check_reference_status, clear_standards_cache
 import nutripal
 import app as nutricare_app
 import config
@@ -298,6 +299,26 @@ class VercelAndPostgresTestCase(unittest.TestCase):
             nutripal.GEMINI_MODEL = orig_model
             nutripal.genai = orig_genai
             nutripal.reset_rate_limiter()
+
+    def test_who_standards_lf_and_crlf_checksums_and_tamper_guard(self):
+        lf_dir = Path(self.tmp_dir.name) / "who_lf"
+        shutil.copytree(config.WHO_STANDARDS_DIR, lf_dir)
+        for fname in ("weianthro.txt", "lenanthro.txt", "wflanthro.txt", "wfhanthro.txt"):
+            p = lf_dir / fname
+            p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))
+
+        clear_standards_cache()
+        ok, reason = check_reference_status(lf_dir)
+        self.assertTrue(ok, reason)
+
+        # Tampering 1 byte must still fail verification cleanly
+        wei = lf_dir / "weianthro.txt"
+        wei.write_bytes(wei.read_bytes() + b"\n0\t0\t0\t0\t0\n")
+        clear_standards_cache()
+        ok_bad, reason_bad = check_reference_status(lf_dir)
+        self.assertFalse(ok_bad)
+        self.assertIn("Checksum mismatch", reason_bad)
+        clear_standards_cache()
 
 
 if __name__ == "__main__":

@@ -7,24 +7,28 @@
       "rows": 3654,
       "bytes": 111813,
       "sha256": "bc15a6a623dd1d5beaeed1497666332aa54bc4ccd15ff9658c487d79694ab77b",
+      "sha256_lf": "6c139f44d50b23c0290f7f21878ae561d6ee3eecf978a3b6549029f9cba9a318",
       "header": "sex\tage\tl\tm\ts"
     },
     "lenanthro.txt": {
       "rows": 3654,
       "bytes": 100323,
       "sha256": "709f7a11881451daf7820f022d363d5bdb93746b5361d6bd9218af6ff838e0c2",
+      "sha256_lf": "8ff0d70c7000697f4fe4138dfb81e2818655f9d2bd4fbcdeb37e2bf0ca56cb52",
       "header": "sex\tage\tl\tm\ts\tloh"
     },
     "wflanthro.txt": {
       "rows": 1302,
       "bytes": 43302,
       "sha256": "ad470cf41b147bd2a16026e57fd17968df7bf746b9f0bf2ff85df95239643778",
+      "sha256_lf": "c171d462cc3b48acb6c0fb9ed115b3ada69931ccc457af01a12009bf055cc0b1",
       "header": "sex\tlength\tl\tm\ts\tlorh"
     },
     "wfhanthro.txt": {
       "rows": 1102,
       "bytes": 37158,
       "sha256": "0050d31041c2f7d4f8a34f27e8066fd73a24806835b9e4a0de1a7ee46d54d582",
+      "sha256_lf": "743311d0ab73d90245ca437c7d98d3fac26cf681e61e8e96d0b645226182428c",
       "header": "sex\theight\tl\tm\ts\tlorh"
     }
   }

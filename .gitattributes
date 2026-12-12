@@ -1,0 +1,5 @@
+# Preserve exact raw bytes on WHO standards tables across Windows/Linux Git checkouts
+data/who_standards/*.txt -text
+*.woff2 binary
+*.png binary
+*.jpg binary
